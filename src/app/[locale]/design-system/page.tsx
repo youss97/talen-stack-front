@@ -1,6 +1,6 @@
 "use client";
 /**
- * GW — Aperçu du Design System (page de validation, non liée aux écrans réels).
+ * GW - Aperçu du Design System (page de validation, non liée aux écrans réels).
  * Ouvre /design-system pour visualiser tokens + composants de base.
  */
 import { useState, type ReactNode } from "react";
@@ -63,27 +63,27 @@ export default function DesignSystemPage() {
           <div className="gw-badge gw-badge-brand" style={{ marginBottom: 12 }}>
             <span className="gw-badge-dot" /> Design System TALOPSIA
           </div>
-          <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em" }}>Aperçu — à valider</h1>
+          <h1 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em" }}>Aperçu - à valider</h1>
           <p style={{ fontSize: 16, color: "var(--text-2)", marginTop: 6, maxWidth: 640 }}>
-            Charte TALOPSIA — palette Slate Premium : bleu d'action, surfaces ardoise, typographie Sora, rayons 12 / 16 / 24 px.
+            Charte TALOPSIA - palette Slate Premium : bleu d'action, surfaces ardoise, typographie Sora, rayons 12 / 16 / 24 px.
             Valide ces bases avant l'application écran par écran.
           </p>
         </header>
 
         {/* Couleurs */}
-        <Section title="Couleurs — marque" desc="Le bleu d'action décliné : soft → deep. Le primaire porte un texte blanc.">
+        <Section title="Couleurs - marque" desc="Le bleu d'action décliné : soft → deep. Le primaire porte un texte blanc.">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
             {brandScale.map(([n, v]) => <Swatch key={n} name={n} value={v} />)}
           </div>
         </Section>
 
-        <Section title="Couleurs — surfaces & texte">
+        <Section title="Couleurs - surfaces & texte">
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: 12 }}>
             {[...surfaces, ...texts].map(([n, v]) => <Swatch key={n} name={n} value={v} />)}
           </div>
         </Section>
 
-        <Section title="Couleurs — statuts" desc="Strictement fonctionnelles : info = bleu de marque, avec leur variante « soft » en fond.">
+        <Section title="Couleurs - statuts" desc="Strictement fonctionnelles : info = bleu de marque, avec leur variante « soft » en fond.">
           <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
             {statuses.map(([label, , cls]) => (
               <span key={label} className={`gw-badge ${cls}`}><span className="gw-badge-dot" /> {label}</span>
@@ -94,15 +94,15 @@ export default function DesignSystemPage() {
         </Section>
 
         {/* Typographie */}
-        <Section title="Typographie" desc="Sora — échelle 12 / 13.5 / 14 / 16 / 20 / 22 / 26.">
+        <Section title="Typographie" desc="Sora - échelle 12 / 13.5 / 14 / 16 / 20 / 22 / 26.">
           <div className="gw-card" style={{ padding: 24, display: "grid", gap: 10 }}>
-            <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em" }}>Titre 26 — Recrutement</div>
-            <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.01em" }}>Titre 22 — Pipeline des candidats</div>
-            <div style={{ fontSize: 20, fontWeight: 600 }}>Titre 20 — Section</div>
-            <div style={{ fontSize: 16, fontWeight: 500 }}>Corps 16 — Texte principal lisible et confortable.</div>
-            <div style={{ fontSize: 14, color: "var(--text-2)" }}>Corps 14 — Texte secondaire.</div>
-            <div style={{ fontSize: 13.5, color: "var(--text-2)" }}>Label 13.5 — Étiquettes de champ.</div>
-            <div style={{ fontSize: 12, color: "var(--text-3)" }}>Meta 12 — Légendes et métadonnées.</div>
+            <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.02em" }}>Titre 26 - Recrutement</div>
+            <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.01em" }}>Titre 22 - Pipeline des candidats</div>
+            <div style={{ fontSize: 20, fontWeight: 600 }}>Titre 20 - Section</div>
+            <div style={{ fontSize: 16, fontWeight: 500 }}>Corps 16 - Texte principal lisible et confortable.</div>
+            <div style={{ fontSize: 14, color: "var(--text-2)" }}>Corps 14 - Texte secondaire.</div>
+            <div style={{ fontSize: 13.5, color: "var(--text-2)" }}>Label 13.5 - Étiquettes de champ.</div>
+            <div style={{ fontSize: 12, color: "var(--text-3)" }}>Meta 12 - Légendes et métadonnées.</div>
           </div>
         </Section>
 

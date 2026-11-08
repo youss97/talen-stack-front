@@ -386,8 +386,8 @@
       "saving": "جارٍ الحفظ...",
       "markFailed": "❌ وضع علامة كفاشل",
       "markCompleted": "✓ وضع علامة كناجح",
-      "closedCompleted": "الإدماج ناجح — مغلق.",
-      "closedFailed": "الإدماج فاشل — مغلق."
+      "closedCompleted": "الإدماج ناجح - مغلق.",
+      "closedFailed": "الإدماج فاشل - مغلق."
     }
   }
 }

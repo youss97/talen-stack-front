@@ -69,19 +69,19 @@ export default function UserAddressCard() {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
               <div>
                 <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Pays</p>
-                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.country || "—"}</p>
+                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.country || "-"}</p>
               </div>
               <div>
                 <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Ville</p>
-                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.city || "—"}</p>
+                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.city || "-"}</p>
               </div>
               <div>
                 <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Code postal</p>
-                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.postal_code || "—"}</p>
+                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.postal_code || "-"}</p>
               </div>
               <div>
                 <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">N° fiscal (TAX ID)</p>
-                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.tax_id || "—"}</p>
+                <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.tax_id || "-"}</p>
               </div>
             </div>
           </div>

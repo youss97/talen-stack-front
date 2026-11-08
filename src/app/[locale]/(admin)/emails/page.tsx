@@ -183,7 +183,7 @@ const EmailsPage = () => {
           );
         }
         if (email.status === "draft") {
-          return <span className="text-sm text-gray-400">—</span>;
+          return <span className="text-sm text-gray-400">-</span>;
         }
         return <span className="text-sm">{formatDateTime(email.sent_at)}</span>;
       },

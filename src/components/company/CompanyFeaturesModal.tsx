@@ -132,7 +132,7 @@ export default function CompanyFeaturesModal({
           </div>
         )}
 
-        {/* Body — scrollable */}
+        {/* Body - scrollable */}
         <div className="flex-1 overflow-y-auto px-6 py-5">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3">

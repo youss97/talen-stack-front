@@ -80,7 +80,7 @@
       "emailPlaceholder": "john.doe@example.com",
       "login": "Login",
       "loginPlaceholder": "Leave empty to use the email",
-      "loginHint": "Optional — useful if this person already has an account elsewhere with the same email (each login must be unique platform-wide).",
+      "loginHint": "Optional - useful if this person already has an account elsewhere with the same email (each login must be unique platform-wide).",
       "phone": "Phone",
       "phonePlaceholder": "+212 6 00 00 00 00",
       "password": "Password",

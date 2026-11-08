@@ -1,0 +1,100 @@
+{
+  "title": "Évaluations",
+  "subtitle": "TALOPSIA Profile - évaluation de la personnalité et des comportements professionnels",
+  "newButton": "Nouvelle évaluation",
+  "empty": "Aucune évaluation pour le moment",
+  "columns": {
+    "candidate": "Candidat",
+    "status": "Statut",
+    "createdAt": "Créée le",
+    "link": "Lien",
+    "copyLink": "Copier le lien"
+  },
+  "status": {
+    "pending": "En attente",
+    "in_progress": "En cours",
+    "completed": "Terminée",
+    "expired": "Expirée"
+  },
+  "actions": {
+    "viewReport": "Voir le rapport"
+  },
+  "toasts": {
+    "createErrorTitle": "Erreur",
+    "createErrorMessage": "Impossible de créer l'évaluation",
+    "deleteSuccessTitle": "Évaluation supprimée",
+    "deleteErrorTitle": "Erreur",
+    "deleteErrorMessage": "Impossible de supprimer l'évaluation",
+    "linkCopied": "Lien copié"
+  },
+  "deleteConfirm": {
+    "title": "Supprimer cette évaluation ?",
+    "message": "Cette action est irréversible. Les réponses et résultats associés seront définitivement supprimés."
+  },
+  "newModal": {
+    "title": "Nouvelle évaluation TALOPSIA Profile",
+    "subtitle": "Sélectionnez un candidat existant du vivier de talents",
+    "cvLabel": "Candidat",
+    "cvPlaceholder": "Rechercher un candidat...",
+    "cvEmpty": "Aucun candidat trouvé",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "creating": "Création...",
+    "linkLabel": "Lien à partager avec le candidat",
+    "linkHint": "Ce lien permet au candidat de passer l'évaluation sans créer de compte. Il expire après 30 jours.",
+    "done": "Terminé"
+  },
+  "report": {
+    "title": "Rapport TALOPSIA Profile",
+    "subtitle": "15 dimensions, patterns, alignement et guide d'entretien",
+    "patternsTitle": "Patterns principaux",
+    "dimensionsTitle": "Dimensions",
+    "alignmentTitle": "Alignement avec le poste",
+    "interviewGuideTitle": "Guide d'entretien",
+    "alignmentLabels": {
+      "very_aligned": "Très aligné",
+      "aligned": "Aligné",
+      "partially_aligned": "Partiellement aligné",
+      "to_review": "À examiner"
+    }
+  },
+  "jobProfile": {
+    "tab": "Profil TALOPSIA du poste",
+    "title": "Job Profile TALOPSIA",
+    "subtitle": "Importance de chaque dimension pour ce poste (0 = non évalué, 4 = très important). Une importance n'est jamais un score minimum requis.",
+    "hint": "L'importance indique à quel point une dimension compte pour ce poste. Elle ne filtre, ne rejette ni ne recommande jamais automatiquement un candidat - elle alimente uniquement l'alignement qualitatif affiché dans le rapport recruteur.",
+    "error": "Impossible de charger le Job Profile",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saved": "Job Profile enregistré",
+    "saveError": "Erreur lors de l'enregistrement",
+    "importance": {
+      "0": "Non évalué",
+      "1": "Faible",
+      "2": "Modérée",
+      "3": "Importante",
+      "4": "Très importante"
+    }
+  },
+  "categories": {
+    "personality": "Personnalité",
+    "professional_behavior": "Comportements professionnels"
+  },
+  "dimensions": {
+    "Openness": "Ouverture",
+    "Conscientiousness": "Conscienciosité",
+    "Extraversion": "Extraversion",
+    "Agreeableness": "Agréabilité",
+    "EmotionalStability": "Stabilité émotionnelle",
+    "ResultsOrientation": "Orientation résultats",
+    "OrganizationStructure": "Organisation & structure",
+    "Autonomy": "Autonomie",
+    "Adaptability": "Adaptabilité",
+    "DecisionMaking": "Prise de décision",
+    "InfluenceAssertiveness": "Influence & assertivité",
+    "Cooperation": "Coopération",
+    "Leadership": "Leadership",
+    "RigorAttentionToDetail": "Rigueur & sens du détail",
+    "PressureManagement": "Gestion de la pression"
+  }
+}

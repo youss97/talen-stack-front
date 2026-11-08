@@ -17,6 +17,7 @@ const NAMESPACES = [
   "cvs",
   "dashboard",
   "emails",
+  "evaluations",
   "integrations",
   "interviewModals",
   "landing",
@@ -31,9 +32,8 @@ const NAMESPACES = [
   "recruitmentRequests",
   "roles",
   "settings",
-  "statistics",
+  "pilotage",
   "subscriptions",
-  "tests",
   "users",
 ] as const;
 

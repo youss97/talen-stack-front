@@ -7,7 +7,7 @@ export interface ClampedPosition {
 
 /**
  * Position "fixed" pour un popup ancré à un bouton déclencheur, mais toujours contenue dans
- * le viewport — contrairement à un simple `absolute end-0`, qui suppose que le bouton est
+ * le viewport - contrairement à un simple `absolute end-0`, qui suppose que le bouton est
  * proche du bord droit de son conteneur (faux par ex. dans le menu mobile déplié du header,
  * où les boutons langue/notifications se retrouvent à gauche de l'écran, poussant le popup
  * entièrement hors-écran à gauche).

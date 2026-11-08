@@ -113,7 +113,7 @@
       "sourcePlaceholder": "مثال: توصية، LinkedIn، معرض مهني...",
       "sourceEmpty": "غير محدد",
       "sources": {
-        "placeholder": "— اختر —",
+        "placeholder": "- اختر -",
         "website": "عبر الموقع",
         "referral": "عبر التوصية",
         "prospecting": "عبر التنقيب",
@@ -146,7 +146,7 @@
       "adminEmailPlaceholder": "admin@example.com",
       "adminLogin": "معرّف الدخول",
       "adminLoginPlaceholder": "اتركه فارغًا لاستخدام البريد الإلكتروني",
-      "adminLoginHint": "اختياري — مفيد إذا كان لهذا الشخص حساب آخر بنفس البريد الإلكتروني.",
+      "adminLoginHint": "اختياري - مفيد إذا كان لهذا الشخص حساب آخر بنفس البريد الإلكتروني.",
       "adminFirstNamePlaceholder": "John",
       "adminLastNamePlaceholder": "Doe",
       "password": "كلمة المرور",

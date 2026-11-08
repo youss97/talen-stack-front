@@ -14,6 +14,7 @@ import MultiSelect from "@/components/form/MultiSelect";
 import CurrencySelector from "@/components/ui/currency-selector/CurrencySelector";
 import DatePicker from "@/components/form/date-picker";
 import RichTextEditor from "@/components/form/RichTextEditor";
+import CallRecordingField from "./CallRecordingField";
 import {
   createRecruiterSchema,
   updateRecruiterSchema,
@@ -96,7 +97,7 @@ export default function RecruiterFormModal({
       request_id: "",
       cv_id: "",
       workflow_status: "draft", // Toujours créer en brouillon
-      currently_employed: undefined, // Aucun choix par défaut (2.1) — sélection obligatoire à la publication
+      currently_employed: undefined, // Aucun choix par défaut (2.1) - sélection obligatoire à la publication
       current_contract_type: "",
       current_salary: undefined,
       daily_rate: undefined,
@@ -132,7 +133,7 @@ export default function RecruiterFormModal({
   const availabilityType = watch("availability_type");
   const availabilityNegotiable = watch("availability_negotiable");
   // Prétentions : basées sur les types de contrat SOUHAITÉS pour l'offre (offer_contract_types),
-  // pas sur le contrat actuel du candidat — CDI souhaité → salaire, Freelance souhaité → TJM,
+  // pas sur le contrat actuel du candidat - CDI souhaité → salaire, Freelance souhaité → TJM,
   // les deux souhaités → les deux affichés (conditions indépendantes, pas d'exclusion mutuelle).
   // Même pattern que ApplicationRequestFormModal.tsx (isFreelance/hasSalary).
   const offerTypes = (watch("offer_contract_types") || []).filter(Boolean) as string[];
@@ -166,7 +167,7 @@ export default function RecruiterFormModal({
   //   }
   // }, [cvId, getCVById, isEditing]);
 
-  // Load Request details when selected — se déclenche uniquement pour une sélection manuelle
+  // Load Request details when selected - se déclenche uniquement pour une sélection manuelle
   // en création vierge : ni en édition, ni en duplication (où `request_id` est déjà pré-rempli
   // et ne doit pas être écrasé par les valeurs par défaut de la demande).
   useEffect(() => {
@@ -177,11 +178,11 @@ export default function RecruiterFormModal({
         if (request.contract_type) {
           setValue("offer_contract_types", [request.contract_type]);
         }
-        // Hériter de la devise de la demande (2.3) — reste modifiable par l'utilisateur
+        // Hériter de la devise de la demande (2.3) - reste modifiable par l'utilisateur
         if (request.currency) {
           setValue("currency", request.currency as CreateRecruiterFormData["currency"]);
         }
-        // Initialize languages from request — accepte string[] (ancien) ou {language, level}[] (1.3)
+        // Initialize languages from request - accepte string[] (ancien) ou {language, level}[] (1.3)
         if (request.languages && request.languages.length > 0) {
           const initialLanguages = (request.languages as Array<string | { language: string; level?: number }>).map((lang) =>
             typeof lang === "string"
@@ -196,7 +197,7 @@ export default function RecruiterFormModal({
   }, [requestId, getRequestById, setValue, recruiter]);
 
   // Ne réinitialiser le formulaire qu'à l'ouverture de la modale ou au changement de
-  // candidature éditée — jamais sur un simple re-render du parent qui repasserait une
+  // candidature éditée - jamais sur un simple re-render du parent qui repasserait une
   // référence `recruiter` différente pendant que l'utilisateur est en train de saisir
   // (ex: type de contrat "Freelance" silencieusement réinitialisé vers "salaire mensuel").
   const resetKeyRef = useRef<string | null>(null);
@@ -345,77 +346,103 @@ export default function RecruiterFormModal({
     languages: t("fieldLabels.languages"),
   };
 
+  // Ordre d'apparition visuelle des champs dans le formulaire (correspond aux id="rf-field-*"
+  // posés sur leur conteneur) - sert à retrouver le PREMIER champ en erreur, pas n'importe lequel.
+  const FIELD_ORDER = [
+    "request_id", "cv_id", "adjusted_experience", "currently_employed", "current_contract_type",
+    "daily_rate", "package_rate", "current_salary", "offer_contract_types",
+    "salary_expectation", "daily_rate_expectation", "availability_reason",
+    "availability_custom_value", "availability_custom_unit", "recruiter_interview_date",
+    "qualification_report", "qualification_score", "status",
+  ];
+
+  // Fait défiler le formulaire jusqu'au premier champ en erreur (parmi `fieldKeys`, dans l'ordre
+  // d'apparition) et lui donne le focus - plus utile qu'un simple retour en haut du formulaire,
+  // qui n'indique pas où se trouve réellement l'erreur.
+  const scrollToFirstErrorField = (fieldKeys: string[]) => {
+    const target = FIELD_ORDER.find((key) => fieldKeys.includes(key));
+    const el = target ? document.getElementById(`rf-field-${target}`) : null;
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.querySelector<HTMLElement>("input, select, textarea, button, [tabindex]")?.focus({ preventScroll: true });
+    } else {
+      // Repli : champ non localisable (ex: hors de FIELD_ORDER) - remonter en haut du formulaire.
+      document.querySelector(".custom-scrollbar")?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   // Champs requis uniquement à la publication (pas au brouillon) : situation actuelle/salaire,
   // salaire souhaité, type(s) de contrat souhaité(s) et statut. Vérifiés manuellement (plutôt
   // qu'en yup) car ils dépendent du contrat actuel/souhaité affiché, et ne doivent jamais
-  // bloquer "Enregistrer brouillon".
-  const validatePublishRequiredFields = (): boolean => {
+  // bloquer "Enregistrer brouillon". Retourne la liste des champs en erreur (vide = valide).
+  const validatePublishRequiredFields = (): string[] => {
     const values = getValues();
-    let hasError = false;
+    const failedFields: string[] = [];
 
     if (values.currently_employed == null) {
-      setError("currently_employed", { message: t("fieldLabels.currently_employed") + " est requis" });
-      hasError = true;
+      setError("currently_employed", { message: t("fieldRequiredMessage", { field: t("fieldLabels.currently_employed") }) });
+      failedFields.push("currently_employed");
     }
 
     if (!values.salary_confidential) {
       if (values.current_contract_type === "Freelance") {
         if (!values.daily_rate) {
-          setError("daily_rate", { message: t("fieldLabels.daily_rate") + " est requis" });
-          hasError = true;
+          setError("daily_rate", { message: t("fieldRequiredMessage", { field: t("fieldLabels.daily_rate") }) });
+          failedFields.push("daily_rate");
         }
       } else if (values.current_contract_type === "Forfait") {
         if (!values.package_rate) {
-          setError("package_rate", { message: t("fieldLabels.package_rate") + " est requis" });
-          hasError = true;
+          setError("package_rate", { message: t("fieldRequiredMessage", { field: t("fieldLabels.package_rate") }) });
+          failedFields.push("package_rate");
         }
       } else if (!values.current_salary) {
-        setError("current_salary", { message: t("fieldLabels.current_salary") + " est requis" });
-        hasError = true;
+        setError("current_salary", { message: t("fieldRequiredMessage", { field: t("fieldLabels.current_salary") }) });
+        failedFields.push("current_salary");
       }
     }
 
     if (!values.desired_salary_deferred) {
       if (wantsSalaryExpectation && !values.salary_expectation) {
-        setError("salary_expectation", { message: t("fieldLabels.salary_expectation") + " est requis" });
-        hasError = true;
+        setError("salary_expectation", { message: t("fieldRequiredMessage", { field: t("fieldLabels.salary_expectation") }) });
+        failedFields.push("salary_expectation");
       }
       if (wantsTjmExpectation && !values.daily_rate_expectation) {
-        setError("daily_rate_expectation", { message: t("fieldLabels.daily_rate_expectation") + " est requis" });
-        hasError = true;
+        setError("daily_rate_expectation", { message: t("fieldRequiredMessage", { field: t("fieldLabels.daily_rate_expectation") }) });
+        failedFields.push("daily_rate_expectation");
       }
     }
 
     if (!values.offer_contract_types || values.offer_contract_types.length === 0) {
-      setError("offer_contract_types", { message: t("fieldLabels.offer_contract_types") + " est requis" });
-      hasError = true;
+      setError("offer_contract_types", { message: t("fieldRequiredMessage", { field: t("fieldLabels.offer_contract_types") }) });
+      failedFields.push("offer_contract_types");
     }
 
     if (!values.status) {
-      setError("status", { message: t("fieldLabels.status") + " est requis" });
-      hasError = true;
+      setError("status", { message: t("fieldRequiredMessage", { field: t("fieldLabels.status") }) });
+      failedFields.push("status");
     }
 
-    return !hasError;
+    return failedFields;
   };
 
   // Bouton "Publier" en type="button" (pas "submit") : la validation des champs requis à la
   // publication est manuelle (voir validatePublishRequiredFields ci-dessus), donc on déclenche
-  // nous-mêmes handleSubmit uniquement si elle passe — sinon rien ne se soumet.
+  // nous-mêmes handleSubmit uniquement si elle passe - sinon rien ne se soumet.
   const handlePublishClick = () => {
     setValue("workflow_status", "active");
-    if (validatePublishRequiredFields()) {
+    const failedFields = validatePublishRequiredFields();
+    if (failedFields.length === 0) {
       handleSubmit(handleFormSubmit)();
     } else {
-      const el = document.querySelector(".custom-scrollbar");
-      if (el) el.scrollTo({ top: 0, behavior: "smooth" });
+      setMissingFields(failedFields.map((k) => FIELD_LABELS[k] || k));
+      scrollToFirstErrorField(failedFields);
     }
   };
 
   const handleFormSubmit = (data: CreateRecruiterFormData) => {
     setMissingFields([]);
     // Nettoyer les lignes de langue réellement vides (ex: ligne "+" ajoutée puis non remplie)
-    // uniquement au moment de l'envoi — ne jamais faire ce filtrage à l'affichage (voir useEffect
+    // uniquement au moment de l'envoi - ne jamais faire ce filtrage à l'affichage (voir useEffect
     // de pré-remplissage ci-dessus, corrigé pour ne plus perdre de langues existantes en base).
     const cleanedData = {
       ...data,
@@ -463,16 +490,15 @@ export default function RecruiterFormModal({
       ) : (
         <form onSubmit={handleSubmit(handleFormSubmit, (formErrors) => {
           // Lister les champs en erreur pour informer l'utilisateur (sinon le bouton "paraît" bloqué)
-          const labels = Object.keys(formErrors).map((k) => FIELD_LABELS[k] || k);
-          setMissingFields(labels);
-          // Remonter en haut du formulaire pour voir les erreurs
-          const el = document.querySelector(".custom-scrollbar");
-          if (el) el.scrollTo({ top: 0, behavior: "smooth" });
+          const failedFields = Object.keys(formErrors);
+          setMissingFields(failedFields.map((k) => FIELD_LABELS[k] || k));
+          // Défiler jusqu'au premier champ en erreur (plus utile qu'un simple retour en haut)
+          scrollToFirstErrorField(failedFields);
         })}>
           <div className="max-h-[60vh] overflow-y-auto px-6 sm:px-8 py-6 custom-scrollbar">
             <div className="grid grid-cols-1 gap-6">
 
-            {/* Checkbox Anonymiser — en tête du formulaire pour un choix fait dès le départ */}
+            {/* Checkbox Anonymiser - en tête du formulaire pour un choix fait dès le départ */}
             <div className="flex items-start gap-3 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg">
               <input
                 type="checkbox"
@@ -497,7 +523,7 @@ export default function RecruiterFormModal({
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
+                <div id="rf-field-request_id">
                   <InfiniteSelect<ApplicationRequest>
                     label={t("offer")}
                     value={requestId}
@@ -517,17 +543,16 @@ export default function RecruiterFormModal({
                   )}
                 </div>
 
-                <div>
+                <div id="rf-field-cv_id">
                   <CVInfiniteSelect
                     label={t("cvLabel")}
                     value={cvId}
                     onChange={(value, selectedItem) => {
-                      console.log("CV Selected - Value:", value, "Item:", selectedItem);
                       setValue("cv_id", Array.isArray(value) ? value[0] : value);
                       const cv = Array.isArray(selectedItem) ? selectedItem[0] || null : selectedItem || null;
                       setSelectedCV(cv);
                       // Un CV déjà marqué anonyme dans le vivier doit rester anonyme une fois
-                      // proposé en candidature — sinon le nom réel finit par fuiter dans les
+                      // proposé en candidature - sinon le nom réel finit par fuiter dans les
                       // notifications alors que le recruteur pensait le candidat protégé.
                       // Pré-coché seulement (le recruteur garde la main pour décocher).
                       if (cv && String(cv.is_anonymous) === "true" && !isEditing) {
@@ -558,7 +583,7 @@ export default function RecruiterFormModal({
                   </div>
 
                   {/* Champ pour ajuster l'expérience */}
-                  <div>
+                  <div id="rf-field-adjusted_experience">
                     <Label>{t("adjustedExperienceLabel")}</Label>
                     <input
                       type="number"
@@ -597,7 +622,7 @@ export default function RecruiterFormModal({
                 {t("sections.currentSituation")}
               </h3>
 
-              <div>
+              <div id="rf-field-currently_employed">
                 <Label>{t("currentSituationLabel")} <span className="text-error-500">*</span></Label>
                 <div className="flex gap-3">
                   <button
@@ -625,7 +650,7 @@ export default function RecruiterFormModal({
                 </div>
               </div>
 
-              <div>
+              <div id="rf-field-current_contract_type">
                 <Label>
                   {t("currentContractTypeLabel")} <span className="text-error-500">*</span>
                 </Label>
@@ -660,7 +685,7 @@ export default function RecruiterFormModal({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {currentContractType === "Freelance" ? (
-                  <div>
+                  <div id="rf-field-daily_rate">
                     <Label>{t("dailyRateLabel")} {!salaryConfidential && <span className="text-error-500">*</span>}</Label>
                     <input
                       type="number"
@@ -672,7 +697,7 @@ export default function RecruiterFormModal({
                     {errors.daily_rate && <p className="mt-1 text-sm text-error-500">{errors.daily_rate.message}</p>}
                   </div>
                 ) : currentContractType === "Forfait" ? (
-                  <div>
+                  <div id="rf-field-package_rate">
                     <Label>{t("packageLabel")} {!salaryConfidential && <span className="text-error-500">*</span>}</Label>
                     <input
                       type="number"
@@ -684,7 +709,7 @@ export default function RecruiterFormModal({
                     {errors.package_rate && <p className="mt-1 text-sm text-error-500">{errors.package_rate.message}</p>}
                   </div>
                 ) : (
-                  <div>
+                  <div id="rf-field-current_salary">
                     <Label>{t("monthlySalaryLabel")} {!salaryConfidential && <span className="text-error-500">*</span>}</Label>
                     <input
                       type="number"
@@ -750,7 +775,7 @@ export default function RecruiterFormModal({
                 {t("sections.desiredContractTypes")} <span className="text-error-500">*</span>
               </h3>
 
-              <div>
+              <div id="rf-field-offer_contract_types">
                 <MultiSelect
                   label=""
                   onChange={(value) => setValue("offer_contract_types", value)}
@@ -778,7 +803,7 @@ export default function RecruiterFormModal({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {wantsSalaryExpectation && (
-                  <div>
+                  <div id="rf-field-salary_expectation">
                     <Label>{t("desiredMonthlySalaryLabel")} {!desiredSalaryDeferred && <span className="text-error-500">*</span>}</Label>
                     <input
                       type="number"
@@ -791,7 +816,7 @@ export default function RecruiterFormModal({
                   </div>
                 )}
                 {wantsTjmExpectation && (
-                  <div>
+                  <div id="rf-field-daily_rate_expectation">
                     <Label>{t("desiredDailyRateLabel")} {!desiredSalaryDeferred && <span className="text-error-500">*</span>}</Label>
                     <input
                       type="number"
@@ -901,7 +926,7 @@ export default function RecruiterFormModal({
               </div>
 
               {availabilityType === "immediate" && (
-                <div>
+                <div id="rf-field-availability_reason">
                   <Label>
                     {t("immediateReasonLabel")} <span className="text-error-500">*</span>
                   </Label>
@@ -921,7 +946,7 @@ export default function RecruiterFormModal({
 
               {availabilityType === "other" && (
                 <div className="grid grid-cols-2 gap-4">
-                  <div>
+                  <div id="rf-field-availability_custom_value">
                     <Label>
                       {t("valueLabel")} <span className="text-error-500">*</span>
                     </Label>
@@ -938,7 +963,7 @@ export default function RecruiterFormModal({
                       </p>
                     )}
                   </div>
-                  <div>
+                  <div id="rf-field-availability_custom_unit">
                     <Label>
                       {t("unitLabel")} <span className="text-error-500">*</span>
                     </Label>
@@ -993,7 +1018,7 @@ export default function RecruiterFormModal({
               </h3>
 
               {/* Date entretien recruteur */}
-              <div>
+              <div id="rf-field-recruiter_interview_date">
                 <DatePicker
                   id="recruiter_interview_date"
                   label={t("interviewDateLabel")}
@@ -1010,7 +1035,7 @@ export default function RecruiterFormModal({
                 )}
               </div>
               
-              <div>
+              <div id="rf-field-qualification_report">
                 <Label>
                   {t("qualificationReportLabel")} <span className="text-error-500">*</span>
                 </Label>
@@ -1032,6 +1057,16 @@ export default function RecruiterFormModal({
                   </p>
                 )}
               </div>
+
+              {/* Enregistrement de l'échange téléphonique - uniquement sur une candidature déjà
+                  créée (pas en mode création, il n'y a pas encore d'id à attacher). */}
+              {isEditing && recruiter?.id && (
+                <CallRecordingField
+                  applicationId={recruiter.id}
+                  recordingUrl={recruiter.call_recording_url}
+                  recordingCreatedAt={recruiter.call_recording_created_at}
+                />
+              )}
 
               {/* Compétences évaluées après entretien (facultatif) */}
               <div>
@@ -1142,7 +1177,7 @@ export default function RecruiterFormModal({
                 )}
               </div>
 
-              <div>
+              <div id="rf-field-qualification_score">
                 <div className="mb-1.5 flex items-center justify-between gap-2">
                   <Label>{t("qualificationScoreLabel")}</Label>
                   <button
@@ -1186,7 +1221,7 @@ export default function RecruiterFormModal({
                 )}
               </div>
 
-              <div>
+              <div id="rf-field-status">
                 <Label>{t("applicationStatusLabel")} <span className="text-error-500">*</span></Label>
                 <select
                   {...register("status")}

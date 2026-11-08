@@ -65,7 +65,7 @@ export const subscriptionApi = createApi({
       providesTags: (_r, _e, companyId) => [{ type: "CompanyPlan", id: companyId }],
     }),
 
-    // POST /subscriptions/companies/:companyId/remind — relance (email + notif in-app)
+    // POST /subscriptions/companies/:companyId/remind - relance (email + notif in-app)
     remindCompany: builder.mutation<{ notified: number }, { companyId: string; message?: string }>({
       query: ({ companyId, message }) => ({
         url: `/subscriptions/companies/${companyId}/remind`,

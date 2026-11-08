@@ -56,7 +56,7 @@
     "sendErrorTitle": "Error",
     "sendErrorMessage": "Error while sending the email",
     "cancelSuccessTitle": "Success",
-    "cancelSuccessMessage": "Schedule cancelled — email reverted to draft",
+    "cancelSuccessMessage": "Schedule cancelled - email reverted to draft",
     "cancelErrorTitle": "Error",
     "cancelErrorMessage": "Error while cancelling the schedule"
   },

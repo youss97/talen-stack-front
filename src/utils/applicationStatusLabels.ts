@@ -1,6 +1,6 @@
 /**
  * Traduction de secours pour les codes de statut internes (anglais) qui ne correspondent à
- * aucun statut configuré par la société (table application_statuses) — évite qu'un statut
+ * aucun statut configuré par la société (table application_statuses) - évite qu'un statut
  * brut type "in_progress"/"pending" s'affiche tel quel dans l'UI si la société n'a pas
  * (encore) configuré de statut portant exactement ce nom.
  */

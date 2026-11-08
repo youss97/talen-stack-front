@@ -43,7 +43,7 @@ export const emailTemplateApi = createApi({
           : ["EmailTemplate"],
     }),
 
-    // Recherche paginée par nom pour un type — utilisé par le select autocomplete (TemplatePickerModal)
+    // Recherche paginée par nom pour un type - utilisé par le select autocomplete (TemplatePickerModal)
     getEmailTemplatesForSelect: builder.infiniteQuery<
       PaginatedResponse<EmailTemplate>,
       { type: EmailTemplateType; search?: string },

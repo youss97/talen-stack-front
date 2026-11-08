@@ -32,7 +32,7 @@ const AppSidebar: React.FC = () => {
   const isRtl = locale === "ar";
   const { isExpanded, isMobileOpen, isHovered, setIsHovered, toggleMobileSidebar } = useSidebar();
 
-  // Ferme la sidebar mobile après le choix d'un module — ne fait rien sur desktop (isMobileOpen
+  // Ferme la sidebar mobile après le choix d'un module - ne fait rien sur desktop (isMobileOpen
   // y est toujours false, donc jamais ré-ouverte par erreur en cliquant un lien).
   const closeMobileSidebar = () => {
     if (isMobileOpen) toggleMobileSidebar();
@@ -42,9 +42,9 @@ const AppSidebar: React.FC = () => {
   const user = useSelector((state: RootState) => state.auth.user);
 
   // startsWith (pas juste égalité stricte) pour que les sous-routes (ex. /talent-pool/extract)
-  // gardent leur module de la sidebar en surbrillance — sauf "/" qui matcherait sinon toute la
+  // gardent leur module de la sidebar en surbrillance - sauf "/" qui matcherait sinon toute la
   // sidebar. useNavigation.ts traduit déjà "/cvs" (droits) en "/talent-pool" (route réelle) pour
-  // nav.path — comparer directement au pathname réel, sans traduction, est donc correct ici.
+  // nav.path - comparer directement au pathname réel, sans traduction, est donc correct ici.
   const activePathname = pathname;
   const isActive = useCallback(
     (path: string) => path === activePathname || (path !== "/" && activePathname.startsWith(`${path}/`)),
@@ -304,7 +304,7 @@ const AppSidebar: React.FC = () => {
                       : user?.email ?? t("sidebar.user")}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-white/50 truncate">
-                    {user?.role?.name ?? "—"}
+                    {user?.role?.name ?? "-"}
                   </p>
                 </div>
                 <div className="w-2 h-2 rounded-full bg-brand-500 flex-shrink-0" title={t("sidebar.online")} />

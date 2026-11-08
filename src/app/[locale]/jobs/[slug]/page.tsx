@@ -10,6 +10,7 @@ import {
   useGetPublicJobOfferBySlugQuery,
   useSubmitPublicApplicationMutation,
 } from "@/lib/services/publicJobOfferApi";
+import { sanitizeHtml } from "@/utils/sanitizeHtml";
 
 const ThreeParticles = dynamic(() => import("@/components/common/ThreeParticles"), { ssr: false });
 
@@ -248,9 +249,10 @@ export default function PublicJobPage() {
                 <span className="w-1 h-5 rounded-full" style={{ background: BRAND }} />
                 {t("sections.about")}
               </h2>
-              <p className="text-gray-600 whitespace-pre-wrap break-words leading-7 text-[15px]">
-                {offer.description}
-              </p>
+              <div
+                className="text-gray-600 break-words leading-7 text-[15px] [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:underline"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(offer.description) }}
+              />
             </motion.div>
 
             {/* Skills */}

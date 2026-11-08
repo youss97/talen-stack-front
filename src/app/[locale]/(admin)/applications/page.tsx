@@ -139,7 +139,7 @@ export default function ApplicationsPage() {
   const [isKanbanView, setIsKanbanView] = useState(searchParamsForView.get("view") === "kanban");
   // Resynchronise avec l'URL à chaque navigation : quand on revient de la fiche détail
   // (router.push("/applications?view=kanban")), Next.js réutilise souvent l'instance de cette
-  // page déjà montée (cache de navigation côté client) plutôt que de la remonter — l'état
+  // page déjà montée (cache de navigation côté client) plutôt que de la remonter - l'état
   // initial figé par useState() ci-dessus ne serait alors jamais réévalué et resterait "false",
   // faisant retomber l'utilisateur sur la vue Tableau au lieu du Kanban dont il venait.
   useEffect(() => {
@@ -487,7 +487,7 @@ export default function ApplicationsPage() {
   ];
 
   const router = useRouter();
-  // 3.1 — Le détail est désormais une page dédiée
+  // 3.1 - Le détail est désormais une page dédiée
   const handleRowClick = async (application: Recruiter) => {
     router.push(`/applications/${application.id}${isKanbanView ? "?from=kanban" : ""}`);
   };

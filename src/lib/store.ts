@@ -20,14 +20,14 @@ import { interviewApi } from './services/interviewApi';
 import { integrationApi } from './services/integrationApi';
 import { subscriptionApi } from './services/subscriptionApi';
 import { statsApi } from './services/statsApi';
+import { pilotageApi } from './services/pilotageApi';
 import { businessCardApi } from './services/businessCardApi';
 import { notificationApi } from './services/notificationApi';
 import { landingApi } from './services/landingApi';
 import { supportApi } from './services/supportApi';
 import { crmApi } from './services/crmApi';
 import { crmIndustryApi } from './services/crmIndustryApi';
-import { testQuestionApi } from './services/testQuestionApi';
-import { testSessionApi } from './services/testSessionApi';
+import { talopsiaApi } from './services/talopsiaApi';
 import authReducer, { logout } from './slices/authSlice';
 import { errorToastMiddleware } from './errorToastMiddleware';
 
@@ -53,14 +53,14 @@ const apiMiddlewares = [
   integrationApi.middleware,
   subscriptionApi.middleware,
   statsApi.middleware,
+  pilotageApi.middleware,
   businessCardApi.middleware,
   notificationApi.middleware,
   landingApi.middleware,
   supportApi.middleware,
   crmApi.middleware,
   crmIndustryApi.middleware,
-  testQuestionApi.middleware,
-  testSessionApi.middleware,
+  talopsiaApi.middleware,
 ];
 
 const apiResetters = [
@@ -85,14 +85,14 @@ const apiResetters = [
   integrationApi.util.resetApiState,
   subscriptionApi.util.resetApiState,
   statsApi.util.resetApiState,
+  pilotageApi.util.resetApiState,
   businessCardApi.util.resetApiState,
   notificationApi.util.resetApiState,
   landingApi.util.resetApiState,
   supportApi.util.resetApiState,
   crmApi.util.resetApiState,
   crmIndustryApi.util.resetApiState,
-  testQuestionApi.util.resetApiState,
-  testSessionApi.util.resetApiState,
+  talopsiaApi.util.resetApiState,
 ];
 
 const appReducer = combineReducers({
@@ -118,14 +118,14 @@ const appReducer = combineReducers({
   [integrationApi.reducerPath]: integrationApi.reducer,
   [subscriptionApi.reducerPath]: subscriptionApi.reducer,
   [statsApi.reducerPath]: statsApi.reducer,
+  [pilotageApi.reducerPath]: pilotageApi.reducer,
   [businessCardApi.reducerPath]: businessCardApi.reducer,
   [notificationApi.reducerPath]: notificationApi.reducer,
   [landingApi.reducerPath]: landingApi.reducer,
   [supportApi.reducerPath]: supportApi.reducer,
   [crmApi.reducerPath]: crmApi.reducer,
   [crmIndustryApi.reducerPath]: crmIndustryApi.reducer,
-  [testQuestionApi.reducerPath]: testQuestionApi.reducer,
-  [testSessionApi.reducerPath]: testSessionApi.reducer,
+  [talopsiaApi.reducerPath]: talopsiaApi.reducer,
 });
 
 const baseStore = configureStore({
@@ -142,11 +142,11 @@ const resetApp = () => {
   apiResetters.forEach((reset) => baseStore.dispatch(reset()));
 };
 
-// Vide uniquement les caches RTK Query (pas l'état d'auth) — à appeler juste après une connexion
+// Vide uniquement les caches RTK Query (pas l'état d'auth) - à appeler juste après une connexion
 // réussie. Sans ça, si un utilisateur se connecte à un second compte SANS passer par
 // "Déconnexion" (qui appelle resetApp), les données mises en cache par la session précédente
-// (ex: offres, liens publics, CV...) restent dans le store et peuvent s'afficher brièvement —
-// voire durablement selon le cache — pour le nouveau compte, malgré l'auth bien à jour.
+// (ex: offres, liens publics, CV...) restent dans le store et peuvent s'afficher brièvement -
+// voire durablement selon le cache - pour le nouveau compte, malgré l'auth bien à jour.
 const resetApiCaches = () => {
   apiResetters.forEach((reset) => baseStore.dispatch(reset()));
 };

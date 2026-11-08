@@ -386,8 +386,8 @@
       "saving": "Saving...",
       "markFailed": "❌ Mark as failed",
       "markCompleted": "✓ Mark as successful",
-      "closedCompleted": "Integration successful — closed.",
-      "closedFailed": "Integration failed — closed."
+      "closedCompleted": "Integration successful - closed.",
+      "closedFailed": "Integration failed - closed."
     }
   }
 }

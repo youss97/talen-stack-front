@@ -184,7 +184,7 @@ export default function CrmCompanyDetailModal({ isOpen, onClose, crmCompanyId }:
                       <p className="text-sm font-medium text-gray-800 dark:text-white flex items-center gap-1.5">
                         {contact.is_primary && <Star size={14} strokeWidth={1.8} className="text-amber-400 fill-amber-400" />}
                         {contact.first_name} {contact.last_name}
-                        {contact.position && <span className="text-gray-400 font-normal"> — {contact.position}</span>}
+                        {contact.position && <span className="text-gray-400 font-normal"> - {contact.position}</span>}
                       </p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">
                         {[contact.email, contact.phone].filter(Boolean).join(" · ")}

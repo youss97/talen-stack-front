@@ -6,6 +6,24 @@
     "permissionError": "Microphone unavailable: allow microphone access in your browser.",
     "listen": "Voice message"
   },
+  "callRecording": {
+    "label": "Phone call recording",
+    "notice": "Put the phone on speaker, then click \"Record\". Ask the candidate for consent first. This recording is automatically deleted 7 days after it is saved.",
+    "record": "Record the call",
+    "stopRecording": "Stop ({time})",
+    "permissionError": "Microphone unavailable: allow microphone access in your browser.",
+    "uploading": "Uploading...",
+    "uploadError": "Failed to upload the recording. Please try again.",
+    "unsupported": "Recording unavailable: open the app over HTTPS (or localhost) and allow microphone access in your browser.",
+    "download": "Download",
+    "delete": "Delete recording",
+    "deleteConfirmTitle": "Delete this recording?",
+    "deleteConfirmMessage": "This action is permanent.",
+    "deleteError": "Failed to delete. Please try again.",
+    "savedOn": "Recorded on {date}",
+    "expiresOn": "Automatically deleted on {date}",
+    "transcriptionComingSoon": "Automatic transcription: coming soon"
+  },
   "voiceInput": {
     "start": "Dictate with voice",
     "stop": "Stop dictation",

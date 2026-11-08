@@ -89,7 +89,7 @@
   },
   "candidateDetail": {
     "defaultName": "Candidat",
-    "feedbackTitleForStep": "Message — {step}",
+    "feedbackTitleForStep": "Message - {step}",
     "informationSection": "Informations",
     "position": "Poste",
     "reference": "Référence",

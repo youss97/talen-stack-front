@@ -48,7 +48,7 @@ export default function SignInForm() {
       // "Déconnexion", qui vide déjà tout), les requêtes mises en cache sous le compte A restent
       // dans le store RTK Query et peuvent s'afficher pour le compte B (ex: lien public d'une
       // offre, liste de CV...). On vide donc systématiquement les caches API après une connexion
-      // réussie, avant d'entrer dans l'app — l'état d'auth, lui, vient d'être mis à jour par
+      // réussie, avant d'entrer dans l'app - l'état d'auth, lui, vient d'être mis à jour par
       // login.matchFulfilled et n'est pas affecté.
       store.resetApiCaches();
 
@@ -63,7 +63,7 @@ export default function SignInForm() {
         !!u?.company?.parent_company_id ||
         !!u?.client_id ||
         (u?.role?.code || "").toUpperCase().startsWith("CLIENT_MANAGER");
-      router.push(isClientSpace ? '/my-requests' : '/statistics');
+      router.push(isClientSpace ? '/my-requests' : '/pilotage');
     } catch (error) {
       const err = error as ApiError;
       console.error('❌ Erreur de connexion:', err);

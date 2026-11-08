@@ -324,7 +324,7 @@ export default function CompanyLandingPage() {
               <input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder={t("form.emailPlaceholder")} className="h-11 w-full rounded-xl border border-gray-200 px-4 text-sm" />
               <input required type="tel" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder={t("form.phonePlaceholder")} className="h-11 w-full rounded-xl border border-gray-200 px-4 text-sm" />
 
-              {/* CV drop zone — même comportement que le formulaire de candidature à une offre publique */}
+              {/* CV drop zone - même comportement que le formulaire de candidature à une offre publique */}
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-1.5">
                   {t("form.cv")} <span className="text-red-500">*</span>

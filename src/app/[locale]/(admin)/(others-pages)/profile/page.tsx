@@ -44,7 +44,7 @@ function InfoItem({ label, value, icon }: { label: string; value?: string | null
       <div className="min-w-0">
         <p className="text-xs text-gray-400 dark:text-gray-500 mb-0.5">{label}</p>
         <p className="text-sm font-medium text-gray-800 dark:text-white/90 break-words">
-          {value || <span className="text-gray-300 dark:text-gray-600 font-normal">—</span>}
+          {value || <span className="text-gray-300 dark:text-gray-600 font-normal">-</span>}
         </p>
       </div>
     </div>
@@ -60,7 +60,7 @@ function SocialLink({ href, label, icon }: { href?: string | null; label: string
   if (!href) return (
     <div className="flex items-center gap-2 text-gray-300 dark:text-gray-600">
       {icon}<span className="text-sm">{label}</span>
-      <span className="text-xs ms-auto text-gray-200 dark:text-gray-700">—</span>
+      <span className="text-xs ms-auto text-gray-200 dark:text-gray-700">-</span>
     </div>
   );
   const safeHref = normalizeUrl(href);
@@ -155,7 +155,7 @@ export default function Profile() {
         if (key === "photo") {
           if (val instanceof File) fd.append("photo", val);
         } else if (key === "current_password" || key === "new_password") {
-          // Only send password fields if non-empty — empty string fails @MinLength(8)
+          // Only send password fields if non-empty - empty string fails @MinLength(8)
           if (val && String(val).length > 0) fd.append(key, String(val));
         } else if (val !== undefined && val !== null) {
           fd.append(key, String(val));
@@ -183,9 +183,11 @@ export default function Profile() {
   const photoUrl = getImageUrl(user.photo_path) || null;
   const initials = `${user.first_name?.charAt(0) || ""}${user.last_name?.charAt(0) || ""}`.toUpperCase() || "U";
 
-  // Collaborateur (compte client) : l'adresse/localisation vit sur la société cliente, jamais
-  // sur ce compte individuel — toujours vide et non pertinente à afficher ou modifier ici.
-  const isCollaborator = (user.role?.code || "").toUpperCase().startsWith("CLIENT_MANAGER");
+  // Collaborateur (compte client, manager OU admin client) : l'adresse/localisation vit sur la
+  // société cliente, jamais sur ce compte individuel - toujours vide et non pertinente à
+  // afficher ou modifier ici. Les deux rôles côté client sont préfixés "CLIENT_" (CLIENT_MANAGER_
+  // et CLIENT_ADMIN_), à ne pas confondre avec "ADMIN_" (rôle RH du cabinet).
+  const isCollaborator = (user.role?.code || "").toUpperCase().startsWith("CLIENT_");
 
   const tabs: { key: "info" | "social" | "address" | "security"; label: string }[] = [
     { key: "info", label: t("modal.tabs.info") },
@@ -292,7 +294,7 @@ export default function Profile() {
             )}
           </Section>
 
-          {/* Adresse — pas pertinente pour un collaborateur (compte client) : l'adresse est
+          {/* Adresse - pas pertinente pour un collaborateur (compte client) : l'adresse est
               celle de la société cliente, jamais de ce compte individuel */}
           {!isCollaborator && (
             <Section title={t("sections.address")} icon={
@@ -438,7 +440,7 @@ export default function Profile() {
                 </div>
               )}
 
-              {/* Tab: Adresse — jamais proposé à un collaborateur (voir tabs ci-dessus) */}
+              {/* Tab: Adresse - jamais proposé à un collaborateur (voir tabs ci-dessus) */}
               {activeTab === "address" && !isCollaborator && (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField label={t("modal.country")}>

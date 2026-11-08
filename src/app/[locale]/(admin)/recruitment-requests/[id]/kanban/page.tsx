@@ -19,7 +19,7 @@ import { getApiErrorMessage } from "@/utils/errorMessages";
 
 // Étapes par défaut si la demande n'en définit pas
 const DEFAULT_STEPS = ["Proposé", "Entretien RH", "Entretien client", "Offre"];
-// Colonnes terminales (statuts de clôture) — §4.2
+// Colonnes terminales (statuts de clôture) - §4.2
 const TERMINAL_COLUMNS = ["Accepté", "KO", "Désistement"];
 const UNSTARTED = "Non démarré";
 const PER_COLUMN = 6; // pagination par colonne
@@ -56,7 +56,7 @@ export default function RequestKanbanPage() {
     window.addEventListener("resize", updateScrollState);
     return () => window.removeEventListener("resize", updateScrollState);
   }, []);
-  // Modal de clôture (KO / Désistement) — motif obligatoire
+  // Modal de clôture (KO / Désistement) - motif obligatoire
   const [closeModal, setCloseModal] = useState<{ id: string; column: string } | null>(null);
   const [closeReason, setCloseReason] = useState("");
   const [closeError, setCloseError] = useState(false);

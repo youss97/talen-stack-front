@@ -16,7 +16,7 @@ export default function PermissionGuard({ children }: PermissionGuardProps) {
   const { isAuth, permissionsReady, user } = useAppSelector((state) => state.auth);
   const { canAccessPath } = usePermissions();
 
-  // Super admin bypasses ALL permission checks — check directly here as a hard override
+  // Super admin bypasses ALL permission checks - check directly here as a hard override
   const isSuperAdmin = !!(
     user?.role?.code === 'super_admin' ||
     (!user?.company && user?.role?.level != null && user.role.level >= 999)
@@ -58,7 +58,7 @@ export default function PermissionGuard({ children }: PermissionGuardProps) {
     );
   }
 
-  // Super admin cannot access integrations or agenda — redirect to companies
+  // Super admin cannot access integrations or agenda - redirect to companies
   if (isSuperAdmin) {
     if (pathname === "/integrations" || pathname === "/agenda") {
       return null; // effect will redirect

@@ -218,9 +218,14 @@
   "anonymizedOptions": {
     "title": "Anonymized CV",
     "subtitle": "Edit the content, choose the sections and their order, add your own blocks: the preview updates automatically.",
+    "notPersistedWarning": "Changes made here are never saved to the talent's record (talent pool) - they only apply to the anonymized CV. Use the \"Save\" button to keep them as a reusable preset, without ever changing the real profile.",
     "privacyNote": "The talent's name, email, phone and address are never added automatically. Do not type them in your free blocks.",
     "showResponsible": "Show the responsible person (footer)",
-    "editNote": "These changes do not modify the talent's record: they only apply to this PDF.",
+    "editNote": "These changes do not modify the talent's record: they only apply to this PDF. Use \"Save\" to keep and reuse them.",
+    "save": "Save",
+    "saving": "Saving...",
+    "saveSuccess": "Anonymized CV changes saved",
+    "saveError": "Error while saving",
     "orderLabel": "Sections and order",
     "tabEdit": "Edit",
     "tabPreview": "Preview",
@@ -274,6 +279,7 @@
       "experiences": "Work experience",
       "formations": "Education",
       "skills": "Skills",
+      "softSkills": "Soft skills",
       "languages": "Languages",
       "certifications": "Certifications"
     }
@@ -308,7 +314,8 @@
       "contractTypes": "Preferred contract types",
       "notes": "Notes",
       "internalNote": "Internal note (not visible to the client)",
-      "document": "CV document"
+      "document": "CV document",
+      "history": "Update history ({count})"
     },
     "fields": {
       "createdAt": "Added on",
@@ -321,6 +328,13 @@
       "source": "Source",
       "yes": "Yes",
       "no": "No"
+    },
+    "history": {
+      "previousSource": "Previous source",
+      "previousCreator": "Created by (at the time)",
+      "changedBy": "Updated by",
+      "unknownUser": "Unknown",
+      "automaticUpdate": "Automatic update"
     },
     "fallbacks": {
       "positionNotSpecified": "Position not specified",

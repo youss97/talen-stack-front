@@ -113,7 +113,7 @@
       "city": "City",
       "postalCode": "Postal code",
       "country": "Country",
-      "selectCountry": "— Select a country —",
+      "selectCountry": "- Select a country -",
       "status": "Status",
       "phone": "Phone",
       "email": "Email",
@@ -123,13 +123,13 @@
       "lastName": "Last name",
       "adminEmail": "Email",
       "adminLogin": "Login",
-      "adminLoginHint": "Optional — leave empty to use the email. Useful if this person already administers another company with the same email.",
+      "adminLoginHint": "Optional - leave empty to use the email. Useful if this person already administers another company with the same email.",
       "password": "Password",
       "notEditable": "Not editable",
       "generatePassword": "Generate",
       "source": "Company source",
       "sources": {
-        "placeholder": "— Select —",
+        "placeholder": "- Select -",
         "website": "Via the website",
         "referral": "Via referral",
         "prospecting": "Via prospecting",
@@ -140,7 +140,7 @@
       "adminPhone": "Administrator phone",
       "position": "Job title / Position",
       "subscriptionPlan": "Subscription plan",
-      "noSubscription": "— No subscription (manual selection) —",
+      "noSubscription": "- No subscription (manual selection) -",
       "planPrefilled": "✓ The modules below have been pre-selected from this plan",
       "accessibleModules": "Accessible modules",
       "deselectAll": "Deselect all",
@@ -170,7 +170,7 @@
       "oneTime": "one-time"
     },
     "moduleCount": "{count, plural, one {# module selected} other {# modules selected}}",
-    "noModuleSelected": "No module selected — full access",
+    "noModuleSelected": "No module selected - full access",
     "buttons": {
       "close": "Close",
       "cancel": "Cancel",
@@ -180,7 +180,7 @@
     }
   },
   "featuresModal": {
-    "title": "Modules — {companyName}",
+    "title": "Modules - {companyName}",
     "subtitle": "Select the modules this company can use",
     "toolbar": {
       "selectedCount": "{selected} / {total} modules selected",
@@ -191,7 +191,7 @@
     "emptyState": "No modules available",
     "error": "Error while saving. Please try again.",
     "footer": {
-      "noneSelected": "No module selected — full access",
+      "noneSelected": "No module selected - full access",
       "selectedCount": "{count, plural, one {# module granted} other {# modules granted}}",
       "saving": "Saving..."
     }

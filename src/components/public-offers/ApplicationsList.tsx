@@ -118,7 +118,7 @@ export default function ApplicationsList({ applications, onConvert, convertingId
                       {formatDateTime(application.created_at)}
                     </td>
                     <td className="px-4 py-3 text-gray-600 dark:text-gray-400 whitespace-nowrap">
-                      {application.referrer ? `${application.referrer.first_name} ${application.referrer.last_name}` : "—"}
+                      {application.referrer ? `${application.referrer.first_name} ${application.referrer.last_name}` : "-"}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-2">

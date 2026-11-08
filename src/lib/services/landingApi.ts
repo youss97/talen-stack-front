@@ -20,7 +20,7 @@ export interface LandingLocalizedContent {
 }
 
 export interface LandingData {
-  // Identité — commune à toutes les langues
+  // Identité - commune à toutes les langues
   logoUrl?: string;
   siteName?: string;
   brandColor?: string;

@@ -113,7 +113,7 @@
       "sourcePlaceholder": "Ex : Recommandation, LinkedIn, Salon professionnel...",
       "sourceEmpty": "Non renseignée",
       "sources": {
-        "placeholder": "— Sélectionner —",
+        "placeholder": "- Sélectionner -",
         "website": "Via le site",
         "referral": "Via recommandation",
         "prospecting": "Via prospection",
@@ -146,7 +146,7 @@
       "adminEmailPlaceholder": "admin@example.com",
       "adminLogin": "Identifiant de connexion",
       "adminLoginPlaceholder": "Laisser vide pour utiliser l'email",
-      "adminLoginHint": "Optionnel — utile si cette personne a déjà un compte ailleurs avec le même email.",
+      "adminLoginHint": "Optionnel - utile si cette personne a déjà un compte ailleurs avec le même email.",
       "adminFirstNamePlaceholder": "John",
       "adminLastNamePlaceholder": "Doe",
       "password": "Mot de passe",

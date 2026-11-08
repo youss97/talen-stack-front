@@ -123,7 +123,7 @@
       "subtitle": "Glissez une carte ici"
     },
     "closeModal": {
-      "title": "Clôturer la candidature — {column}",
+      "title": "Clôturer la candidature - {column}",
       "description": "Indiquez le motif (obligatoire) pour passer la candidature en « {column} ».",
       "placeholder": "Motif…",
       "requiredError": "Le motif est obligatoire.",
@@ -145,6 +145,20 @@
     "subtitleEdit": "Modifiez les informations de la demande",
     "subtitleCreate": "Remplissez tous les champs pour créer une nouvelle demande",
     "validationErrors": "Veuillez corriger les {count} erreur(s) avant de soumettre le formulaire.",
+    "attachments": {
+      "label": "Pièces jointes",
+      "add": "Ajouter un fichier",
+      "uploading": "Envoi en cours...",
+      "hint": "PDF ou image, 2 Mo maximum. Chaque ajout vient s'ajouter aux précédents.",
+      "limitReached": "Limite de {max} pièces jointes atteinte.",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer cette pièce jointe ?",
+      "errorType": "Format non autorisé - PDF ou image uniquement (jpg, png, webp).",
+      "errorSize": "Fichier trop volumineux (2 Mo maximum).",
+      "errorUpload": "Erreur lors de l'envoi du fichier.",
+      "errorDelete": "Erreur lors de la suppression.",
+      "errorDownload": "Impossible d'ouvrir ce fichier."
+    },
     "sections": {
       "general": "1. Informations Générales",
       "skills": "2. Compétences Requises",
@@ -223,9 +237,9 @@
       "variablesLabel": "Part variable",
       "variablesPlaceholder": "Ex: Variable trimestrielle sur CA...",
       "priority": "Urgence",
-      "priorityHelp": "Visible par le client — exprime si le besoin est urgent pour lui",
+      "priorityHelp": "Visible par le client - exprime si le besoin est urgent pour lui",
       "internalPriority": "Priorité",
-      "internalPriorityHelp": "Visible uniquement par le cabinet RH — pour organiser en interne le traitement des besoins",
+      "internalPriorityHelp": "Visible uniquement par le cabinet RH - pour organiser en interne le traitement des besoins",
       "status": "Statut",
       "noteClient": "Note client",
       "noteClientPlaceholder": "Note visible par le client et l'équipe RH...",
@@ -269,14 +283,14 @@
       "update": "Modifier"
     },
     "currencyOptions": {
-      "MAD": "MAD — Dirham marocain (د.م.)",
-      "EUR": "EUR — Euro (€)",
-      "USD": "USD — Dollar américain ($)",
-      "GBP": "GBP — Livre sterling (£)",
-      "TND": "TND — Dinar tunisien (د.ت)",
-      "DZD": "DZD — Dinar algérien (د.ج)",
-      "AED": "AED — Dirham des EAU (د.إ)",
-      "SAR": "SAR — Riyal saoudien (﷼)"
+      "MAD": "MAD - Dirham marocain (د.م.)",
+      "EUR": "EUR - Euro (€)",
+      "USD": "USD - Dollar américain ($)",
+      "GBP": "GBP - Livre sterling (£)",
+      "TND": "TND - Dinar tunisien (د.ت)",
+      "DZD": "DZD - Dinar algérien (د.ج)",
+      "AED": "AED - Dirham des EAU (د.إ)",
+      "SAR": "SAR - Riyal saoudien (﷼)"
     },
     "defaultWorkflowSteps": {
       "proposed": "Proposé",
@@ -304,6 +318,7 @@
     "managerTitle": "Manager",
     "role": "Rôle",
     "descriptionTitle": "Description",
+    "attachmentsTitle": "Pièces jointes",
     "requiredSkillsTitle": "Compétences requises",
     "noSkills": "Aucune compétence renseignée",
     "softSkillsTitle": "Softskills",

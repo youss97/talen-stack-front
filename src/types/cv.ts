@@ -84,6 +84,10 @@ export interface CV {
   is_anonymous?: boolean;
   /** Code stable attribué quand le CV est anonymisé (ex. "CV-00008"), affiché pour le RH à titre de repère. */
   anonymous_code?: string;
+  /** Libellé affiché au format « Candidat DDMMYY-NN » (rang journalier), calculé à la volée. */
+  daily_code?: string | null;
+  /** Préréglage enregistré pour le CV anonymisé (sections + modifications) - séparé des champs réels ci-dessous. */
+  anonymized_cv_overrides?: { sections?: string[]; overrides?: Record<string, unknown> } | null;
   profile_title?: string;
   skills?: string[];
   additional_skills?: string[];

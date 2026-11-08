@@ -5,7 +5,6 @@ import type {
   UpdateApplicationRequestRequest,
   ApplicationRequestPaginationParams,
 } from "@/types/applicationRequest";
-import type { TalopsiaJobProfile, TalopsiaJobProfileEntry } from "@/types/testSession";
 import { baseQueryWithReauth } from "./baseQueryWithReauth";
 
 interface ApplicationRequestPaginatedResponse {
@@ -169,16 +168,31 @@ export const applicationRequestApi = createApi({
       invalidatesTags: (_result, _error, { id }) => [{ type: "ApplicationRequest", id }],
     }),
 
-    // GET /applications/requests/:id/talopsia-profile - Job Profile TALOPSIA (importance 0-4 par dimension)
-    getTalopsiaJobProfile: builder.query<TalopsiaJobProfile, string>({
-      query: (id) => ({ url: `/applications/requests/${id}/talopsia-profile`, method: "GET" }),
-      providesTags: (_result, _error, id) => [{ type: "ApplicationRequest", id: `talopsia-${id}` }],
+    // POST /applications/requests/:id/attachments - Ajouter une pièce jointe (PDF/image, 2 Mo max)
+    uploadRequestAttachment: builder.mutation<ApplicationRequest, { id: string; file: File }>({
+      query: ({ id, file }) => {
+        const formData = new FormData();
+        formData.append("file", file);
+        return { url: `/applications/requests/${id}/attachments`, method: "POST", body: formData };
+      },
+      invalidatesTags: (_result, _error, { id }) => [{ type: "ApplicationRequest", id }],
     }),
 
-    // POST /applications/requests/:id/talopsia-profile - Remplace le Job Profile (dimensions absentes → 0)
-    setTalopsiaJobProfile: builder.mutation<TalopsiaJobProfile, { id: string; entries: TalopsiaJobProfileEntry[] }>({
-      query: ({ id, entries }) => ({ url: `/applications/requests/${id}/talopsia-profile`, method: "POST", body: { entries } }),
-      invalidatesTags: (_result, _error, { id }) => [{ type: "ApplicationRequest", id: `talopsia-${id}` }],
+    // DELETE /applications/requests/:id/attachments/:publicId
+    deleteRequestAttachment: builder.mutation<ApplicationRequest, { id: string; publicId: string }>({
+      query: ({ id, publicId }) => ({
+        url: `/applications/requests/${id}/attachments/${encodeURIComponent(publicId)}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (_result, _error, { id }) => [{ type: "ApplicationRequest", id }],
+    }),
+
+    // GET /applications/requests/:id/attachments/:publicId/download - URL signée (PDF) ou directe (image)
+    getRequestAttachmentDownloadUrl: builder.query<{ url: string; filename: string }, { id: string; publicId: string }>({
+      query: ({ id, publicId }) => ({
+        url: `/applications/requests/${id}/attachments/${encodeURIComponent(publicId)}/download`,
+        method: "GET",
+      }),
     }),
   }),
 });
@@ -193,6 +207,7 @@ export const {
   useDeleteApplicationRequestMutation,
   useAssignApplicationRequestMutation,
   useUpdateRequestQuestionsMutation,
-  useGetTalopsiaJobProfileQuery,
-  useSetTalopsiaJobProfileMutation,
+  useUploadRequestAttachmentMutation,
+  useDeleteRequestAttachmentMutation,
+  useLazyGetRequestAttachmentDownloadUrlQuery,
 } = applicationRequestApi;

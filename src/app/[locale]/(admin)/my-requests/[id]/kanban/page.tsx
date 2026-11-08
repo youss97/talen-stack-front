@@ -9,18 +9,19 @@ import { Modal } from "@/components/ui/modal";
 import { ToastContainer, ToastItem } from "@/components/ui/toast/Toast";
 import { useGetManagerRequestByIdQuery, useGetCandidatesForRequestQuery } from "@/lib/services/clientManagerApi";
 import { useChangeApplicationStepMutation } from "@/lib/services/recruiterApi";
+import RequestPrevNextNav from "@/components/applicationRequest/RequestPrevNextNav";
 import type { Recruiter } from "@/types/recruiter";
 import { getApiErrorMessage } from "@/utils/errorMessages";
 
 // Étapes par défaut si la demande n'en définit pas
 const DEFAULT_STEPS = ["Proposé", "Entretien RH", "Entretien client", "Offre"];
-// Colonnes terminales (statuts de clôture) — §4.2
+// Colonnes terminales (statuts de clôture) - §4.2
 const TERMINAL_COLUMNS = ["Accepté", "KO", "Désistement"];
 const UNSTARTED = "Non démarré";
 const PER_COLUMN = 6; // pagination par colonne
 
 /**
- * Vue Kanban des candidatures pour le CLIENT — même logique/UX que la vue Kanban côté
+ * Vue Kanban des candidatures pour le CLIENT - même logique/UX que la vue Kanban côté
  * entreprise (`recruitment-requests/[id]/kanban`), mais branchée sur les endpoints client
  * (`clientManagerApi`). Le changement d'étape réutilise `useChangeApplicationStepMutation`,
  * déjà autorisé pour le client par le backend (`changeApplicationStep`, §4.1).
@@ -158,14 +159,17 @@ export default function ClientRequestKanbanPage() {
     <div>
       <ToastContainer toasts={toasts} onRemove={removeToast} />
 
-      <button
-        onClick={() => router.push(`/my-requests/${requestId}/candidates`)}
-        className="mb-4 inline-flex items-center gap-2 text-sm font-medium"
-        style={{ color: "var(--text-2)" }}
-      >
-        <ChevronLeft size={16} strokeWidth={1.8} className="icon-glow rtl:rotate-180" />
-        {t("kanban.backLink")}
-      </button>
+      <div className="mb-4 flex items-center gap-3">
+        <button
+          onClick={() => router.push(`/my-requests/${requestId}/candidates`)}
+          className="inline-flex items-center gap-2 text-sm font-medium"
+          style={{ color: "var(--text-2)" }}
+        >
+          <ChevronLeft size={16} strokeWidth={1.8} className="icon-glow rtl:rotate-180" />
+          {t("kanban.backLink")}
+        </button>
+        <RequestPrevNextNav requestId={requestId} basePath="kanban" />
+      </div>
 
       <div className="gw-card p-5 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="min-w-0">
@@ -254,7 +258,7 @@ export default function ClientRequestKanbanPage() {
                         </div>
                       </div>
 
-                      {/* Badges infos — pas de statut interne affiché côté client */}
+                      {/* Badges infos - pas de statut interne affiché côté client */}
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         {typeof c.cv?.total_experience === "number" && c.cv.total_experience > 0 && (
                           <span className="gw-chip !h-6 !text-[11px]">

@@ -49,7 +49,7 @@ export default function CrmDealsPage() {
   const removeToast = useCallback((id: string) => setToasts((prev) => prev.filter((t) => t.id !== id)), []);
 
   // Pas de filtre "status: open" ici : une opportunité marquée gagnée/perdue garde son
-  // current_stage d'origine mais son `status` change — la filtrer dès la requête la faisait
+  // current_stage d'origine mais son `status` change - la filtrer dès la requête la faisait
   // disparaître du Kanban. On récupère tout et on la range dans les colonnes "Gagné"/"Perdu".
   const { data: deals = [], isLoading } = useGetCrmDealsQuery();
   const { data: stages = [] } = useGetCrmPipelineStagesQuery();
@@ -246,7 +246,7 @@ export default function CrmDealsPage() {
           })}
 
           {/* Colonnes terminales fixes : une opportunité gagnée/perdue garde son current_stage
-              d'origine (ex. "Négociation") mais doit rester visible — on la range ici selon
+              d'origine (ex. "Négociation") mais doit rester visible - on la range ici selon
               son `status`, pas selon le pipeline configurable ci-dessus. */}
           {([
             { key: "won" as const, label: t("detail.status.won"), dot: "bg-success-500" },

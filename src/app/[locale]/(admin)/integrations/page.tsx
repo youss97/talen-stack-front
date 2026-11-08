@@ -25,7 +25,7 @@ interface FilterOption<T extends string> {
   icon: ReactNode;
 }
 
-/** Select "maison" (bouton + Dropdown) — un <select> natif ne peut pas afficher d'icône
+/** Select "maison" (bouton + Dropdown) - un <select> natif ne peut pas afficher d'icône
  * dans ses <option>, seulement du texte brut. Remplace le <select> pour permettre une
  * icône lucide-react par option, y compris dans la liste ouverte. */
 function FilterSelect<T extends string>({

@@ -24,6 +24,7 @@ import {
   ExternalLink,
   Lock,
   ShieldCheck,
+  History,
 } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import Button from "@/components/ui/button/Button";
@@ -32,6 +33,7 @@ import type { CV, CvCertificationEntry } from "@/types/cv";
 import { openCvInNewTab } from "@/utils/cvView";
 import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import { useGetRecruitersQuery } from "@/lib/services/recruiterApi";
+import { useGetCvHistoryQuery } from "@/lib/services/cvApi";
 import { useGetApplicationStatusesQuery } from "@/lib/services/applicationStatusApi";
 import { resolveStatusLabel } from "@/utils/applicationStatusLabels";
 import { formatDate } from "@/utils/dateFormat";
@@ -73,6 +75,7 @@ export default function CVDetailModal({
 }: CVDetailModalProps) {
   const t = useTranslations("cvs");
   const [isAnonymizedOptionsOpen, setIsAnonymizedOptionsOpen] = useState(false);
+  const { data: history = [] } = useGetCvHistoryQuery(cv?.id ?? "", { skip: !isOpen || !cv?.id });
   if (!cv && !isLoading) return null;
 
   const getStatusLabel = (status?: string) => {
@@ -116,7 +119,7 @@ export default function CVDetailModal({
     .join(" ") || t("detailModal.defaultCandidateName") : t("detailModal.defaultTitle");
 
   // cv.experiences / cv.formations sont les champs live, directement modifiables par le
-  // recruteur (formulaire d'édition du CV) — ils doivent toujours prévaloir. cv.details.* est un
+  // recruteur (formulaire d'édition du CV) - ils doivent toujours prévaloir. cv.details.* est un
   // instantané figé de l'extraction IA initiale (construit uniquement par findAll, absent de
   // findOne) : un ancien snapshot qui, pris en priorité, masquait silencieusement toute date ou
   // info corrigée manuellement après coup. On ne s'y replie donc que si le champ live est vide.
@@ -129,7 +132,7 @@ export default function CVDetailModal({
     ? (cv?.formations as any[])
     : (cv?.details?.formations || []);
   // Le résumé saisi manuellement vit dans full_information.summary (à plat) ; celui extrait par
-  // l'IA dans full_information.extraction.summary — le champ live doit prévaloir sur le
+  // l'IA dans full_information.extraction.summary - le champ live doit prévaloir sur le
   // snapshot IA, comme pour experiences/formations ci-dessus.
   const effectiveSummary = (cv?.full_information as any)?.summary || fullInfoExtraction.summary || cv?.details?.summary || null;
   const effectiveTechnicalSkills: string[] = cv?.details?.technical_skills?.length
@@ -172,9 +175,9 @@ export default function CVDetailModal({
               )}
               {/* Repère interne RH : le code sous lequel ce CV apparaît une fois anonymisé
                   (ex. côté client), pour pouvoir le retrouver même après anonymisation. */}
-              {cv?.is_anonymous && cv.anonymous_code && (
+              {cv?.is_anonymous && cv.daily_code && (
                 <Badge color="info" variant="light" size="sm">
-                  {t("detailModal.anonymousCode", { code: cv.anonymous_code })}
+                  {cv.daily_code}
                 </Badge>
               )}
             </div>
@@ -184,7 +187,7 @@ export default function CVDetailModal({
               </p>
             )}
 
-            {/* Coordonnées / infos clés — aérées */}
+            {/* Coordonnées / infos clés - aérées */}
             {cv && (
               <div className="mt-3.5 flex flex-wrap gap-2">
                 {cv.candidate_email && <InfoChip icon={Mail} text={cv.candidate_email} />}
@@ -230,6 +233,32 @@ export default function CVDetailModal({
                   <DetailItem label={t("detailModal.fields.source")} value={cv.source || "-"} />
                   {cv.created_at && <DetailItem label={t("detailModal.fields.createdAt")} value={formatDate(cv.created_at)} />}
                   {cv.updated_at && <DetailItem label={t("detailModal.fields.updatedAt")} value={formatDate(cv.updated_at)} />}
+                </div>
+              </Section>
+            )}
+
+            {/* Historique des écrasements (ré-upload/reconversion sur le même email) */}
+            {history.length > 0 && (
+              <Section title={t("detailModal.sections.history", { count: history.length })} icon={History}>
+                <div className="space-y-3">
+                  {history.map((entry) => {
+                    const previousCreatorName = entry.previous_creator
+                      ? `${entry.previous_creator.first_name ?? ""} ${entry.previous_creator.last_name ?? ""}`.trim() || entry.previous_creator.email || t("detailModal.history.unknownUser")
+                      : t("detailModal.history.unknownUser");
+                    const changedByName = entry.changed_by
+                      ? `${entry.changed_by.first_name ?? ""} ${entry.changed_by.last_name ?? ""}`.trim() || entry.changed_by.email || t("detailModal.history.unknownUser")
+                      : t("detailModal.history.automaticUpdate");
+                    return (
+                      <div key={entry.id} className="rounded-lg border border-gray-200 dark:border-gray-700 p-3 text-sm">
+                        <p className="text-xs font-medium" style={{ color: "var(--text-3)" }}>{formatDate(entry.changed_at)}</p>
+                        <div className="mt-1.5 grid grid-cols-1 sm:grid-cols-3 gap-x-4 gap-y-1">
+                          <DetailItem label={t("detailModal.history.previousSource")} value={entry.previous_source || "-"} />
+                          <DetailItem label={t("detailModal.history.previousCreator")} value={previousCreatorName} />
+                          <DetailItem label={t("detailModal.history.changedBy")} value={changedByName} />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </Section>
             )}
@@ -519,7 +548,7 @@ export default function CVDetailModal({
   );
 }
 
-/** Aperçu des candidatures de ce talent (date, poste, client, étape, statut) — § vivier. */
+/** Aperçu des candidatures de ce talent (date, poste, client, étape, statut) - § vivier. */
 function ApplicationsPreviewSection({ cvId }: { cvId: string }) {
   const t = useTranslations("cvs");
   const [page, setPage] = useState(1);

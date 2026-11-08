@@ -52,7 +52,7 @@ import {
 } from "lucide-react";
 
 /**
- * Bibliothèque d'icônes du site — basée sur lucide-react (jeu d'icônes pro, cohérent).
+ * Bibliothèque d'icônes du site - basée sur lucide-react (jeu d'icônes pro, cohérent).
  * Chaque icône reçoit par défaut une légère ombre portée verte ("icon-glow", cf. globals.css).
  * Les noms exportés sont conservés à l'identique pour ne pas casser les imports existants.
  */

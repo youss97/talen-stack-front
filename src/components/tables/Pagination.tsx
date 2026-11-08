@@ -21,7 +21,7 @@ const Pagination: React.FC<PaginationProps> = ({
   pageSizeOptions = [5, 10, 20, 50],
 }) => {
   const t = useTranslations("common");
-  // Fenêtre de pages bornée à [1, totalPages] — évite d'afficher des pages vides
+  // Fenêtre de pages bornée à [1, totalPages] - évite d'afficher des pages vides
   const windowSize = Math.min(3, totalPages);
   let windowStart = Math.max(currentPage - 1, 1);
   if (windowStart + windowSize - 1 > totalPages) {

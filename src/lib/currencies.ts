@@ -77,7 +77,7 @@ export const CURRENCIES: Currency[] = [
   { code: 'UZS', name: 'Sum ouzbek', symbol: 'лв', flag: '🇺🇿', region: 'Asie centrale' },
 ];
 
-// Devises les plus utilisées (pour affichage prioritaire — MAD en premier)
+// Devises les plus utilisées (pour affichage prioritaire - MAD en premier)
 export const POPULAR_CURRENCIES = [
   'MAD', 'EUR', 'USD', 'GBP', 'CHF', 'CAD', 'TND', 'DZD', 'AED', 'SAR'
 ];

@@ -6,7 +6,7 @@ import { useGetFeaturesQuery } from "@/lib/services/roleApi";
 import { featureLabel, pageLabel } from "@/utils/featureLabels";
 import type { Feature, Page, Action } from "@/types/role";
 
-// (Plus de masquage en dur : les modules non-internes — dont Candidatures — sont gérables par le RH)
+// (Plus de masquage en dur : les modules non-internes - dont Candidatures - sont gérables par le RH)
 const TECHNICAL_PATHS = new Set<string>([]);
 const TECHNICAL_ACTION_CODES = new Set<string>([]);
 
@@ -243,7 +243,7 @@ export default function PermissionsSelector({
                   return (
                     <li key={feature.id}>
                       <div
-                        title={feature.description ? `${featureLabel(feature)} — ${feature.description}` : featureLabel(feature)}
+                        title={feature.description ? `${featureLabel(feature)} - ${feature.description}` : featureLabel(feature)}
                         className={`flex items-start gap-2 px-3 py-2.5 transition-colors ${
                           isSelected
                             ? "bg-brand-50 dark:bg-brand-500/10"
@@ -310,7 +310,7 @@ export default function PermissionsSelector({
                   return (
                     <li key={page.id}>
                       <div
-                        title={page.description ? `${pageLabel(page.name)} — ${page.description}` : pageLabel(page.name)}
+                        title={page.description ? `${pageLabel(page.name)} - ${page.description}` : pageLabel(page.name)}
                         className={`flex items-start gap-2.5 px-3 py-2.5 cursor-pointer transition-colors ${
                           isSelected
                             ? "bg-brand-50 dark:bg-brand-500/10"
@@ -383,7 +383,7 @@ export default function PermissionsSelector({
                           <li key={action.id}>
                             <div
                               title={action.description
-                                ? `${humanizeAction(action.name, action.code)} — ${action.description}`
+                                ? `${humanizeAction(action.name, action.code)} - ${action.description}`
                                 : humanizeAction(action.name, action.code)}
                               className={`flex items-start gap-2.5 px-3 py-2 transition-colors ${
                                 isRead

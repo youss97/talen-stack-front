@@ -12,7 +12,7 @@ interface AuthGuardProps {
 
 export default function AuthGuard({ children }: AuthGuardProps) {
   const router = useRouter();
-  // localStorage n'existe pas côté serveur — lire le token au premier rendu créerait un
+  // localStorage n'existe pas côté serveur - lire le token au premier rendu créerait un
   // écart SSR/client (hydration mismatch). On le lit après montage uniquement ; tant que ce
   // n'est pas fait, le rendu (serveur et client) reste identique (spinner via tokenChecked=false).
   const [tokenChecked, setTokenChecked] = useState(false);
@@ -23,7 +23,7 @@ export default function AuthGuard({ children }: AuthGuardProps) {
     setTokenChecked(true);
   }, []);
 
-  // Sans token en local, on sait déjà que l'utilisateur n'est pas connecté — inutile
+  // Sans token en local, on sait déjà que l'utilisateur n'est pas connecté - inutile
   // d'appeler /auth/me (401 garanti) juste pour le rediriger vers /signin.
   const { isLoading: isVerifying } = useVerifyUserQuery(undefined, { skip: !tokenChecked || !hasToken });
   const { isAuth } = useAppSelector((state) => state.auth);

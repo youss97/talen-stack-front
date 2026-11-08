@@ -1,0 +1,100 @@
+{
+  "title": "التقييمات",
+  "subtitle": "TALOPSIA Profile - تقييم الشخصية والسلوك المهني",
+  "newButton": "تقييم جديد",
+  "empty": "لا توجد تقييمات حاليًا",
+  "columns": {
+    "candidate": "المرشح",
+    "status": "الحالة",
+    "createdAt": "تاريخ الإنشاء",
+    "link": "الرابط",
+    "copyLink": "نسخ الرابط"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "in_progress": "قيد التنفيذ",
+    "completed": "مكتمل",
+    "expired": "منتهي الصلاحية"
+  },
+  "actions": {
+    "viewReport": "عرض التقرير"
+  },
+  "toasts": {
+    "createErrorTitle": "خطأ",
+    "createErrorMessage": "تعذر إنشاء التقييم",
+    "deleteSuccessTitle": "تم حذف التقييم",
+    "deleteErrorTitle": "خطأ",
+    "deleteErrorMessage": "تعذر حذف التقييم",
+    "linkCopied": "تم نسخ الرابط"
+  },
+  "deleteConfirm": {
+    "title": "حذف هذا التقييم؟",
+    "message": "هذا الإجراء لا يمكن التراجع عنه. سيتم حذف الإجابات والنتائج المرتبطة بشكل نهائي."
+  },
+  "newModal": {
+    "title": "تقييم TALOPSIA Profile جديد",
+    "subtitle": "اختر مرشحًا موجودًا من مجمع المواهب",
+    "cvLabel": "المرشح",
+    "cvPlaceholder": "البحث عن مرشح...",
+    "cvEmpty": "لم يتم العثور على مرشح",
+    "cancel": "إلغاء",
+    "create": "إنشاء",
+    "creating": "جارٍ الإنشاء...",
+    "linkLabel": "الرابط المراد مشاركته مع المرشح",
+    "linkHint": "يتيح هذا الرابط للمرشح إجراء التقييم دون إنشاء حساب. تنتهي صلاحيته بعد 30 يومًا.",
+    "done": "تم"
+  },
+  "report": {
+    "title": "تقرير TALOPSIA Profile",
+    "subtitle": "15 بعدًا، أنماط، التوافق ودليل المقابلة",
+    "patternsTitle": "الأنماط الرئيسية",
+    "dimensionsTitle": "الأبعاد",
+    "alignmentTitle": "التوافق مع المنصب",
+    "interviewGuideTitle": "دليل المقابلة",
+    "alignmentLabels": {
+      "very_aligned": "متوافق جدًا",
+      "aligned": "متوافق",
+      "partially_aligned": "متوافق جزئيًا",
+      "to_review": "يحتاج مراجعة"
+    }
+  },
+  "jobProfile": {
+    "tab": "ملف TALOPSIA للمنصب",
+    "title": "ملف TALOPSIA للمنصب",
+    "subtitle": "أهمية كل بُعد لهذا المنصب (0 = غير مقيّم، 4 = مهم جدًا). الأهمية ليست أبدًا حدًا أدنى مطلوبًا للنتيجة.",
+    "hint": "تشير الأهمية إلى مدى أهمية بُعد معين لهذا المنصب. لا تُستخدم أبدًا لتصفية أو رفض أو ترشيح مرشح بشكل تلقائي - فقط لتغذية التوافق النوعي الظاهر في تقرير المُجنِّد.",
+    "error": "تعذر تحميل ملف المنصب",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "saved": "تم حفظ ملف المنصب",
+    "saveError": "خطأ أثناء الحفظ",
+    "importance": {
+      "0": "غير مقيّم",
+      "1": "منخفضة",
+      "2": "متوسطة",
+      "3": "مهمة",
+      "4": "مهمة جدًا"
+    }
+  },
+  "categories": {
+    "personality": "الشخصية",
+    "professional_behavior": "السلوك المهني"
+  },
+  "dimensions": {
+    "Openness": "الانفتاح",
+    "Conscientiousness": "الضمير الحي",
+    "Extraversion": "الانبساطية",
+    "Agreeableness": "الوُدّية",
+    "EmotionalStability": "الاستقرار العاطفي",
+    "ResultsOrientation": "التوجه نحو النتائج",
+    "OrganizationStructure": "التنظيم والهيكلة",
+    "Autonomy": "الاستقلالية",
+    "Adaptability": "القدرة على التكيف",
+    "DecisionMaking": "اتخاذ القرار",
+    "InfluenceAssertiveness": "التأثير والحزم",
+    "Cooperation": "التعاون",
+    "Leadership": "القيادة",
+    "RigorAttentionToDetail": "الدقة والانتباه للتفاصيل",
+    "PressureManagement": "إدارة الضغط"
+  }
+}

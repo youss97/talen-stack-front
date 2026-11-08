@@ -27,6 +27,13 @@ interface CandidatesPaginatedResponse {
   };
 }
 
+export interface ManagerRequestSiblings {
+  previousId: string | null;
+  previousTitle: string | null;
+  nextId: string | null;
+  nextTitle: string | null;
+}
+
 interface ManagerRequestsParams {
   page?: number;
   limit?: number;
@@ -76,6 +83,14 @@ export const clientManagerApi = createApi({
               { type: "ManagerRequest", id: "LIST" },
             ]
           : [{ type: "ManagerRequest", id: "LIST" }],
+    }),
+
+    // GET /applications/manager/my-requests/:id/siblings - Previous/next request for navigation
+    getManagerRequestSiblings: builder.query<ManagerRequestSiblings, string>({
+      query: (id) => ({
+        url: `/applications/manager/my-requests/${id}/siblings`,
+        method: "GET",
+      }),
     }),
 
     // GET /applications/manager/request/:requestId/candidates - Get candidates for a request
@@ -160,6 +175,33 @@ export const clientManagerApi = createApi({
         { type: "ManagerCandidate", id: "LIST" },
       ],
     }),
+
+    // POST /applications/manager/requests/:id/attachments - Ajouter une pièce jointe (PDF/image, 2 Mo max)
+    uploadManagerRequestAttachment: builder.mutation<ApplicationRequest, { id: string; file: File }>({
+      query: ({ id, file }) => {
+        const formData = new FormData();
+        formData.append("file", file);
+        return { url: `/applications/manager/requests/${id}/attachments`, method: "POST", body: formData };
+      },
+      invalidatesTags: (_result, _error, { id }) => [{ type: "ManagerRequest", id }],
+    }),
+
+    // DELETE /applications/manager/requests/:id/attachments/:publicId
+    deleteManagerRequestAttachment: builder.mutation<ApplicationRequest, { id: string; publicId: string }>({
+      query: ({ id, publicId }) => ({
+        url: `/applications/manager/requests/${id}/attachments/${encodeURIComponent(publicId)}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: (_result, _error, { id }) => [{ type: "ManagerRequest", id }],
+    }),
+
+    // GET /applications/manager/requests/:id/attachments/:publicId/download
+    getManagerRequestAttachmentDownloadUrl: builder.query<{ url: string; filename: string }, { id: string; publicId: string }>({
+      query: ({ id, publicId }) => ({
+        url: `/applications/manager/requests/${id}/attachments/${encodeURIComponent(publicId)}/download`,
+        method: "GET",
+      }),
+    }),
   }),
 });
 
@@ -167,8 +209,12 @@ export const {
   useGetManagerRequestsQuery,
   useGetManagerRequestByIdQuery,
   useLazyGetManagerRequestByIdQuery,
+  useGetManagerRequestSiblingsQuery,
   useGetCandidatesForRequestQuery,
   useCreateManagerRequestMutation,
   useUpdateManagerOwnRequestMutation,
   useUpdateManagerNotesMutation,
+  useUploadManagerRequestAttachmentMutation,
+  useDeleteManagerRequestAttachmentMutation,
+  useLazyGetManagerRequestAttachmentDownloadUrlQuery,
 } = clientManagerApi;

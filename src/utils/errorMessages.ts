@@ -96,9 +96,11 @@ export function getApiErrorMessage(
       ? rtkStatus
       : err.response?.status ?? data?.statusCode;
 
-  // 0. Conflit métier (ex. "login déjà utilisé", "ICE déjà utilisé") : le backend renvoie une
-  // phrase précise et déjà en français — plus utile que le message générique du code CONFLICT.
-  if (data?.code === "CONFLICT" && typeof data?.message === "string" && isFrenchAndClean(data.message)) {
+  // 0. Conflit métier (ex. "login déjà utilisé", "Le SIRET « X » est déjà utilisé") : le backend
+  // renvoie souvent une phrase précise et déjà en français (field + valeur en conflit) - toujours
+  // plus utile que le message générique associé au code applicatif (ex. DUPLICATE_ENTRY), qui ne
+  // doit servir qu'en dernier recours si le backend n'a pas fourni mieux.
+  if (typeof data?.message === "string" && isFrenchAndClean(data.message)) {
     return data.message;
   }
 

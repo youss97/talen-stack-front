@@ -386,8 +386,8 @@
       "saving": "Enregistrement...",
       "markFailed": "❌ Marquer échouée",
       "markCompleted": "✓ Marquer réussie",
-      "closedCompleted": "Intégration réussie — clôturée.",
-      "closedFailed": "Intégration échouée — clôturée."
+      "closedCompleted": "Intégration réussie - clôturée.",
+      "closedFailed": "Intégration échouée - clôturée."
     }
   }
 }

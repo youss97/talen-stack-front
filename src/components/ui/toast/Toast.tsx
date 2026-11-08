@@ -30,7 +30,7 @@ const Toast: React.FC<ToastProps> = ({
   const [reportStatus, setReportStatus] = useState<"idle" | "sent" | "error">("idle");
   const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
 
-  // Libellé de page lisible pour l'email de support — réutilise la table de correspondance
+  // Libellé de page lisible pour l'email de support - réutilise la table de correspondance
   // route → nom déjà utilisée par la barre latérale, plutôt que le chemin brut (ex. "Vivier
   // de talents" au lieu de "/cvs").
   const getPageLabel = () => {
@@ -57,7 +57,7 @@ const Toast: React.FC<ToastProps> = ({
 
   useEffect(() => {
     // Ne pas fermer automatiquement le toast pendant que l'utilisateur rédige sa description
-    // dans la popup support — sinon le toast (et la popup qu'il porte) disparaît sous ses yeux.
+    // dans la popup support - sinon le toast (et la popup qu'il porte) disparaît sous ses yeux.
     if (isSupportModalOpen) return;
     const timer = setTimeout(() => {
       onClose(id);

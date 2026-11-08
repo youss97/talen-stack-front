@@ -26,7 +26,7 @@
     "delete": "Delete",
     "setDefault": "Set as default",
     "addTemplate": "+ New template",
-    "noneSaved": "No custom template — TALOPSIA's default template is used.",
+    "noneSaved": "No custom template - TALOPSIA's default template is used.",
     "deleteConfirm": {
       "title": "Delete template",
       "message": "Are you sure you want to delete the template \"{name}\"? This action is irreversible.",
@@ -56,35 +56,35 @@
         "description": "Manual email sent by a recruiter/HR user directly from an application's page, to an address of their choice."
       },
       "INTERVIEW_INVITATION_CANDIDATE": {
-        "label": "Interview invitation — candidate",
+        "label": "Interview invitation - candidate",
         "description": "Invitation sent to the CANDIDATE when an interview is scheduled for their application."
       },
       "INTERVIEW_INVITATION_INVITEE": {
-        "label": "Interview invitation — invitee",
+        "label": "Interview invitation - invitee",
         "description": "Invitation sent to OTHER PARTICIPANTS (invitees) when an interview is scheduled."
       },
       "INTERVIEW_RESCHEDULE_CANDIDATE": {
-        "label": "Interview reschedule — candidate",
+        "label": "Interview reschedule - candidate",
         "description": "Sent to the CANDIDATE when an already scheduled interview is rescheduled to a new date/time."
       },
       "INTERVIEW_RESCHEDULE_INVITEE": {
-        "label": "Interview reschedule — invitee",
+        "label": "Interview reschedule - invitee",
         "description": "Sent to OTHER PARTICIPANTS when an already scheduled interview is rescheduled to a new date/time."
       },
       "INTERVIEW_MODIFICATION_CANDIDATE": {
-        "label": "Interview update — candidate",
+        "label": "Interview update - candidate",
         "description": "Sent to the CANDIDATE when interview details are changed (other than date/time, e.g. location, type, notes)."
       },
       "INTERVIEW_MODIFICATION_INVITEE": {
-        "label": "Interview update — invitee",
+        "label": "Interview update - invitee",
         "description": "Sent to OTHER PARTICIPANTS when interview details are changed (other than date/time)."
       },
       "INTERVIEW_CANCELLATION_CANDIDATE": {
-        "label": "Interview cancellation — candidate",
+        "label": "Interview cancellation - candidate",
         "description": "Sent to the CANDIDATE when a scheduled interview is cancelled."
       },
       "INTERVIEW_CANCELLATION_INVITEE": {
-        "label": "Interview cancellation — invitee",
+        "label": "Interview cancellation - invitee",
         "description": "Sent to OTHER PARTICIPANTS when a scheduled interview is cancelled."
       },
       "PUBLIC_APPLICATION_DELETED": {

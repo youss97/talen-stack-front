@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { useGetCandidatesForRequestQuery, useGetManagerRequestByIdQuery, useUpdateManagerOwnRequestMutation } from "@/lib/services/clientManagerApi";
+import { useGetCandidatesForRequestQuery, useGetManagerRequestByIdQuery, useUpdateManagerOwnRequestMutation, useLazyGetManagerRequestAttachmentDownloadUrlQuery } from "@/lib/services/clientManagerApi";
 import { useGetCvSourcesQuery } from "@/lib/services/cvSourceApi";
 import { useCreateFeedbackMutation } from "@/lib/services/recruiterApi";
 import Button from "@/components/ui/button/Button";
@@ -13,6 +13,7 @@ import FeedbackModal from "@/components/recruiter/FeedbackModal";
 import CandidateApplicationDetailModal from "@/components/recruiter/CandidateApplicationDetailModal";
 import ApplicationRequestDetailModal from "@/components/applicationRequest/ApplicationRequestDetailModal";
 import ManagerRequestFormModal from "@/components/applicationRequest/ManagerRequestFormModal";
+import RequestPrevNextNav from "@/components/applicationRequest/RequestPrevNextNav";
 import Pagination from "@/components/tables/Pagination";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useLimitPreference } from "@/hooks/useLimitPreference";
@@ -20,7 +21,7 @@ import { formatDate, formatDateTime } from "@/utils/dateFormat";
 import { openCvInNewTab, openAnonymizedCvInNewTab } from "@/utils/cvView";
 import type { Recruiter } from "@/types/recruiter";
 import type { ApplicationRequest } from "@/types/applicationRequest";
-import { Users, Eye, Pencil, RefreshCw, ClipboardList, FileText, LayoutGrid, Info } from "lucide-react";
+import { Users, Eye, Pencil, RefreshCw, ClipboardList, FileText, LayoutGrid, Info, Calendar } from "lucide-react";
 
 export default function RequestCandidatesPage() {
   const t = useTranslations("myRequests.candidates");
@@ -53,6 +54,7 @@ export default function RequestCandidatesPage() {
 
   // Détail de l'offre (pour le bouton "Détails de l'offre")
   const { data: offer } = useGetManagerRequestByIdQuery(requestId, { skip: !requestId });
+  const [getAttachmentDownloadUrl] = useLazyGetManagerRequestAttachmentDownloadUrlQuery();
   const [updateOwnRequest, { isLoading: isUpdatingOffer }] = useUpdateManagerOwnRequestMutation();
 
   const [pageLimit, setPageLimit] = useLimitPreference("client-request-candidates", 5);
@@ -144,18 +146,20 @@ export default function RequestCandidatesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => router.push("/my-requests")}
-            className="mb-3"
-          >
-            ← {t("backToOffers")}
-          </Button>
+          <div className="mb-3 flex items-center gap-3">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => router.push("/my-requests")}
+            >
+              ← {t("backToOffers")}
+            </Button>
+            <RequestPrevNextNav requestId={requestId} basePath="candidates" />
+          </div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
             {t("title")}
             {offer?.title && (
-              <span className="text-brand-600 dark:text-brand-400"> — {offer.title}</span>
+              <span className="text-brand-600 dark:text-brand-400"> - {offer.title}</span>
             )}
           </h1>
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
@@ -304,6 +308,15 @@ export default function RequestCandidatesPage() {
                   </div>
 
                   <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    {/* Date de proposition au client - repli sur la date de création de la
+                        candidature pour les anciennes candidatures où `activated_at` n'a pas
+                        été renseigné (champ introduit après coup, jamais rétro-rempli). */}
+                    {(candidate.activated_at ?? candidate.proposed_at) && (
+                      <div className="flex items-center gap-1">
+                        <Calendar className="icon-glow" size={16} strokeWidth={1.8} />
+                        <span>{t("proposedOn", { date: formatDate((candidate.activated_at ?? candidate.proposed_at)!) })}</span>
+                      </div>
+                    )}
                     {(candidate.adjusted_experience ?? candidate.cv?.total_experience) != null && (
                       <div className="flex items-center gap-1">
                         <ClipboardList className="icon-glow" size={16} strokeWidth={1.8} />
@@ -337,7 +350,7 @@ export default function RequestCandidatesPage() {
                   </div>
 
                   {/* Compétences évaluées par le recruteur pour cette candidature (pas celles du
-                      vivier de talents) — masqué si le recruteur n'a rien saisi. */}
+                      vivier de talents) - masqué si le recruteur n'a rien saisi. */}
                   {candidate.skills && candidate.skills.length > 0 && (
                     <div className="mb-3">
                       <p className="text-xs font-medium text-gray-500 dark:text-gray-400 mb-2">{t("skillsLabel")}</p>
@@ -359,7 +372,7 @@ export default function RequestCandidatesPage() {
                     </div>
                   )}
 
-                  {/* Langues évaluées par le recruteur pour cette candidature — même règle,
+                  {/* Langues évaluées par le recruteur pour cette candidature - même règle,
                       aucun repli sur les langues du vivier de talents si rien n'est saisi. */}
                   {candidate.languages && candidate.languages.filter((l) => l && l.language).length > 0 && (
                     <div className="mb-3">
@@ -424,7 +437,7 @@ export default function RequestCandidatesPage() {
                   </Button>
                 )}
                 {!candidate.is_anonymized && (
-                  // Candidature non anonyme: afficher le CV normal — uniquement "Voir", pas de
+                  // Candidature non anonyme: afficher le CV normal - uniquement "Voir", pas de
                   // téléchargement côté client.
                   candidate.cv?.id && (
                     <Button
@@ -501,6 +514,9 @@ export default function RequestCandidatesPage() {
         onClose={() => setIsOfferDetailOpen(false)}
         applicationRequest={offer as ApplicationRequest | null}
         isLoading={false}
+        onDownloadAttachment={(publicId) =>
+          getAttachmentDownloadUrl({ id: requestId, publicId }).unwrap()
+        }
       />
 
       {/* Modification de l'offre (si le client en est le créateur) */}

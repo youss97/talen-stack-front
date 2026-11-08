@@ -56,6 +56,10 @@ export interface Recruiter {
   // Qualification
   qualification_report?: string;
   qualification_score?: number;
+  // Enregistrement vocal de l'échange téléphonique (RH uniquement, jamais exposé au client) -
+  // supprimé automatiquement 7 jours après l'enregistrement.
+  call_recording_url?: string | null;
+  call_recording_created_at?: string | null;
   recruiter_notes?: string;
   manager_notes?: string;
   client_feedback?: string;
@@ -64,7 +68,7 @@ export interface Recruiter {
 
   // Anonymisation et ajustements
   is_anonymized?: boolean;
-  anonymous_label?: string; // « Candidat DDMMYY-NN » — fourni par le backend pour les candidatures anonymisées
+  anonymous_label?: string; // « Candidat DDMMYY-NN » - fourni par le backend pour les candidatures anonymisées
   skills?: string[]; // Compétences évaluées par le recruteur après entretien
   adjusted_experience?: number;
   
@@ -181,7 +185,7 @@ export interface CreateRecruiterRequest {
 
   // Anonymisation et ajustements
   is_anonymized?: boolean;
-  anonymous_label?: string; // « Candidat DDMMYY-NN » — fourni par le backend pour les candidatures anonymisées
+  anonymous_label?: string; // « Candidat DDMMYY-NN » - fourni par le backend pour les candidatures anonymisées
   skills?: string[]; // Compétences évaluées par le recruteur après entretien
   adjusted_experience?: number | null;
 }
@@ -226,7 +230,7 @@ export interface UpdateRecruiterRequest {
 
   // Anonymisation et ajustements
   is_anonymized?: boolean;
-  anonymous_label?: string; // « Candidat DDMMYY-NN » — fourni par le backend pour les candidatures anonymisées
+  anonymous_label?: string; // « Candidat DDMMYY-NN » - fourni par le backend pour les candidatures anonymisées
   skills?: string[]; // Compétences évaluées par le recruteur après entretien
   adjusted_experience?: number | null;
 }

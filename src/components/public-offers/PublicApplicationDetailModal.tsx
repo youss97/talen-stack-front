@@ -99,7 +99,7 @@ export default function PublicApplicationDetailModal({
   );
 }
 
-/** Carte de section : titre avec pastille icône (monochrome) + contenu aéré — même pattern que CVDetailModal. */
+/** Carte de section : titre avec pastille icône (monochrome) + contenu aéré - même pattern que CVDetailModal. */
 function Section({ title, icon: Icon, children }: { title: React.ReactNode; icon: ComponentType<{ size?: number; strokeWidth?: number; className?: string; style?: React.CSSProperties }>; children: React.ReactNode }) {
   return (
     <section

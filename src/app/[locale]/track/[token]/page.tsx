@@ -59,7 +59,7 @@ export default function TrackPage() {
           <h1 className="text-xl font-bold text-gray-900">{t("title")}</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             {data.candidate.first_name} {data.candidate.last_name}
-            {data.offer_title ? ` — ${data.offer_title}` : ""}
+            {data.offer_title ? ` - ${data.offer_title}` : ""}
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">

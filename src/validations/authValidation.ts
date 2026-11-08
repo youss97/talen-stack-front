@@ -1,7 +1,7 @@
 import * as yup from 'yup';
 
 export const loginSchema = yup.object().shape({
-  // Login/identifiant de connexion — plus nécessairement une adresse email valide (séparation
+  // Login/identifiant de connexion - plus nécessairement une adresse email valide (séparation
   // login/email : un login peut être "youssefmehri+hutchinson" par ex.), donc pas de .email().
   email: yup
     .string()

@@ -56,7 +56,7 @@ export default function AssignModal({
       ? `${u.first_name || ""} ${u.last_name || ""}`.trim()
       : String(u.email || u.id);
     const title = u.position || (u.role as { name?: string } | undefined)?.name;
-    return title ? `${name} — ${title}` : name;
+    return title ? `${name} - ${title}` : name;
   };
 
   const handleAdd = (id: string, item?: UserRecord) => {

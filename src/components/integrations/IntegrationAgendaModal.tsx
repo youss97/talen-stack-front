@@ -27,7 +27,7 @@ export default function IntegrationAgendaModal({
   const tInt = useTranslations('integrations');
   const tc = useTranslations('common');
   const [error, setError] = useState<string | null>(null);
-  // 6.3 — Marquer l'intégration Réussie/Échouée avec un motif
+  // 6.3 - Marquer l'intégration Réussie/Échouée avec un motif
   const [outcomeMode, setOutcomeMode] = useState<null | 'completed' | 'failed'>(null);
   const [motif, setMotif] = useState('');
   const [updateIntegration, { isLoading: isSaving }] = useUpdateIntegrationMutation();
@@ -333,7 +333,7 @@ export default function IntegrationAgendaModal({
         </div>
       </div>
 
-      {/* 6.3 — Actions : marquer Réussie / Échouée avec motif */}
+      {/* 6.3 - Actions : marquer Réussie / Échouée avec motif */}
       <div className="flex-shrink-0 border-t border-gray-100 dark:border-gray-800 p-4 sm:p-6">
         {outcomeMode ? (
           <div className="space-y-3">

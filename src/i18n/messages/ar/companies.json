@@ -113,7 +113,7 @@
       "city": "المدينة",
       "postalCode": "الرمز البريدي",
       "country": "الدولة",
-      "selectCountry": "— اختر دولة —",
+      "selectCountry": "- اختر دولة -",
       "status": "الحالة",
       "phone": "الهاتف",
       "email": "البريد الإلكتروني",
@@ -123,13 +123,13 @@
       "lastName": "اسم العائلة",
       "adminEmail": "البريد الإلكتروني",
       "adminLogin": "معرّف الدخول",
-      "adminLoginHint": "اختياري — اتركه فارغًا لاستخدام البريد الإلكتروني. مفيد إذا كان هذا الشخص يدير بالفعل شركة أخرى بنفس البريد الإلكتروني.",
+      "adminLoginHint": "اختياري - اتركه فارغًا لاستخدام البريد الإلكتروني. مفيد إذا كان هذا الشخص يدير بالفعل شركة أخرى بنفس البريد الإلكتروني.",
       "password": "كلمة المرور",
       "notEditable": "غير قابل للتعديل",
       "generatePassword": "إنشاء",
       "source": "مصدر الشركة",
       "sources": {
-        "placeholder": "— اختر —",
+        "placeholder": "- اختر -",
         "website": "عبر الموقع",
         "referral": "عبر التوصية",
         "prospecting": "عبر الاستكشاف",
@@ -140,7 +140,7 @@
       "adminPhone": "هاتف المسؤول",
       "position": "المنصب / الوظيفة",
       "subscriptionPlan": "خطة الاشتراك",
-      "noSubscription": "— بدون اشتراك (اختيار يدوي) —",
+      "noSubscription": "- بدون اشتراك (اختيار يدوي) -",
       "planPrefilled": "✓ تم اختيار الوحدات أدناه مسبقًا وفق هذه الخطة",
       "accessibleModules": "الوحدات المتاحة",
       "deselectAll": "إلغاء تحديد الكل",
@@ -170,7 +170,7 @@
       "oneTime": "مرة واحدة"
     },
     "moduleCount": "{count, plural, one {# وحدة محددة} two {# وحدتان محددتان} few {# وحدات محددة} other {# وحدة محددة}}",
-    "noModuleSelected": "لم يتم تحديد أي وحدة — وصول كامل",
+    "noModuleSelected": "لم يتم تحديد أي وحدة - وصول كامل",
     "buttons": {
       "close": "إغلاق",
       "cancel": "إلغاء",
@@ -180,7 +180,7 @@
     }
   },
   "featuresModal": {
-    "title": "الوحدات — {companyName}",
+    "title": "الوحدات - {companyName}",
     "subtitle": "اختر الوحدات التي يمكن لهذه الشركة استخدامها",
     "toolbar": {
       "selectedCount": "{selected} / {total} وحدة محددة",
@@ -191,7 +191,7 @@
     "emptyState": "لا توجد وحدات متاحة",
     "error": "خطأ أثناء الحفظ. يرجى المحاولة مرة أخرى.",
     "footer": {
-      "noneSelected": "لم يتم تحديد أي وحدة — وصول كامل",
+      "noneSelected": "لم يتم تحديد أي وحدة - وصول كامل",
       "selectedCount": "{count, plural, one {# وحدة ممنوحة} two {# وحدتان ممنوحتان} few {# وحدات ممنوحة} other {# وحدة ممنوحة}}",
       "saving": "جارٍ الحفظ..."
     }

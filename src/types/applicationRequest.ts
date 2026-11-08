@@ -5,6 +5,16 @@ export interface SkillWithLevel {
 
 export type SkillItem = string | SkillWithLevel;
 
+export interface RequestAttachment {
+  url: string;
+  public_id: string;
+  filename: string;
+  mime_type: string;
+  size: number;
+  uploaded_by?: string;
+  uploaded_at: string;
+}
+
 export interface RecruitmentRequestQuestion {
   id?: string;
   question_text: string;
@@ -106,9 +116,8 @@ export interface ApplicationRequest {
   // Nombre de profils
   number_of_profiles: number;
   
-  // Pièce jointe
-  attachment_path?: string;
-  attachment_filename?: string;
+  // Pièces jointes (fiche de poste, cahier des charges...) - jamais écrasées entre elles
+  attachments?: RequestAttachment[];
   
   // Notes
   note_client?: string;
@@ -276,9 +285,6 @@ export interface CreateApplicationRequestRequest {
   // Notes
   note_client?: string;
   note_interne?: string;
-
-  // Pièce jointe
-  attachment?: File;
 }
 
 export interface UpdateApplicationRequestRequest {

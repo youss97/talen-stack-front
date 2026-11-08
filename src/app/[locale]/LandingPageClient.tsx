@@ -66,7 +66,7 @@ export default function LandingPageClient() {
       .catch(() => setContent({}));
   }, [locale]);
   
-  // Vérifier l'authentification au chargement — seulement si un token existe déjà en local,
+  // Vérifier l'authentification au chargement - seulement si un token existe déjà en local,
   // sinon l'appel est un 401 garanti pour chaque visiteur anonyme de la landing (bruit inutile).
   const { isLoading: isVerifying } = useVerifyUserQuery(undefined, {
     skip: typeof window === 'undefined' || !localStorage.getItem('token')
@@ -97,7 +97,7 @@ export default function LandingPageClient() {
         !!u?.company?.parent_company_id ||
         !!u?.client_id ||
         (u?.role?.code || "").toUpperCase().startsWith("CLIENT_MANAGER");
-      router.push(isClientSpace ? '/my-requests' : '/statistics');
+      router.push(isClientSpace ? '/my-requests' : '/pilotage');
     }
   }, [isInitialized, isVerifying, isAuth, user, router]);
 

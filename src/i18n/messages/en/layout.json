@@ -11,7 +11,7 @@
       "Administration": "Administration"
     },
     "items": {
-      "/statistics": "Statistics",
+      "/pilotage": "Pilotage",
       "/settings/landing": "Showcase site",
       "/companies": "Companies",
       "/platform-clients": "Clients (platform)",
@@ -36,8 +36,7 @@
       "/crm-companies": "Prospects",
       "/crm-deals": "Deals",
       "/crm-dashboard": "CRM Dashboard",
-      "/test-questions": "Technical tests",
-      "/test-sessions": "Sent assessments"
+      "/evaluations": "Assessments"
     }
   },
   "sidebar": {

@@ -43,7 +43,7 @@ export default function LanguageSwitcher() {
 
   const handleSelect = (nextLocale: string) => {
     setIsOpen(false);
-    // Conserver les paramètres de requête (ex: ?preview=1 sur le site vitrine) — sans ça,
+    // Conserver les paramètres de requête (ex: ?preview=1 sur le site vitrine) - sans ça,
     // changer de langue les perd silencieusement et peut déclencher des effets de bord
     // (ex: redirection automatique hors de la page pour un utilisateur déjà connecté).
     const query = searchParams.toString();

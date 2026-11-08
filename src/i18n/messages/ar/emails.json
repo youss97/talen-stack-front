@@ -56,7 +56,7 @@
     "sendErrorTitle": "خطأ",
     "sendErrorMessage": "خطأ أثناء إرسال البريد الإلكتروني",
     "cancelSuccessTitle": "نجاح",
-    "cancelSuccessMessage": "تم إلغاء الجدولة — تمت إعادة البريد الإلكتروني إلى مسودة",
+    "cancelSuccessMessage": "تم إلغاء الجدولة - تمت إعادة البريد الإلكتروني إلى مسودة",
     "cancelErrorTitle": "خطأ",
     "cancelErrorMessage": "خطأ أثناء إلغاء الجدولة"
   },

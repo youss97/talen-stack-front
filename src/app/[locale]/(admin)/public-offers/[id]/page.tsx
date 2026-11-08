@@ -48,7 +48,7 @@ export default function PublicOfferDetailPage() {
     { requestId: id, referrerId: referrerFilter === "all" ? undefined : referrerFilter },
     { skip: !id }
   );
-  // Une candidature déjà transformée en vraie candidature ne doit plus apparaître ici —
+  // Une candidature déjà transformée en vraie candidature ne doit plus apparaître ici -
   // elle vit désormais dans le vivier/les candidatures, pas dans les "candidatures reçues".
   const visiblePublicApps = publicApps.filter((a) => !a.synced_application_id);
   const { data: responsibleUsers = [] } = useGetRequestResponsibleUsersQuery(id, { skip: !id || !isAdmin });
@@ -67,7 +67,7 @@ export default function PublicOfferDetailPage() {
   });
   const [showTemplatePicker, setShowTemplatePicker] = useState(false);
 
-  // Nouveau flux "Candidature" : formulaire complet pré-rempli avant transformation — le
+  // Nouveau flux "Candidature" : formulaire complet pré-rempli avant transformation - le
   // recruteur peut tout modifier/compléter (ex. en temps réel pendant l'entretien) avant de
   // valider. Le CV vivier est préparé (via prepare-cv) dès l'ouverture pour être sélectionnable
   // dans le formulaire, mais la candidature publique n'est marquée convertie qu'à la soumission.
@@ -136,7 +136,7 @@ export default function PublicOfferDetailPage() {
   };
 
   const handleCandidatureCancel = async () => {
-    // Rollback complet si le CV vient d'être créé par cette préparation — jamais un profil
+    // Rollback complet si le CV vient d'être créé par cette préparation - jamais un profil
     // vivier préexistant (même email), qui n'a rien à voir avec cette annulation.
     if (candidatureModal.isNewCv && candidatureModal.cvId) {
       try { await deleteCV(candidatureModal.cvId).unwrap(); } catch { /* best-effort */ }
@@ -184,7 +184,7 @@ export default function PublicOfferDetailPage() {
 
   const publicCompanySlug = offer?.client?.company?.slug;
   // Pas de `ref` ici : ce lien doit rester identique quel que soit le compte connecté au
-  // moment où il est affiché/copié — sinon une candidature soumise via ce lien se retrouve
+  // moment où il est affiché/copié - sinon une candidature soumise via ce lien se retrouve
   // attribuée au mauvais recruteur (le backend retombe sur offer.responsible_id en l'absence
   // de ref, ce qui est le comportement correct par défaut).
   const publicUrl = offer?.public_slug && typeof window !== "undefined"

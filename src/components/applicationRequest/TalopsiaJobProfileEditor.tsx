@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Info } from "lucide-react";
 import Button from "@/components/ui/button/Button";
-import { useGetTalopsiaJobProfileQuery, useSetTalopsiaJobProfileMutation } from "@/lib/services/applicationRequestApi";
-import type { TalopsiaJobImportance, TalopsiaJobProfile } from "@/types/testSession";
+import { useGetTalopsiaJobProfileQuery, useSetTalopsiaJobProfileMutation } from "@/lib/services/talopsiaApi";
+import type { TalopsiaJobImportance, TalopsiaJobProfile } from "@/types/talopsia";
 
 interface Props {
   requestId: string;
@@ -15,14 +15,14 @@ const IMPORTANCES: TalopsiaJobImportance[] = [0, 1, 2, 3, 4];
 
 /**
  * Job Profile TALOPSIA d'une demande de recrutement (spec §14) : importance 0-4 de chacune des 15
- * dimensions, groupées par catégorie comme dans le référentiel (Personnalité / Comportements
- * professionnels). Donnée interne au cabinet — jamais affichée côté client (le backend refuse
- * l'accès aux utilisateurs d'une entreprise cliente).
+ * dimensions, groupées par catégorie (Personnalité / Comportements professionnels). Donnée
+ * interne au cabinet - jamais affichée côté client (le backend refuse l'accès aux utilisateurs
+ * d'une entreprise cliente).
  *
  * Une importance n'est PAS un score minimum : elle sert uniquement à l'alignement qualitatif.
  */
 export default function TalopsiaJobProfileEditor({ requestId, canEdit = false }: Props) {
-  const t = useTranslations("tests.talopsia");
+  const t = useTranslations("evaluations");
   const { data, isLoading, isError } = useGetTalopsiaJobProfileQuery(requestId);
   const [saveProfile, { isLoading: isSaving }] = useSetTalopsiaJobProfileMutation();
   const [draft, setDraft] = useState<Record<string, TalopsiaJobImportance>>({});
@@ -57,7 +57,7 @@ export default function TalopsiaJobProfileEditor({ requestId, canEdit = false }:
   const handleSave = async () => {
     try {
       await saveProfile({
-        id: requestId,
+        requestId,
         entries: data.entries.map((e) => ({ dimension_code: e.dimension_code, importance: draft[e.dimension_code] ?? 0 })),
       }).unwrap();
       setSaved(true);
@@ -99,13 +99,13 @@ export default function TalopsiaJobProfileEditor({ requestId, canEdit = false }:
                     >
                       {IMPORTANCES.map((importance) => (
                         <option key={importance} value={importance}>
-                          {importance} — {t(`jobProfile.importance.${importance}`)}
+                          {importance} - {t(`jobProfile.importance.${importance}`)}
                         </option>
                       ))}
                     </select>
                   ) : (
                     <span className={`text-sm ${value === 0 ? "text-gray-400" : "text-gray-700 dark:text-gray-300"}`}>
-                      {value} — {t(`jobProfile.importance.${value}`)}
+                      {value} - {t(`jobProfile.importance.${value}`)}
                     </span>
                   )}
                 </div>

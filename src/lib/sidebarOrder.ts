@@ -1,4 +1,4 @@
-// Ordre d'affichage des MODULES (groupes) de la sidebar — préférence utilisateur.
+// Ordre d'affichage des MODULES (groupes) de la sidebar - préférence utilisateur.
 export const SIDEBAR_GROUP_KEY = "sidebar_group_order";
 export const SIDEBAR_GROUP_EVENT = "sidebar-group-order-changed";
 

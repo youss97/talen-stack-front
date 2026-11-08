@@ -21,7 +21,7 @@ const ThreeParticles = dynamic(() => import("@/components/common/ThreeParticles"
 
 // Thème par défaut (surchargé par les couleurs de l'offre publique). Ce composant est rendu
 // côté serveur (SSR) : ces couleurs DOIVENT rester des constantes locales calculées à chaque
-// rendu, jamais des variables mutables au niveau module — sinon une requête concurrente pour
+// rendu, jamais des variables mutables au niveau module - sinon une requête concurrente pour
 // une autre société écraserait ces valeurs pendant le rendu d'une autre (page qui "suit" la
 // mauvaise société/session).
 const DEFAULT_BRAND    = "#3B82F6";
@@ -424,7 +424,7 @@ function ApplyModal({
 const DESCRIPTION_TRUNCATE_THRESHOLD = 400;
 
 /* ════════════════════════════════════════
-   VUE PARTAGÉE — offre publique + candidature
+   VUE PARTAGÉE - offre publique + candidature
    Utilisée par /apply/[slug] (legacy, redirige si possible) et
    /[companySlug]/[offerSlug] (URL canonique).
 ════════════════════════════════════════ */
@@ -463,7 +463,7 @@ export default function PublicOfferApplyView({
   const companySlug = rhCompany?.slug;
 
   // Legacy /apply/[slug] : dès que la société a un slug, on redirige vers l'URL canonique
-  // /{companySlug}/{offerSlug} — sinon (société sans slug) on reste sur cette page en fallback.
+  // /{companySlug}/{offerSlug} - sinon (société sans slug) on reste sur cette page en fallback.
   const willRedirect = redirectToCanonical && !!companySlug && !!offer?.public_slug;
   useEffect(() => {
     if (willRedirect) {

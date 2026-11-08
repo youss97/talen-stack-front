@@ -138,7 +138,7 @@ export default function LandingEditorPage() {
             </div>
           </div>
 
-          {/* Identité du site (logo header + nom) — commune à toutes les langues */}
+          {/* Identité du site (logo header + nom) - commune à toutes les langues */}
           <div className={card}>
             <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("identity.title")}</h2>
             <div className="space-y-3">

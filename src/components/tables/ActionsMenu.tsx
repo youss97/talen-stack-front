@@ -37,7 +37,7 @@ export default function ActionsMenu({ actions }: ActionsMenuProps) {
   };
 
   // Après le premier rendu du menu (position provisoire sous le bouton), corrige la position
-  // si le menu dépasse le bas du viewport — le fait bascule au-dessus du bouton à la place.
+  // si le menu dépasse le bas du viewport - le fait bascule au-dessus du bouton à la place.
   useLayoutEffect(() => {
     if (!isOpen || !menuPos || !menuRef.current || !buttonRef.current) return;
     const menuRect = menuRef.current.getBoundingClientRect();
@@ -65,7 +65,7 @@ export default function ActionsMenu({ actions }: ActionsMenuProps) {
       }
     };
 
-    // Ignore le scroll qui se produit À L'INTÉRIEUR du menu (sa propre liste scrollable) —
+    // Ignore le scroll qui se produit À L'INTÉRIEUR du menu (sa propre liste scrollable) -
     // seul un scroll de la page/d'un autre conteneur doit fermer le menu.
     const closeOnScroll = (e: Event) => {
       if (menuRef.current && e.target instanceof Node && menuRef.current.contains(e.target)) {

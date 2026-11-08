@@ -34,7 +34,7 @@ interface ClientFormModalProps {
   client?: Client | null;
   isLoading?: boolean;
   readOnly?: boolean;
-  hiddenFields?: string[]; // 8.5 — champs masqués dans la fiche (lecture seule)
+  hiddenFields?: string[]; // 8.5 - champs masqués dans la fiche (lecture seule)
   serverError?: string | null;
 }
 
@@ -51,7 +51,7 @@ export default function ClientFormModal({
   const t = useTranslations("clients.form");
   const tl = useTranslations("clients.list");
   const isEditing = !!client && !readOnly;
-  // 8.5 — masquer un champ uniquement en consultation (jamais en édition)
+  // 8.5 - masquer un champ uniquement en consultation (jamais en édition)
   const isHidden = (key: string) => readOnly && hiddenFields.includes(key);
   const [showPassword, setShowPassword] = useState(false);
   const [logoFile, setLogoFile] = useState<File | null>(null);

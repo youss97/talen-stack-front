@@ -20,7 +20,7 @@ const sora = Sora({
 });
 
 export const metadata = {
-  title: 'TALOPSIA — The AI Talent Operating System',
+  title: 'TALOPSIA - The AI Talent Operating System',
   description: 'Application de gestion des talents et recrutement',
   manifest: '/manifest.json',
   appleWebApp: {

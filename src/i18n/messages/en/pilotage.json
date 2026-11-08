@@ -1,0 +1,77 @@
+{
+  "title": "Pilotage",
+  "subtitle": "Overview, recruitment, team, clients, commercial and alerts",
+  "tabs": {
+    "overview": "Overview",
+    "recruitment": "Recruitment",
+    "team": "Team",
+    "clients": "Clients",
+    "crm": "Commercial / CRM",
+    "alerts": "Alerts & priorities",
+    "integrations": "Integrations"
+  },
+  "filters": {
+    "presets": { "7d": "7 days", "30d": "30 days", "3m": "3 months", "12m": "12 months", "all": "All" },
+    "companyPlaceholder": "Filter by company...",
+    "companyEmpty": "No company found",
+    "dateRangePlaceholder": "Date range"
+  },
+  "unavailable": "This view is not available for your profile or company.",
+  "overview": {
+    "clientsActive": "Active clients",
+    "requestsActive": "Active requests",
+    "applicationsActive": "Active applications",
+    "requestsOverdue": "Overdue requests",
+    "requestsWithoutResponsible": "Requests without owner",
+    "requestsWithoutApplications": "Requests without applications"
+  },
+  "recruitment": {
+    "requestsCreated": "Requests created",
+    "requestsFilled": "Requests filled",
+    "avgDaysToFill": "Average time to fill (days)",
+    "medianDaysToFill": "Median time to fill (days)",
+    "requestsAbandoned": "Abandoned requests",
+    "requestsWithoutApplications": "Requests without applications",
+    "byStatusTitle": "Breakdown by status",
+    "applicationsPerRequestTitle": "Applications per request",
+    "stepTransitionsTitle": "Step transitions (period)",
+    "columns": { "request": "Request", "count": "Applications", "from": "From", "to": "To", "transitions": "Occurrences" },
+    "notAvailable": "Not available: no reliable data, or restricted to the agency workspace."
+  },
+  "team": {
+    "personalNotice": "You only see your own workload (your role does not have company-wide scope on these resources).",
+    "columns": { "member": "Team member", "requestsAssigned": "Requests assigned", "applicationsAssigned": "Applications assigned", "requestsFilled": "Requests filled (current owner)", "interviews": "Interviews completed" },
+    "note": "Workloads are shown separately by type - never merged into a single blended score."
+  },
+  "clients": {
+    "clientsWithActivity": "Clients with activity",
+    "top5Concentration": "Concentration (top 5 clients)",
+    "columns": { "client": "Client", "requests": "Requests", "active": "Active", "filled": "Filled" }
+  },
+  "crm": {
+    "openDeals": "Open deals",
+    "wonDeals": "Won deals",
+    "conversionRate": "Conversion rate",
+    "avgCycle": "Average sales cycle (days)",
+    "newProspects": "New prospects (period)",
+    "dealsWithoutNextAction": "Deals without next action",
+    "prospectsWithoutFollowUp": "Prospects without follow-up (30d)",
+    "activityByTypeTitle": "CRM activity by type",
+    "topResponsiblesTitle": "Top owners (won value)"
+  },
+  "alerts": {
+    "requestsOverdue": "Overdue requests",
+    "requestsWithoutResponsible": "Without owner",
+    "requestsWithoutApplications": "Without applications",
+    "applicationsWithoutRecentAction": "Applications without recent action (14d)",
+    "crmOverdueTasks": "Overdue CRM tasks",
+    "crmDealsWithoutNextAction": "CRM deals without next action"
+  },
+  "integrations": {
+    "trialEndingSoon": "Trial periods ending soon (15d)",
+    "successRate": "Trial period success rate",
+    "validated": "Validated",
+    "notValidated": "Not validated",
+    "byStatusTitle": "Breakdown by status"
+  }
+}

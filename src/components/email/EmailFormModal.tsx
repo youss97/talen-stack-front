@@ -380,7 +380,7 @@ const EmailFormModal: React.FC<EmailFormModalProps> = ({ isOpen, onClose, onSucc
                       onChange={field.onChange}
                       getOptionLabel={(client: any) => {
                         const email = client.contact_email;
-                        return email ? `${client.name} — ${email}` : t("formModal.to.clientNoEmail", { name: client.name });
+                        return email ? `${client.name} - ${email}` : t("formModal.to.clientNoEmail", { name: client.name });
                       }}
                       getOptionValue={(client: any) => client.contact_email || `no-email-${client.id}`}
                       placeholder={t("formModal.to.clientsPlaceholder")}
@@ -400,7 +400,7 @@ const EmailFormModal: React.FC<EmailFormModalProps> = ({ isOpen, onClose, onSucc
                       useInfiniteQuery={useGetUsersForSelectInfiniteQuery}
                       value={field.value}
                       onChange={field.onChange}
-                      getOptionLabel={(user: any) => `${user.first_name} ${user.last_name} — ${user.email}`}
+                      getOptionLabel={(user: any) => `${user.first_name} ${user.last_name} - ${user.email}`}
                       getOptionValue={(user: any) => user.email}
                       placeholder={t("formModal.to.usersPlaceholder")}
                       multiple
@@ -435,7 +435,7 @@ const EmailFormModal: React.FC<EmailFormModalProps> = ({ isOpen, onClose, onSucc
                         queryArg={{ clientId: selectedClientForManagers }}
                         value={field.value}
                         onChange={field.onChange}
-                        getOptionLabel={(manager: any) => `${manager.firstName} ${manager.lastName} — ${manager.email}`}
+                        getOptionLabel={(manager: any) => `${manager.firstName} ${manager.lastName} - ${manager.email}`}
                         getOptionValue={(manager: any) => manager.email}
                         placeholder={t("formModal.to.managersPlaceholder")}
                         multiple
@@ -509,7 +509,7 @@ const EmailFormModal: React.FC<EmailFormModalProps> = ({ isOpen, onClose, onSucc
                           onChange={field.onChange}
                           getOptionLabel={(client: any) => {
                             const email = client.contact_email;
-                            return email ? `${client.name} — ${email}` : t("formModal.to.clientNoEmail", { name: client.name });
+                            return email ? `${client.name} - ${email}` : t("formModal.to.clientNoEmail", { name: client.name });
                           }}
                           getOptionValue={(client: any) => client.contact_email || `no-email-${client.id}`}
                           placeholder={t("formModal.cc.clientsPlaceholder")}
@@ -545,7 +545,7 @@ const EmailFormModal: React.FC<EmailFormModalProps> = ({ isOpen, onClose, onSucc
                             queryArg={{ clientId: ccSelectedClientForManagers }}
                             value={field.value}
                             onChange={field.onChange}
-                            getOptionLabel={(manager: any) => `${manager.firstName} ${manager.lastName} — ${manager.email}`}
+                            getOptionLabel={(manager: any) => `${manager.firstName} ${manager.lastName} - ${manager.email}`}
                             getOptionValue={(manager: any) => manager.email}
                             placeholder={t("formModal.cc.managersPlaceholder")}
                             multiple

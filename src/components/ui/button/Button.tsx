@@ -31,7 +31,7 @@ const Button: React.FC<ButtonProps> = ({
     lg: "px-6 py-4 text-base",
   };
 
-  // Variant Classes — alignées sur le design system (lime + texte encre)
+  // Variant Classes - alignées sur le design system (lime + texte encre)
   const variantClasses = {
     primary:
       "bg-[var(--brand)] text-[var(--brand-ink)] font-semibold hover:bg-[var(--brand-strong)]",

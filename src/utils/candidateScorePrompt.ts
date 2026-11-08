@@ -28,10 +28,10 @@ export function buildCandidateScorePrompt(recruiter: any): string {
   const languages = Array.isArray(cv.languages) ? (cv.languages as unknown[]).map(String) : [];
 
   const expLines = experiences.map((e) =>
-    `- ${[e.title, e.company, e.location].filter(Boolean).join(" — ")} (${[e.start_date, e.end_date].filter(Boolean).join(" → ")})${e.description ? `\n  ${stripHtml(String(e.description))}` : ""}`,
+    `- ${[e.title, e.company, e.location].filter(Boolean).join(" - ")} (${[e.start_date, e.end_date].filter(Boolean).join(" → ")})${e.description ? `\n  ${stripHtml(String(e.description))}` : ""}`,
   );
   const formLines = formations.map((f) =>
-    `- ${[f.degree, f.field, f.institution].filter(Boolean).join(" — ")} (${[f.start_date, f.end_date].filter(Boolean).join(" → ")})`,
+    `- ${[f.degree, f.field, f.institution].filter(Boolean).join(" - ")} (${[f.start_date, f.end_date].filter(Boolean).join(" → ")})`,
   );
 
   const parts = [

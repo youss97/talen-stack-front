@@ -1,5 +1,5 @@
 /**
- * Multi-tenant par sous-domaine (9) — CODE SEULEMENT (sans config DNS/hébergement).
+ * Multi-tenant par sous-domaine (9) - CODE SEULEMENT (sans config DNS/hébergement).
  * Détecte le sous-domaine côté client pour adapter branding / portail public.
  */
 const RESERVED = new Set(["www", "app", "api", "admin", "localhost"]);

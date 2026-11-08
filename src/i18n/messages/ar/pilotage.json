@@ -1,0 +1,77 @@
+{
+  "title": "لوحة القيادة",
+  "subtitle": "نظرة عامة، التوظيف، الفريق، العملاء، التجاري والتنبيهات",
+  "tabs": {
+    "overview": "نظرة عامة",
+    "recruitment": "التوظيف",
+    "team": "الفريق",
+    "clients": "العملاء",
+    "crm": "تجاري / CRM",
+    "alerts": "التنبيهات والأولويات",
+    "integrations": "الإدماج"
+  },
+  "filters": {
+    "presets": { "7d": "7 أيام", "30d": "30 يومًا", "3m": "3 أشهر", "12m": "12 شهرًا", "all": "الكل" },
+    "companyPlaceholder": "تصفية حسب الشركة...",
+    "companyEmpty": "لم يتم العثور على شركة",
+    "dateRangePlaceholder": "الفترة الزمنية"
+  },
+  "unavailable": "هذه الرؤية غير متوفرة لملفك الشخصي أو شركتك.",
+  "overview": {
+    "clientsActive": "العملاء النشطون",
+    "requestsActive": "الطلبات النشطة",
+    "applicationsActive": "الترشيحات النشطة",
+    "requestsOverdue": "الطلبات المتأخرة",
+    "requestsWithoutResponsible": "طلبات بدون مسؤول",
+    "requestsWithoutApplications": "طلبات بدون ترشيحات"
+  },
+  "recruitment": {
+    "requestsCreated": "الطلبات المُنشأة",
+    "requestsFilled": "الطلبات المُغطاة",
+    "avgDaysToFill": "المدة المتوسطة للتغطية (أيام)",
+    "medianDaysToFill": "المدة الوسيطة للتغطية (أيام)",
+    "requestsAbandoned": "الطلبات المُتروكة",
+    "requestsWithoutApplications": "طلبات بدون ترشيحات",
+    "byStatusTitle": "التوزيع حسب الحالة",
+    "applicationsPerRequestTitle": "الترشيحات لكل طلب",
+    "stepTransitionsTitle": "انتقالات المراحل (الفترة)",
+    "columns": { "request": "الطلب", "count": "الترشيحات", "from": "من", "to": "إلى", "transitions": "عدد المرات" },
+    "notAvailable": "غير متوفر: لا توجد بيانات موثوقة، أو مقصور على مساحة المكتب."
+  },
+  "team": {
+    "personalNotice": "تشاهد فقط عبء عملك الخاص (دورك لا يملك صلاحية على مستوى الشركة لهذه الموارد).",
+    "columns": { "member": "العضو", "requestsAssigned": "الطلبات المعيّنة", "applicationsAssigned": "الترشيحات المعيّنة", "requestsFilled": "الطلبات المُغطاة (المسؤول الحالي)", "interviews": "المقابلات المُنجزة" },
+    "note": "تُعرض الأحمال بشكل منفصل حسب النوع - لا تُجمع أبدًا في مؤشر واحد."
+  },
+  "clients": {
+    "clientsWithActivity": "العملاء ذوو النشاط",
+    "top5Concentration": "التركيز (أفضل 5 عملاء)",
+    "columns": { "client": "العميل", "requests": "الطلبات", "active": "نشطة", "filled": "مُغطاة" }
+  },
+  "crm": {
+    "openDeals": "الصفقات المفتوحة",
+    "wonDeals": "الصفقات المُنجزة",
+    "conversionRate": "معدل التحويل",
+    "avgCycle": "متوسط دورة المبيعات (أيام)",
+    "newProspects": "عملاء محتملون جدد (الفترة)",
+    "dealsWithoutNextAction": "صفقات بدون إجراء تالٍ",
+    "prospectsWithoutFollowUp": "عملاء محتملون بدون متابعة (30 يومًا)",
+    "activityByTypeTitle": "النشاط التجاري حسب النوع",
+    "topResponsiblesTitle": "أفضل المسؤولين (القيمة المُنجزة)"
+  },
+  "alerts": {
+    "requestsOverdue": "الطلبات المتأخرة",
+    "requestsWithoutResponsible": "بدون مسؤول",
+    "requestsWithoutApplications": "بدون ترشيحات",
+    "applicationsWithoutRecentAction": "ترشيحات بدون إجراء حديث (14 يومًا)",
+    "crmOverdueTasks": "مهام CRM المتأخرة",
+    "crmDealsWithoutNextAction": "صفقات CRM بدون إجراء تالٍ"
+  },
+  "integrations": {
+    "trialEndingSoon": "فترات تجريبية تقترب من نهايتها (15 يومًا)",
+    "successRate": "معدل نجاح الفترة التجريبية",
+    "validated": "مُعتمدة",
+    "notValidated": "غير مُعتمدة",
+    "byStatusTitle": "التوزيع حسب الحالة"
+  }
+}

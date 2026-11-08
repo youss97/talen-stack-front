@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const STORAGE_PREFIX = "talentstack:limit:";
 
 /**
- * Nombre de lignes par page mémorisé par tableau — même pattern que ThemeContext.tsx
+ * Nombre de lignes par page mémorisé par tableau - même pattern que ThemeContext.tsx
  * (lecture localStorage au montage avec garde `isInitialized` pour éviter un mismatch
  * SSR/hydration, écriture à chaque changement). Une clé par page : changer la valeur sur
  * un tableau ne doit pas affecter les autres.
@@ -21,7 +21,7 @@ export function useLimitPreference(pageKey: string, defaultValue: number) {
         setLimitState(parsed);
       }
     } catch {
-      // localStorage indisponible (navigation privée, etc.) — reste sur la valeur par défaut
+      // localStorage indisponible (navigation privée, etc.) - reste sur la valeur par défaut
     }
     setIsInitialized(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -33,7 +33,7 @@ export function useLimitPreference(pageKey: string, defaultValue: number) {
       try {
         localStorage.setItem(storageKey, String(value));
       } catch {
-        // ignore — mémorisation best-effort uniquement
+        // ignore - mémorisation best-effort uniquement
       }
     }
   };

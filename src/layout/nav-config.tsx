@@ -11,7 +11,7 @@ import {
   EnvelopeIcon,
   CalenderIcon,
 } from "../icons/index";
-import { Handshake, Building2, LayoutDashboard, ClipboardList, ClipboardCheck, Users } from "lucide-react";
+import { Handshake, Building2, LayoutDashboard, Users, ClipboardCheck } from "lucide-react";
 
 // ----------------------------------------------------------------------
 
@@ -35,9 +35,9 @@ export const GROUP_ORDER = [
 ] as const;
 
 export const NAV_CONFIG: Record<string, { title: string; icon: React.ReactNode; group?: string }> = {
-  "/statistics": {
-    title: "Statistiques",
-    icon: <GridIcon />,
+  "/pilotage": {
+    title: "Pilotage",
+    icon: <LayoutDashboard size={18} strokeWidth={1.8} className="icon-glow" />,
     group: "Pilotage",
   },
   "/settings/landing": {
@@ -155,13 +155,8 @@ export const NAV_CONFIG: Record<string, { title: string; icon: React.ReactNode; 
     icon: <LayoutDashboard size={18} strokeWidth={1.8} className="icon-glow" />,
     group: "Commercial",
   },
-  "/test-questions": {
-    title: "Tests techniques",
-    icon: <ClipboardList size={18} strokeWidth={1.8} className="icon-glow" />,
-    group: "Evaluations",
-  },
-  "/test-sessions": {
-    title: "Évaluations envoyées",
+  "/evaluations": {
+    title: "Évaluations",
     icon: <ClipboardCheck size={18} strokeWidth={1.8} className="icon-glow" />,
     group: "Evaluations",
   },

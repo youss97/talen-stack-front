@@ -47,7 +47,7 @@ export const publicJobOfferApi = createApi({
       providesTags: (result, error, { requestId }) => [{ type: 'PublicApplication', id: requestId }],
     }),
 
-    // Personnes assignées/responsables d'une demande — alimente le filtre "recruteur référent"
+    // Personnes assignées/responsables d'une demande - alimente le filtre "recruteur référent"
     getRequestResponsibleUsers: builder.query<ResponsibleUser[], string>({
       query: (requestId) => `/requests/${requestId}/responsible-users`,
     }),
@@ -71,7 +71,7 @@ export const publicJobOfferApi = createApi({
       invalidatesTags: (result, error, { requestId }) => [{ type: 'PublicApplication', id: requestId }],
     }),
 
-    // Nouveau flux "Candidature" — étape 1 : prépare/complète le CV vivier sans marquer la
+    // Nouveau flux "Candidature" - étape 1 : prépare/complète le CV vivier sans marquer la
     // candidature publique comme convertie (sert à préremplir le formulaire de candidature).
     prepareCvForPublicApplication: builder.mutation<{ cv_id: string; is_new_cv: boolean; extraction_warning: string | null }, string>({
       query: (id) => ({
@@ -80,7 +80,7 @@ export const publicJobOfferApi = createApi({
       }),
     }),
 
-    // Nouveau flux "Candidature" — étape 2 : marque la candidature publique comme convertie
+    // Nouveau flux "Candidature" - étape 2 : marque la candidature publique comme convertie
     // une fois la vraie candidature créée depuis le formulaire pré-rempli.
     finalizePublicApplicationConversion: builder.mutation<void, { id: string; requestId: string; cv_id: string; application_id: string }>({
       query: ({ id, cv_id, application_id }) => ({

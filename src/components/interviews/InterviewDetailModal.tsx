@@ -241,7 +241,7 @@ export default function InterviewDetailModal({
                   <span className="text-gray-900 dark:text-white">{interview.application.request.client.name}</span>
                 </div>
               )}
-              {/* Titre du poste — cliquable vers la candidature */}
+              {/* Titre du poste - cliquable vers la candidature */}
               <div className="text-xs sm:text-sm">
                 <span className="font-medium text-gray-600 dark:text-gray-400">{t("position")}</span>
                 <button

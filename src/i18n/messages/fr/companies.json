@@ -113,7 +113,7 @@
       "city": "Ville",
       "postalCode": "Code postal",
       "country": "Pays",
-      "selectCountry": "— Sélectionner un pays —",
+      "selectCountry": "- Sélectionner un pays -",
       "status": "Statut",
       "phone": "Téléphone",
       "email": "Email",
@@ -123,13 +123,13 @@
       "lastName": "Nom",
       "adminEmail": "Email",
       "adminLogin": "Identifiant de connexion",
-      "adminLoginHint": "Optionnel — laisser vide pour utiliser l'email. Utile si cette personne administre déjà une autre société avec le même email.",
+      "adminLoginHint": "Optionnel - laisser vide pour utiliser l'email. Utile si cette personne administre déjà une autre société avec le même email.",
       "password": "Mot de passe",
       "notEditable": "Non modifiable",
       "generatePassword": "Générer",
       "source": "Origine de la société",
       "sources": {
-        "placeholder": "— Sélectionner —",
+        "placeholder": "- Sélectionner -",
         "website": "Via le site",
         "referral": "Via recommandation",
         "prospecting": "Via prospection",
@@ -140,7 +140,7 @@
       "adminPhone": "Téléphone de l'administrateur",
       "position": "Poste / Position",
       "subscriptionPlan": "Plan d'abonnement",
-      "noSubscription": "— Aucun abonnement (sélection manuelle) —",
+      "noSubscription": "- Aucun abonnement (sélection manuelle) -",
       "planPrefilled": "✓ Les modules ci-dessous ont été pré-sélectionnés depuis ce plan",
       "accessibleModules": "Modules accessibles",
       "deselectAll": "Tout désélectionner",
@@ -170,7 +170,7 @@
       "oneTime": "unique"
     },
     "moduleCount": "{count, plural, one {# module sélectionné} other {# modules sélectionnés}}",
-    "noModuleSelected": "Aucun module sélectionné — accès complet",
+    "noModuleSelected": "Aucun module sélectionné - accès complet",
     "buttons": {
       "close": "Fermer",
       "cancel": "Annuler",
@@ -180,7 +180,7 @@
     }
   },
   "featuresModal": {
-    "title": "Modules — {companyName}",
+    "title": "Modules - {companyName}",
     "subtitle": "Sélectionnez les modules que cette entreprise peut utiliser",
     "toolbar": {
       "selectedCount": "{selected} / {total} modules sélectionnés",
@@ -191,7 +191,7 @@
     "emptyState": "Aucun module disponible",
     "error": "Erreur lors de la sauvegarde. Veuillez réessayer.",
     "footer": {
-      "noneSelected": "Aucun module sélectionné — accès complet",
+      "noneSelected": "Aucun module sélectionné - accès complet",
       "selectedCount": "{count, plural, one {# module accordé} other {# modules accordés}}",
       "saving": "Sauvegarde..."
     }

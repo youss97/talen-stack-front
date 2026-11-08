@@ -78,7 +78,7 @@ export default function ClientStatsModal({ isOpen, onClose, clientId, clientName
                     height={220}
                     series={(data.requestsByStatus || []).map((r) => r.count)}
                     options={{
-                      labels: (data.requestsByStatus || []).map((r) => r.status || "—"),
+                      labels: (data.requestsByStatus || []).map((r) => r.status || "-"),
                       colors: PALETTE,
                       legend: { position: "bottom", labels: { colors: "#9ca3af" } },
                       dataLabels: { enabled: true },
@@ -95,7 +95,7 @@ export default function ClientStatsModal({ isOpen, onClose, clientId, clientName
                     height={220}
                     series={(data.applicationsByStatus || []).map((r) => r.count)}
                     options={{
-                      labels: (data.applicationsByStatus || []).map((r) => r.status || "—"),
+                      labels: (data.applicationsByStatus || []).map((r) => r.status || "-"),
                       colors: PALETTE,
                       legend: { position: "bottom", labels: { colors: "#9ca3af" } },
                       dataLabels: { enabled: true },

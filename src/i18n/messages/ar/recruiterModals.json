@@ -89,7 +89,7 @@
   },
   "candidateDetail": {
     "defaultName": "المرشح",
-    "feedbackTitleForStep": "رسالة — {step}",
+    "feedbackTitleForStep": "رسالة - {step}",
     "informationSection": "المعلومات",
     "position": "المنصب",
     "reference": "المرجع",

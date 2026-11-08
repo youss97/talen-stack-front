@@ -132,7 +132,7 @@ export const companyApi = createApi({
       }),
       invalidatesTags: [{ type: "Company", id: "LIST" }],
     }),
-    // DELETE /company/:id/permanent — suppression définitive (irréversible, super admin)
+    // DELETE /company/:id/permanent - suppression définitive (irréversible, super admin)
     permanentDeleteCompany: builder.mutation<void, string>({
       query: (id) => ({
         url: `/company/${id}/permanent`,

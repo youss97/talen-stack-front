@@ -35,7 +35,7 @@ export default function UsersPage() {
   const { canCreate, canUpdate, canDelete, actions, actionCodes } = useActions("/users");
   const { canAccessPath } = usePermissions();
   const currentUser = useSelector((state: RootState) => state.auth.user);
-  // Robust self-detection — l'auth peut exposer id, userId ou sub selon la source du token
+  // Robust self-detection - l'auth peut exposer id, userId ou sub selon la source du token
   const isSelf = (row: { id?: string | number; email?: string }) => {
     const cu = currentUser as any;
     if (!cu) return false;
@@ -186,7 +186,7 @@ export default function UsersPage() {
       header: t("list.columns.createdBy"),
       render: (_, row) => (
         <span className="text-gray-600 dark:text-gray-400">
-          {row.creator ? `${row.creator.first_name} ${row.creator.last_name}` : "—"}
+          {row.creator ? `${row.creator.first_name} ${row.creator.last_name}` : "-"}
         </span>
       ),
     },
@@ -195,7 +195,7 @@ export default function UsersPage() {
       header: t("list.columns.lastLogin"),
       render: (value) => (
         <span className="text-gray-600 dark:text-gray-400">
-          {value ? formatDateTime(value as string) : "—"}
+          {value ? formatDateTime(value as string) : "-"}
         </span>
       ),
     },

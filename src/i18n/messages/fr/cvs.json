@@ -218,9 +218,14 @@
   "anonymizedOptions": {
     "title": "CV anonymisé",
     "subtitle": "Modifiez le contenu, choisissez les sections et leur ordre, ajoutez vos propres blocs : l'aperçu se met à jour automatiquement.",
+    "notPersistedWarning": "Les modifications effectuées ici ne sont jamais enregistrées dans la fiche du talent (vivier de talents) - elles ne s'appliquent qu'au CV anonymisé. Utilisez le bouton \"Enregistrer\" pour les conserver comme préréglage réutilisable, sans jamais modifier le profil réel.",
     "privacyNote": "Le nom, l'email, le téléphone et l'adresse du talent ne sont jamais ajoutés automatiquement. Ne les saisissez pas dans vos blocs libres.",
     "showResponsible": "Afficher le responsable (pied de page)",
-    "editNote": "Ces modifications ne changent pas la fiche du talent : elles ne s'appliquent qu'à ce PDF.",
+    "editNote": "Ces modifications ne changent pas la fiche du talent : elles ne s'appliquent qu'à ce PDF. Utilisez \"Enregistrer\" pour les conserver et les réutiliser.",
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "saveSuccess": "Modifications du CV anonymisé enregistrées",
+    "saveError": "Erreur lors de l'enregistrement",
     "orderLabel": "Sections et ordre",
     "tabEdit": "Modifier",
     "tabPreview": "Aperçu",
@@ -274,6 +279,7 @@
       "experiences": "Expériences professionnelles",
       "formations": "Formations",
       "skills": "Compétences",
+      "softSkills": "Compétences transversales",
       "languages": "Langues",
       "certifications": "Certifications"
     }
@@ -308,7 +314,8 @@
       "contractTypes": "Types de contrat préférés",
       "notes": "Notes",
       "internalNote": "Note interne (non visible par le client)",
-      "document": "Document CV"
+      "document": "Document CV",
+      "history": "Historique des mises à jour ({count})"
     },
     "fields": {
       "createdAt": "Date d'ajout",
@@ -321,6 +328,13 @@
       "source": "Source",
       "yes": "Oui",
       "no": "Non"
+    },
+    "history": {
+      "previousSource": "Source précédente",
+      "previousCreator": "Créé par (à l'époque)",
+      "changedBy": "Mis à jour par",
+      "unknownUser": "Inconnu",
+      "automaticUpdate": "Mise à jour automatique"
     },
     "fallbacks": {
       "positionNotSpecified": "Poste non spécifié",

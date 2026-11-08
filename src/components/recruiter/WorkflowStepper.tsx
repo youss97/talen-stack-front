@@ -43,14 +43,14 @@ export default function WorkflowStepper({
   const sorted = provided.length ? provided : DEFAULT_STEPS;
   const allOptions = [...sorted.map((s) => s.name), ...TERMINAL];
 
-  // Changer d'étape — par défaut l'étape actuelle
+  // Changer d'étape - par défaut l'étape actuelle
   const [targetStep, setTargetStep] = useState(currentStep || "");
   useEffect(() => { setTargetStep(currentStep || ""); }, [currentStep]);
   const [moveFeedback, setMoveFeedback] = useState("");
   const [moveError, setMoveError] = useState(false);
   const [moveAudio, setMoveAudio] = useState<Blob | null>(null);
 
-  // Clôture (KO / Désistement) — motif inline
+  // Clôture (KO / Désistement) - motif inline
   const [closureTarget, setClosureTarget] = useState<string | null>(null);
   const [closureReason, setClosureReason] = useState("");
   const [closureError, setClosureError] = useState(false);

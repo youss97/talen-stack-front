@@ -10,6 +10,13 @@ import RichTextEditor from "@/components/form/RichTextEditor";
 import Label from "@/components/form/Label";
 import StarRating from "@/components/form/StarRating";
 import WorkflowStepsEditor, { type WorkflowStep } from "@/components/applicationRequest/WorkflowStepsEditor";
+import { useGetContractTypesQuery } from "@/lib/services/contractTypeApi";
+import {
+  useUploadManagerRequestAttachmentMutation,
+  useDeleteManagerRequestAttachmentMutation,
+  useLazyGetManagerRequestAttachmentDownloadUrlQuery,
+} from "@/lib/services/clientManagerApi";
+import RequestAttachmentsPanel from "@/components/applicationRequest/RequestAttachmentsPanel";
 
 interface SkillWithLevel { name: string; level: number; }
 
@@ -32,10 +39,9 @@ interface ManagerRequestFormData {
   max_salary?: number;
   daily_rate_min?: number;
   daily_rate_max?: number;
-  package_current?: number;
-  package_desired?: number;
   bonuses?: string;
   benefits?: string;
+  variables?: string;
   desired_start_date?: string;
   note_client?: string;
 }
@@ -45,6 +51,8 @@ interface ManagerRequestFormModalProps {
   onClose: () => void;
   onSubmit: (data: ManagerRequestFormData) => Promise<void>;
   initialData?: {
+    id?: string;
+    attachments?: import("@/types/applicationRequest").RequestAttachment[];
     title?: string;
     description?: string;
     status?: string;
@@ -63,17 +71,14 @@ interface ManagerRequestFormModalProps {
     max_salary?: number;
     daily_rate_min?: number;
     daily_rate_max?: number;
-    package_current?: number;
-    package_desired?: number;
     bonuses?: string;
     benefits?: string;
+    variables?: string;
     desired_start_date?: string;
     note_client?: string;
   } | null;
   isLoading?: boolean;
 }
-
-const CONTRACT_TYPES = ["CDI", "CDD", "Freelance", "Stage", "Alternance"];
 
 const WORK_TYPE_VALUES = ["on_site", "remote", "hybrid"] as const;
 
@@ -183,17 +188,24 @@ export default function ManagerRequestFormModal({
 }: ManagerRequestFormModalProps) {
   const t = useTranslations("myRequests.form");
   const isEditing = !!initialData;
+  const [uploadManagerRequestAttachment] = useUploadManagerRequestAttachmentMutation();
+  const [deleteManagerRequestAttachment] = useDeleteManagerRequestAttachmentMutation();
+  const [getAttachmentDownloadUrl] = useLazyGetManagerRequestAttachmentDownloadUrlQuery();
   const [skillInput, setSkillInput] = useState("");
   const [skills, setSkills] = useState<SkillWithLevel[]>([]);
   const [softSkillInput, setSoftSkillInput] = useState("");
   const [softSkills, setSoftSkills] = useState<string[]>([]);
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>(["Français"]);
-  // 1.3 — Niveau (étoiles) par langue sélectionnée
+  // 1.3 - Niveau (étoiles) par langue sélectionnée
   const [languageLevels, setLanguageLevels] = useState<Record<string, number>>({ "Français": 3 });
-  // 1.2 — Étapes du workflow
+  // 1.2 - Étapes du workflow
   const [workflowSteps, setWorkflowSteps] = useState<WorkflowStep[]>([]);
   const [selectedCountry, setSelectedCountry] = useState("Maroc");
   const [selectedContractTypes, setSelectedContractTypes] = useState<string[]>(["CDI"]);
+  // Liste complète des types de contrat (paramétrés par la société, actifs uniquement) - plutôt
+  // qu'une liste figée côté front, qui omettait notamment "Intérim".
+  const { data: contractTypesData } = useGetContractTypesQuery({ is_active: true, limit: 100 });
+  const CONTRACT_TYPES = contractTypesData?.data?.map((ct) => ct.name) || [];
   const [currency, setCurrency] = useState("MAD");
   const CURRENCY_SYMBOLS: Record<string, string> = { MAD: "MAD", EUR: "€", USD: "$", GBP: "£", TND: "DT", DZD: "DA", AED: "AED", SAR: "SAR" };
   const currencySymbol = CURRENCY_SYMBOLS[currency] || currency;
@@ -215,6 +227,7 @@ export default function ManagerRequestFormModal({
       location: "",
       bonuses: "",
       benefits: "",
+      variables: "",
       desired_start_date: "",
       note_client: "",
     },
@@ -244,10 +257,9 @@ export default function ManagerRequestFormModal({
         max_salary: initialData.max_salary,
         daily_rate_min: initialData.daily_rate_min,
         daily_rate_max: initialData.daily_rate_max,
-        package_current: initialData.package_current,
-        package_desired: initialData.package_desired,
         bonuses: initialData.bonuses || "",
         benefits: initialData.benefits || "",
+        variables: initialData.variables || "",
         desired_start_date: initialData.desired_start_date?.split("T")[0] || "",
         note_client: initialData.note_client || "",
       });
@@ -363,11 +375,11 @@ export default function ManagerRequestFormModal({
       contract_types: selectedContractTypes,
       required_skills: skills as any,
       soft_skills: softSkills,
-      // 1.3 — langues avec niveau (étoiles)
+      // 1.3 - langues avec niveau (étoiles)
       languages: (selectedLanguages.length > 0 ? selectedLanguages : ["Français"]).map(
         (l) => ({ language: l, level: languageLevels[l] ?? 3 }),
       ),
-      // 1.2 — étapes du workflow (sans les étapes vides)
+      // 1.2 - étapes du workflow (sans les étapes vides)
       workflow_steps: workflowSteps.filter((s) => s.name.trim()).map((s, i) => ({ name: s.name.trim(), order: i })),
       currency,
     } as any);
@@ -392,7 +404,7 @@ export default function ManagerRequestFormModal({
       <form onSubmit={handleSubmit(handleFormSubmit)} className="flex flex-col flex-1 min-h-0">
         <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5 custom-scrollbar">
 
-          {/* Statut (uniquement en modification — une nouvelle demande démarre "En cours") */}
+          {/* Statut (uniquement en modification - une nouvelle demande démarre "En cours") */}
           {isEditing && (
             <div>
               <Label>{t("statusLabel")}</Label>
@@ -515,61 +527,48 @@ export default function ManagerRequestFormModal({
             </div>
           </div>
 
-          {/* Devise */}
+          {/* Budget - même structure que le formulaire entreprise : devise + plage salariale
+              et/ou TJM selon le(s) type(s) de contrat sélectionné(s) */}
           {(showSalary || showTJM) && (
             <div>
-              <Label>{t("currencyLabel")}</Label>
-              <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={selectClass}>
-                <option value="MAD">{t("currencies.MAD")}</option>
-                <option value="EUR">{t("currencies.EUR")}</option>
-                <option value="USD">{t("currencies.USD")}</option>
-                <option value="GBP">{t("currencies.GBP")}</option>
-                <option value="TND">{t("currencies.TND")}</option>
-                <option value="DZD">{t("currencies.DZD")}</option>
-                <option value="AED">{t("currencies.AED")}</option>
-                <option value="SAR">{t("currencies.SAR")}</option>
-              </select>
-            </div>
-          )}
-
-          {/* Budget conditionnel */}
-          {showSalary && (
-            <div className="rounded-lg border border-green-200 dark:border-green-800 p-4 space-y-3">
-              <p className="text-xs font-medium text-green-700 dark:text-green-400 uppercase tracking-wide">{t("salarySection", { symbol: currencySymbol })}</p>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label>{t("salaryMin")}</Label>
-                  <Input type="number" placeholder="0" {...register("min_salary", { valueAsNumber: true, min: 0 })} />
-                </div>
-                <div>
-                  <Label>{t("salaryMax")}</Label>
-                  <Input type="number" placeholder="0" {...register("max_salary", { valueAsNumber: true, min: 0 })} />
-                </div>
-                <div>
-                  <Label>{t("packageCurrent", { symbol: currencySymbol })}</Label>
-                  <Input type="number" placeholder="0" {...register("package_current", { valueAsNumber: true, min: 0 })} />
-                </div>
-                <div>
-                  <Label>{t("packageDesired", { symbol: currencySymbol })}</Label>
-                  <Input type="number" placeholder="0" {...register("package_desired", { valueAsNumber: true, min: 0 })} />
-                </div>
+              <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{t("budgetSection")}</h3>
+              <div className="mb-4">
+                <Label>{t("currencyLabel")}</Label>
+                <select value={currency} onChange={(e) => setCurrency(e.target.value)} className={selectClass}>
+                  <option value="MAD">{t("currencies.MAD")}</option>
+                  <option value="EUR">{t("currencies.EUR")}</option>
+                  <option value="USD">{t("currencies.USD")}</option>
+                  <option value="GBP">{t("currencies.GBP")}</option>
+                  <option value="TND">{t("currencies.TND")}</option>
+                  <option value="DZD">{t("currencies.DZD")}</option>
+                  <option value="AED">{t("currencies.AED")}</option>
+                  <option value="SAR">{t("currencies.SAR")}</option>
+                </select>
               </div>
-            </div>
-          )}
-
-          {showTJM && (
-            <div className="rounded-lg border border-purple-200 dark:border-purple-800 p-4 space-y-3">
-              <p className="text-xs font-medium text-purple-700 dark:text-purple-400 uppercase tracking-wide">{t("tjmSection", { symbol: currencySymbol })}</p>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label>{t("tjmMin")}</Label>
-                  <Input type="number" placeholder="0" {...register("daily_rate_min", { valueAsNumber: true, min: 0 })} />
+              {showSalary && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 mb-4">
+                  <div>
+                    <Label>{t("salaryMin", { symbol: currencySymbol })}</Label>
+                    <Input type="number" placeholder="0" {...register("min_salary", { valueAsNumber: true, min: 0 })} />
+                  </div>
+                  <div>
+                    <Label>{t("salaryMax", { symbol: currencySymbol })}</Label>
+                    <Input type="number" placeholder="0" {...register("max_salary", { valueAsNumber: true, min: 0 })} />
+                  </div>
                 </div>
-                <div>
-                  <Label>{t("tjmMax")}</Label>
-                  <Input type="number" placeholder="0" {...register("daily_rate_max", { valueAsNumber: true, min: 0 })} />
+              )}
+              {showTJM && (
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <Label>{t("tjmMin", { symbol: currencySymbol })}</Label>
+                    <Input type="number" placeholder="0" {...register("daily_rate_min", { valueAsNumber: true, min: 0 })} />
+                  </div>
+                  <div>
+                    <Label>{t("tjmMax", { symbol: currencySymbol })}</Label>
+                    <Input type="number" placeholder="0" {...register("daily_rate_max", { valueAsNumber: true, min: 0 })} />
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           )}
 
@@ -653,7 +652,7 @@ export default function ManagerRequestFormModal({
               />
             </div>
 
-            {/* Urgence — visible côté client uniquement (la priorité interne RH reste séparée) */}
+            {/* Urgence - visible côté client uniquement (la priorité interne RH reste séparée) */}
             <div>
               <Label>{t("priority")}</Label>
               <select
@@ -688,7 +687,7 @@ export default function ManagerRequestFormModal({
                 </button>
               ))}
             </div>
-            {/* 1.3 — Niveau requis par langue (étoiles) */}
+            {/* 1.3 - Niveau requis par langue (étoiles) */}
             {selectedLanguages.length > 0 && (
               <div className="mt-3 space-y-2">
                 {selectedLanguages.map((lang) => (
@@ -719,22 +718,33 @@ export default function ManagerRequestFormModal({
           </div>
 
           {/* Avantages & Primes */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <Label>{t("benefits")}</Label>
-              <TextArea
-                placeholder={t("benefitsPlaceholder")}
-                {...register("benefits")}
-                rows={3}
-              />
-            </div>
-            <div>
-              <Label>{t("bonuses")}</Label>
-              <TextArea
-                placeholder={t("bonusesPlaceholder")}
-                {...register("bonuses")}
-                rows={3}
-              />
+          <div>
+            <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{t("benefitsSection")}</h3>
+            <div className="grid grid-cols-1 gap-4">
+              <div>
+                <Label>{t("benefits")}</Label>
+                <TextArea
+                  placeholder={t("benefitsPlaceholder")}
+                  {...register("benefits")}
+                  rows={2}
+                />
+              </div>
+              <div>
+                <Label>{t("bonuses")}</Label>
+                <TextArea
+                  placeholder={t("bonusesPlaceholder")}
+                  {...register("bonuses")}
+                  rows={2}
+                />
+              </div>
+              <div>
+                <Label>{t("variables")}</Label>
+                <TextArea
+                  placeholder={t("variablesPlaceholder")}
+                  {...register("variables")}
+                  rows={2}
+                />
+              </div>
             </div>
           </div>
 
@@ -748,6 +758,19 @@ export default function ManagerRequestFormModal({
             />
             <p className="mt-1 text-xs text-gray-400">{t("noteHint")}</p>
           </div>
+
+          {/* Pièces jointes - uniquement en édition (il faut déjà un id pour uploader) */}
+          {isEditing && initialData?.id && (
+            <div>
+              <RequestAttachmentsPanel
+                translationNamespace="myRequests.form.attachments"
+                attachments={initialData.attachments || []}
+                onUpload={(file) => uploadManagerRequestAttachment({ id: initialData.id!, file }).unwrap()}
+                onDelete={(publicId) => deleteManagerRequestAttachment({ id: initialData.id!, publicId }).unwrap()}
+                onDownload={(publicId) => getAttachmentDownloadUrl({ id: initialData.id!, publicId }).unwrap()}
+              />
+            </div>
+          )}
         </div>
 
         <div className="flex-shrink-0 flex justify-end gap-3 p-4 sm:p-6 pt-4 border-t border-gray-100 dark:border-gray-800">

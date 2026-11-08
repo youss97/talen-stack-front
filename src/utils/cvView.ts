@@ -30,12 +30,12 @@ const isPreviewableMime = (mime: string) => mime === "application/pdf" || mime.s
 
 /**
  * Ouvre le CV dans un nouvel onglet si le navigateur peut l'afficher nativement (PDF, image).
- * Sinon (Word, etc. — aucun navigateur n'embarque de moteur de rendu Office), bascule sur un
+ * Sinon (Word, etc. - aucun navigateur n'embarque de moteur de rendu Office), bascule sur un
  * téléchargement propre : un `window.open()` sur un blob non-PDF déclenche sinon un onglet vide
  * ou un téléchargement silencieux/déguisé selon le navigateur.
  */
 export async function openCvInNewTab(cvId: string): Promise<boolean> {
-  // Ouvrir l'onglet DE FAÇON SYNCHRONE, dans le même tick que le clic — un window.open()
+  // Ouvrir l'onglet DE FAÇON SYNCHRONE, dans le même tick que le clic - un window.open()
   // appelé après un `await fetch(...)` a perdu son lien avec le geste utilisateur et se fait
   // silencieusement bloquer par le navigateur (onglet qui ne s'ouvre jamais, ou reste vide).
   // On navigue cette fenêtre déjà ouverte vers le blob une fois le fichier récupéré.
@@ -147,8 +147,29 @@ export async function saveAnonymizedSections(sections: string[]): Promise<boolea
 }
 
 /**
+ * Enregistre les modifications du CV anonymisé (préréglage réutilisable) - séparément du CV
+ * réel : n'écrit jamais dans les champs réels (skills/experiences/formations...).
+ */
+export async function saveAnonymizedCvOverrides(
+  cvId: string,
+  payload: AnonymizedCvPayload,
+): Promise<boolean> {
+  try {
+    const token = getToken();
+    const res = await fetch(`${getApiUrl()}/cvs/${cvId}/anonymized-overrides`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+      body: JSON.stringify(payload),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Ouvre le CV ANONYMISÉ (PDF généré à la volée, sans coordonnées ni nom du candidat) dans un
- * nouvel onglet — jamais de téléchargement, même logique de fenêtre pré-ouverte que
+ * nouvel onglet - jamais de téléchargement, même logique de fenêtre pré-ouverte que
  * openCvInNewTab pour ne pas se faire bloquer par le navigateur.
  */
 export async function openAnonymizedCvInNewTab(cvId: string, sections?: string[]): Promise<boolean> {

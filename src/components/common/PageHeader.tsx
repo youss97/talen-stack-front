@@ -11,7 +11,7 @@ interface PageHeaderProps {
 }
 
 /**
- * En-tête de page unifié (ATS) — titre large à gauche, description, actions à droite.
+ * En-tête de page unifié (ATS) - titre large à gauche, description, actions à droite.
  * À réutiliser sur toutes les pages pour une cohérence visuelle.
  */
 export default function PageHeader({ title, description, actions, icon }: PageHeaderProps) {

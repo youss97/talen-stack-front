@@ -1,4 +1,4 @@
-/** Couleur de carte feedback selon le rôle de l'auteur — même code couleur partout (RH et espace client). */
+/** Couleur de carte feedback selon le rôle de l'auteur - même code couleur partout (RH et espace client). */
 export function getFeedbackCardColor(feedback: { created_by?: { role?: { code?: string } } } | null | undefined): string {
   const roleCode = feedback?.created_by?.role?.code;
 

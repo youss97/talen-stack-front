@@ -56,7 +56,7 @@
     "sendErrorTitle": "Erreur",
     "sendErrorMessage": "Erreur lors de l'envoi de l'email",
     "cancelSuccessTitle": "Succès",
-    "cancelSuccessMessage": "Programmation annulée — email repassé en brouillon",
+    "cancelSuccessMessage": "Programmation annulée - email repassé en brouillon",
     "cancelErrorTitle": "Erreur",
     "cancelErrorMessage": "Erreur lors de l'annulation"
   },

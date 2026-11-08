@@ -165,7 +165,7 @@ export const recruiterApi = createApi({
       ],
     }),
 
-    // POST /applications/:id/feedbacks - Create feedback (avec step optionnel — 3.3)
+    // POST /applications/:id/feedbacks - Create feedback (avec step optionnel - 3.3)
     createFeedback: builder.mutation<
       ApplicationFeedback,
       { id: string; title: string; description: string; step?: string; audio?: Blob | null }
@@ -209,6 +209,22 @@ export const recruiterApi = createApi({
         { type: "Recruiter", id },
         { type: "Recruiter", id: "LIST" },
       ],
+    }),
+
+    // Enregistrement de l'échange téléphonique avec le candidat (RH uniquement) - remplace un
+    // éventuel enregistrement précédent, supprimé automatiquement 7 jours après son envoi.
+    saveCallRecording: builder.mutation<Recruiter, { id: string; audio: Blob }>({
+      query: ({ id, audio }) => {
+        const form = new FormData();
+        form.append("audio", audio, "enregistrement-appel.webm");
+        return { url: `/applications/${id}/call-recording`, method: "POST", body: form };
+      },
+      invalidatesTags: (result, error, { id }) => [{ type: "Recruiter", id }],
+    }),
+
+    deleteCallRecording: builder.mutation<Recruiter, { id: string }>({
+      query: ({ id }) => ({ url: `/applications/${id}/call-recording`, method: "DELETE" }),
+      invalidatesTags: (result, error, { id }) => [{ type: "Recruiter", id }],
     }),
 
     // GET /applications/:id/feedbacks - Get feedbacks
@@ -258,6 +274,8 @@ export const {
   useAssignApplicationResponsibleMutation,
   useCreateFeedbackMutation,
   useChangeApplicationStepMutation,
+  useSaveCallRecordingMutation,
+  useDeleteCallRecordingMutation,
   useGetApplicationFeedbacksQuery,
   useLazyGetApplicationFeedbacksQuery,
   useSendApplicationEmailMutation,

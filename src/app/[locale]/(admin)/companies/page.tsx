@@ -76,7 +76,7 @@ export default function CompaniesPage() {
     limit,
     search: search || undefined,
     status: statusFilter || undefined,
-    // Ce tableau liste toutes les sociétés RH — les sociétés "client lié" (portails créés
+    // Ce tableau liste toutes les sociétés RH - les sociétés "client lié" (portails créés
     // automatiquement pour un Client) n'y ont pas leur place. Le statut de paiement (colonne
     // "Abonnement") s'affiche pour toutes, qu'elles aient ou non un plan assigné.
     excludeClientCompanies: true,
@@ -306,7 +306,7 @@ export default function CompaniesPage() {
         if (planId) {
           await assignPlanToCompany({ companyId: selectedCompany.id, planId }).unwrap();
         } else if (planId === "") {
-          // Plan retiré explicitement — supprimer le plan et appliquer les features manuelles
+          // Plan retiré explicitement - supprimer le plan et appliquer les features manuelles
           await removeCompanyPlan(selectedCompany.id).unwrap();
           if (featureIds !== undefined) {
             await setCompanyFeatures({ companyId: selectedCompany.id, featureIds }).unwrap();
@@ -321,7 +321,7 @@ export default function CompaniesPage() {
         const formData = new FormData();
         Object.keys(companyFormData).forEach((key) => {
           const value = (companyFormData as Record<string, unknown>)[key];
-          // source : « aucune » (chaîne vide) n'est pas envoyée — le backend n'accepte que les valeurs listées
+          // source : « aucune » (chaîne vide) n'est pas envoyée - le backend n'accepte que les valeurs listées
           if (key === "source" && !value) return;
           if (value !== undefined && value !== null) {
             if ((key === "logo" || key === "adminPhoto") && value instanceof File) {

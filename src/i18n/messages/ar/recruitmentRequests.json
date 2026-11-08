@@ -123,7 +123,7 @@
       "subtitle": "اسحب بطاقة هنا"
     },
     "closeModal": {
-      "title": "إغلاق الترشيح — {column}",
+      "title": "إغلاق الترشيح - {column}",
       "description": "أدخل السبب (إلزامي) لنقل الترشيح إلى « {column} ».",
       "placeholder": "السبب…",
       "requiredError": "السبب إلزامي.",
@@ -145,6 +145,20 @@
     "subtitleEdit": "قم بتعديل معلومات الطلب",
     "subtitleCreate": "املأ جميع الحقول لإنشاء طلب جديد",
     "validationErrors": "يرجى تصحيح {count} خطأ (أخطاء) قبل إرسال النموذج.",
+    "attachments": {
+      "label": "المرفقات",
+      "add": "إضافة ملف",
+      "uploading": "جارٍ الإرسال...",
+      "hint": "PDF أو صورة، 2 ميغابايت كحد أقصى. كل إضافة تُضاف إلى السابقة.",
+      "limitReached": "الحد الأقصى {max} مرفقات تم الوصول إليه.",
+      "delete": "حذف",
+      "confirmDelete": "حذف هذا المرفق؟",
+      "errorType": "صيغة غير مسموحة - PDF أو صورة فقط (jpg, png, webp).",
+      "errorSize": "الملف كبير جدًا (2 ميغابايت كحد أقصى).",
+      "errorUpload": "خطأ أثناء إرسال الملف.",
+      "errorDelete": "خطأ أثناء الحذف.",
+      "errorDownload": "تعذر فتح هذا الملف."
+    },
     "sections": {
       "general": "1. معلومات عامة",
       "skills": "2. المهارات المطلوبة",
@@ -223,9 +237,9 @@
       "variablesLabel": "الجزء المتغير",
       "variablesPlaceholder": "مثال: جزء متغير فصلي حسب رقم الأعمال...",
       "priority": "الإلحاح",
-      "priorityHelp": "مرئي للعميل — يعبر عن مدى إلحاح الحاجة بالنسبة له",
+      "priorityHelp": "مرئي للعميل - يعبر عن مدى إلحاح الحاجة بالنسبة له",
       "internalPriority": "الأولوية",
-      "internalPriorityHelp": "مرئية فقط لفريق التوظيف — لتنظيم معالجة الاحتياجات داخليًا",
+      "internalPriorityHelp": "مرئية فقط لفريق التوظيف - لتنظيم معالجة الاحتياجات داخليًا",
       "status": "الحالة",
       "noteClient": "ملاحظة العميل",
       "noteClientPlaceholder": "ملاحظة مرئية للعميل وفريق الموارد البشرية...",
@@ -269,14 +283,14 @@
       "update": "تعديل"
     },
     "currencyOptions": {
-      "MAD": "MAD — درهم مغربي (د.م.)",
-      "EUR": "EUR — يورو (€)",
-      "USD": "USD — دولار أمريكي ($)",
-      "GBP": "GBP — جنيه إسترليني (£)",
-      "TND": "TND — دينار تونسي (د.ت)",
-      "DZD": "DZD — دينار جزائري (د.ج)",
-      "AED": "AED — درهم إماراتي (د.إ)",
-      "SAR": "SAR — ريال سعودي (﷼)"
+      "MAD": "MAD - درهم مغربي (د.م.)",
+      "EUR": "EUR - يورو (€)",
+      "USD": "USD - دولار أمريكي ($)",
+      "GBP": "GBP - جنيه إسترليني (£)",
+      "TND": "TND - دينار تونسي (د.ت)",
+      "DZD": "DZD - دينار جزائري (د.ج)",
+      "AED": "AED - درهم إماراتي (د.إ)",
+      "SAR": "SAR - ريال سعودي (﷼)"
     },
     "defaultWorkflowSteps": {
       "proposed": "مقترح",
@@ -304,6 +318,7 @@
     "managerTitle": "المدير",
     "role": "الدور",
     "descriptionTitle": "الوصف",
+    "attachmentsTitle": "المرفقات",
     "requiredSkillsTitle": "المهارات المطلوبة",
     "noSkills": "لم يتم إدخال أي مهارة",
     "softSkillsTitle": "المهارات الشخصية",

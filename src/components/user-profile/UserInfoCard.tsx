@@ -10,7 +10,7 @@ import { useUpdateProfileMutation } from "@/lib/services/userApi";
 import type { RootState } from "@/lib/store";
 import { Pencil } from "lucide-react";
 
-// lucide-react n'inclut plus les logos de marque (LinkedIn, X, Facebook...) — icône dédiée.
+// lucide-react n'inclut plus les logos de marque (LinkedIn, X, Facebook...) - icône dédiée.
 function LinkedinIcon({ size = 16, className = "" }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -85,22 +85,22 @@ export default function UserInfoCard() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-7 2xl:gap-x-32">
             <div>
               <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Prénom</p>
-              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.first_name || "—"}</p>
+              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.first_name || "-"}</p>
             </div>
 
             <div>
               <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Nom</p>
-              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.last_name || "—"}</p>
+              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.last_name || "-"}</p>
             </div>
 
             <div>
               <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Email</p>
-              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.email || "—"}</p>
+              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.email || "-"}</p>
             </div>
 
             <div>
               <p className="mb-2 text-xs leading-normal text-gray-500 dark:text-gray-400">Téléphone</p>
-              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.phone || "—"}</p>
+              <p className="text-sm font-medium text-gray-800 dark:text-white/90">{user?.phone || "-"}</p>
             </div>
 
             {user?.bio && (

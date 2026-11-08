@@ -20,7 +20,7 @@ export default function GuestGuard({ children }: GuestGuardProps) {
   useEffect(() => {
     setHasToken(!!localStorage.getItem("token"));
   }, []);
-  // Sans token en local, on sait déjà que l'utilisateur n'est pas connecté — inutile
+  // Sans token en local, on sait déjà que l'utilisateur n'est pas connecté - inutile
   // d'appeler /auth/me (401 garanti) juste pour afficher la page de connexion.
   const { isLoading } = useVerifyUserQuery(undefined, { skip: !hasToken });
   const { isAuth } = useAppSelector((state) => state.auth);

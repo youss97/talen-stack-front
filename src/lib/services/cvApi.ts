@@ -16,6 +16,22 @@ interface CVPaginatedResponse {
   };
 }
 
+export interface CvHistoryUserRef {
+  id: string;
+  first_name?: string;
+  last_name?: string;
+  email?: string;
+}
+
+export interface CvHistoryEntry {
+  id: string;
+  previous_source?: string | null;
+  previous_creator?: CvHistoryUserRef | null;
+  changed_by?: CvHistoryUserRef | null;
+  snapshot?: Record<string, unknown> | null;
+  changed_at: string;
+}
+
 export const cvApi = createApi({
   reducerPath: "cvApi",
   baseQuery: baseQueryWithReauth,
@@ -109,6 +125,15 @@ export const cvApi = createApi({
       providesTags: (_result, _error, id) => [{ type: "CV", id }],
     }),
 
+    // GET /cvs/:id/history - Historique des écrasements du CV (ré-upload sur le même email)
+    getCvHistory: builder.query<CvHistoryEntry[], string>({
+      query: (id) => ({
+        url: `/cvs/${id}/history`,
+        method: "GET",
+      }),
+      providesTags: (_result, _error, id) => [{ type: "CV", id: `${id}-history` }],
+    }),
+
     // POST /cvs - Create a new CV with file upload
     createCV: builder.mutation<CV, FormData>({
       query: (formData) => ({
@@ -138,6 +163,7 @@ export const cvApi = createApi({
         contract_type_preferences?: string[];
         experiences?: import("@/types/cv").CvExperience[];
         formations?: import("@/types/cv").CvFormation[];
+        certifications?: string[];
       };
       confidence_score?: number;
       file_type?: string;
@@ -201,6 +227,7 @@ export const {
   useGetCVsForSelectInfiniteQuery,
   useGetCVByIdQuery,
   useLazyGetCVByIdQuery,
+  useGetCvHistoryQuery,
   useCreateCVMutation,
   useUpdateCVMutation,
   useDeleteCVMutation,

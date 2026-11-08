@@ -75,7 +75,7 @@ export default function PublicOffersPage() {
 
   // Pas de `ref` ici : ce bouton copie LE lien public canonique de l'offre, qui doit rester
   // identique quel que soit le compte connecté au moment de la copie (sinon une candidature
-  // soumise via ce lien se retrouve attribuée au mauvais recruteur — cf. fallback côté backend
+  // soumise via ce lien se retrouve attribuée au mauvais recruteur - cf. fallback côté backend
   // sur offer.responsible_id en l'absence de ref).
   const copyLink = (offer: PublicJobOffer) => {
     const url = buildPublicOfferUrl(offer);

@@ -26,7 +26,7 @@
     "delete": "Supprimer",
     "setDefault": "Définir par défaut",
     "addTemplate": "+ Nouveau template",
-    "noneSaved": "Aucun template personnalisé — le modèle par défaut de TALOPSIA est utilisé.",
+    "noneSaved": "Aucun template personnalisé - le modèle par défaut de TALOPSIA est utilisé.",
     "deleteConfirm": {
       "title": "Supprimer le template",
       "message": "Êtes-vous sûr de vouloir supprimer le template « {name} » ? Cette action est irréversible.",
@@ -56,35 +56,35 @@
         "description": "Email manuel envoyé par un recruteur/RH directement depuis la fiche d'une candidature, à l'adresse de son choix."
       },
       "INTERVIEW_INVITATION_CANDIDATE": {
-        "label": "Invitation entretien — candidat",
+        "label": "Invitation entretien - candidat",
         "description": "Invitation envoyée au CANDIDAT lorsqu'un entretien est planifié pour sa candidature."
       },
       "INTERVIEW_INVITATION_INVITEE": {
-        "label": "Invitation entretien — invité",
+        "label": "Invitation entretien - invité",
         "description": "Invitation envoyée aux AUTRES PARTICIPANTS (invités) lorsqu'un entretien est planifié."
       },
       "INTERVIEW_RESCHEDULE_CANDIDATE": {
-        "label": "Report d'entretien — candidat",
+        "label": "Report d'entretien - candidat",
         "description": "Envoyé au CANDIDAT lorsqu'un entretien déjà planifié est reporté à une nouvelle date/heure."
       },
       "INTERVIEW_RESCHEDULE_INVITEE": {
-        "label": "Report d'entretien — invité",
+        "label": "Report d'entretien - invité",
         "description": "Envoyé aux AUTRES PARTICIPANTS lorsqu'un entretien déjà planifié est reporté à une nouvelle date/heure."
       },
       "INTERVIEW_MODIFICATION_CANDIDATE": {
-        "label": "Modification d'entretien — candidat",
+        "label": "Modification d'entretien - candidat",
         "description": "Envoyé au CANDIDAT lorsque les détails d'un entretien sont modifiés (hors changement de date/heure, ex: lieu, type, notes)."
       },
       "INTERVIEW_MODIFICATION_INVITEE": {
-        "label": "Modification d'entretien — invité",
+        "label": "Modification d'entretien - invité",
         "description": "Envoyé aux AUTRES PARTICIPANTS lorsque les détails d'un entretien sont modifiés (hors changement de date/heure)."
       },
       "INTERVIEW_CANCELLATION_CANDIDATE": {
-        "label": "Annulation d'entretien — candidat",
+        "label": "Annulation d'entretien - candidat",
         "description": "Envoyé au CANDIDAT lorsqu'un entretien planifié est annulé."
       },
       "INTERVIEW_CANCELLATION_INVITEE": {
-        "label": "Annulation d'entretien — invité",
+        "label": "Annulation d'entretien - invité",
         "description": "Envoyé aux AUTRES PARTICIPANTS lorsqu'un entretien planifié est annulé."
       },
       "PUBLIC_APPLICATION_DELETED": {

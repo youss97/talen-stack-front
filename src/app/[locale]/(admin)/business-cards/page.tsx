@@ -339,7 +339,7 @@ export default function BusinessCardsPage() {
         </div>
       </Modal>
 
-      {/* Modale carte + QR — à partager / imprimer */}
+      {/* Modale carte + QR - à partager / imprimer */}
       <Modal isOpen={!!qrCard} onClose={() => setQrCard(null)} className="max-w-xl">
         <div className="p-6 text-center">
           <h2 className="text-lg font-semibold text-gray-800 dark:text-white">{t("qrModal.title")}</h2>

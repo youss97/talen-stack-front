@@ -36,7 +36,7 @@ const SkillsList = ({ skills }: { skills: unknown[] | null | undefined }) => {
             const level = getSkillLevel(skill);
             return (
               <div key={index} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800">
-                <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{name || "—"}</span>
+                <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{name || "-"}</span>
                 <span className="flex gap-0.5">
                   {[1, 2, 3, 4, 5].map(s => <StarIcon key={s} filled={s <= level} />)}
                 </span>
@@ -55,9 +55,12 @@ interface ApplicationRequestDetailModalProps {
   applicationRequest: ApplicationRequest | null;
   isLoading?: boolean;
   onStatusUpdate?: (requestId: string, newStatus: string) => Promise<void>;
-  /** Onglet « Profil TALOPSIA du poste » (Job Profile) — cabinet uniquement, jamais côté client */
+  /** Onglet « Profil TALOPSIA du poste » (Job Profile) - cabinet uniquement, jamais côté client */
   showTalopsiaJobProfile?: boolean;
   canEditTalopsiaJobProfile?: boolean;
+  /** Résout l'URL de téléchargement (signée pour les PDF) - endpoint RH ou client selon l'appelant.
+   * Sans ce callback, le lien ouvre directement `attachment.url` (fonctionne pour les images). */
+  onDownloadAttachment?: (publicId: string) => Promise<{ url: string; filename: string }>;
 }
 
 export default function ApplicationRequestDetailModal({
@@ -68,10 +71,11 @@ export default function ApplicationRequestDetailModal({
   onStatusUpdate,
   showTalopsiaJobProfile = false,
   canEditTalopsiaJobProfile = false,
+  onDownloadAttachment,
 }: ApplicationRequestDetailModalProps) {
   const t = useTranslations("recruitmentRequests");
   const tc = useTranslations("common");
-  const tTalopsia = useTranslations("tests.talopsia");
+  const tEval = useTranslations("evaluations");
   const [activeTab, setActiveTab] = useState<"details" | "talopsia">("details");
   const [tabRequestId, setTabRequestId] = useState<string | undefined>(applicationRequest?.id);
   // Revenir sur l'onglet Détails à chaque ouverture d'une autre demande
@@ -195,7 +199,7 @@ export default function ApplicationRequestDetailModal({
                     : "border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
                 }`}
               >
-                {tab === "details" ? t("detailModal.title") : tTalopsia("jobProfile.tab")}
+                {tab === "details" ? t("detailModal.title") : tEval("jobProfile.tab")}
               </button>
             ))}
           </div>
@@ -292,6 +296,37 @@ export default function ApplicationRequestDetailModal({
               />
             </div>
 
+            {/* Pièces jointes */}
+            {applicationRequest.attachments && applicationRequest.attachments.length > 0 && (
+              <div>
+                <h4 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  {t("detailModal.attachmentsTitle")}
+                </h4>
+                <ul className="space-y-1.5">
+                  {applicationRequest.attachments.map((a) => (
+                    <li key={a.public_id}>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const { url } = onDownloadAttachment
+                              ? await onDownloadAttachment(a.public_id)
+                              : { url: a.url };
+                            window.open(url, "_blank", "noopener,noreferrer");
+                          } catch {
+                            window.open(a.url, "_blank", "noopener,noreferrer");
+                          }
+                        }}
+                        className="text-sm text-brand-600 hover:underline dark:text-brand-400"
+                      >
+                        {a.filename}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Compétences requises */}
             <SkillsList skills={applicationRequest.required_skills} />
 
@@ -329,7 +364,7 @@ export default function ApplicationRequestDetailModal({
                         key={index}
                         className="px-3 py-1 bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400 rounded-full text-sm"
                       >
-                        {name}{level ? ` — ${level}/5` : ""}
+                        {name}{level ? ` - ${level}/5` : ""}
                       </span>
                     );
                   })}
@@ -337,7 +372,7 @@ export default function ApplicationRequestDetailModal({
               </div>
             )}
 
-            {/* Workflow / étapes (1.2) — toujours affiché (étapes définies, sinon défaut) */}
+            {/* Workflow / étapes (1.2) - toujours affiché (étapes définies, sinon défaut) */}
             {(() => {
               const customSteps = [...(applicationRequest.workflow_steps || [])]
                 .filter((s) => s && s.name)

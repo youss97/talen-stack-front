@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowDown, ArrowUp, Download, ExternalLink, GripVertical, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowDown, ArrowUp, Download, ExternalLink, GripVertical, Plus, Save, Trash2 } from "lucide-react";
 import { Modal } from "@/components/ui/modal";
 import Button from "@/components/ui/button/Button";
 import Input from "@/components/form/input/InputField";
@@ -11,6 +11,7 @@ import { useGetCVByIdQuery } from "@/lib/services/cvApi";
 import {
   fetchAnonymizedSections,
   fetchCustomAnonymizedCvBlobUrl,
+  saveAnonymizedCvOverrides,
   type AnonymizedCvPayload,
 } from "@/utils/cvView";
 
@@ -72,21 +73,28 @@ export default function AnonymizedCvOptionsModal({
   // Valeurs de départ = données brutes saisies sur le talent (même source que son formulaire
   // d'édition), et non les versions normalisées de la fiche (qui remplacent les vides par « Non spécifié »).
   const { data: fetchedCv, isFetching: isFetchingCv } = useGetCVByIdQuery(cvId, { skip: !isOpen });
+  // Préréglage déjà enregistré pour ce CV anonymisé (bouton "Enregistrer") - prioritaire sur les
+  // valeurs réelles du CV, qui ne servent alors que de repli si rien n'a encore été sauvegardé.
+  const savedOverrides: AnonymizedCvPayload | null = (fetchedCv as any)?.anonymized_cv_overrides || null;
   const initial = useMemo(() => {
     const cv: any = fetchedCv || {};
     const extraction = cv.full_information?.extraction || {};
     const years = cv.total_experience ?? extraction.experience_years;
-    const quickFacts = years != null && years !== "" ? `${years} an${Number(years) > 1 ? "s" : ""} d'expérience` : "";
+    const defaultQuickFacts = years != null && years !== "" ? `${years} an${Number(years) > 1 ? "s" : ""} d'expérience` : "";
+    const saved = savedOverrides?.overrides;
     return {
-      title: cv.profile_title || cv.last_position || "",
-      location: cv.location || "",
-      summary: cv.full_information?.summary || extraction.summary || "",
-      skills: (cv.skills?.length ? cv.skills : extraction.skills) || [],
-      experiences: (cv.experiences?.length ? cv.experiences : extraction.experiences) || [],
-      formations: (cv.formations?.length ? cv.formations : extraction.formations) || [],
-      quickFacts,
+      title: saved?.profileTitle ?? (cv.profile_title || cv.last_position || ""),
+      location: saved?.location ?? (cv.location || ""),
+      summary: saved?.summary ?? (cv.full_information?.summary || extraction.summary || ""),
+      skills: saved?.skills ?? ((cv.skills?.length ? cv.skills : extraction.skills) || []),
+      experiences: saved?.experiences ?? ((cv.experiences?.length ? cv.experiences : extraction.experiences) || []),
+      formations: saved?.formations ?? ((cv.formations?.length ? cv.formations : extraction.formations) || []),
+      quickFacts: saved?.quickFacts ?? defaultQuickFacts,
+      showResponsible: saved?.showResponsible ?? true,
+      customBlocks: saved?.customBlocks ?? [],
+      sections: savedOverrides?.sections ?? null,
     };
-  }, [fetchedCv]);
+  }, [fetchedCv, savedOverrides]);
   const [quickFacts, setQuickFacts] = useState("");
   const [pdfFilename, setPdfFilename] = useState("cv-anonymise.pdf");
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
@@ -117,12 +125,27 @@ export default function AnonymizedCvOptionsModal({
     setSkillsText(initial.skills.join(", "));
     setExperiences(initial.experiences.map(toExpRow));
     setFormations(initial.formations.map(toFormRow));
-    setBlocks([]);
+    setShowResponsible(initial.showResponsible);
+    const initialBlocks: Block[] = initial.customBlocks.map((b: any) => ({ id: newId(), title: b.title || "", text: b.text || "" }));
+    setBlocks(initialBlocks);
     setLoading(true);
     fetchAnonymizedSections().then((data) => {
       if (data) {
-        const rest = data.available.filter((k) => !data.sections.includes(k));
-        setRows([...data.sections.map((key) => ({ key, checked: true })), ...rest.map((key) => ({ key, checked: false }))]);
+        const savedSections = initial.sections;
+        if (savedSections && savedSections.length) {
+          // Les blocs libres sauvegardés sont identifiés par leur position "custom:<index>"
+          const standardSaved = savedSections.filter((k) => !k.startsWith("custom:"));
+          const orderedRows: Row[] = savedSections.map((k) =>
+            k.startsWith("custom:")
+              ? { key: `block:${initialBlocks[Number(k.slice(7))]?.id}`, checked: true }
+              : { key: k, checked: true },
+          ).filter((r) => r.key !== "block:undefined");
+          const rest = data.available.filter((k) => !standardSaved.includes(k));
+          setRows([...orderedRows, ...rest.map((key) => ({ key, checked: false }))]);
+        } else {
+          const rest = data.available.filter((k) => !data.sections.includes(k));
+          setRows([...data.sections.map((key) => ({ key, checked: true })), ...rest.map((key) => ({ key, checked: false }))]);
+        }
       }
       setLoading(false);
     });
@@ -222,6 +245,17 @@ export default function AnonymizedCvOptionsModal({
     a.click();
   };
 
+  const [saving, setSaving] = useState(false);
+
+  // Enregistre le préréglage du CV anonymisé (séparément du CV réel) pour le réutiliser plus tard
+  const handleSave = async () => {
+    setSaving(true);
+    setMessage(null);
+    const ok = await saveAnonymizedCvOverrides(cvId, payload);
+    setSaving(false);
+    setMessage(ok ? { kind: "ok", text: t("saveSuccess") } : { kind: "error", text: t("saveError") });
+  };
+
   const sectionLabel = (key: string) => {
     if (key.startsWith("block:")) {
       const block = blocks.find((b) => b.id === key.slice(6));
@@ -235,6 +269,11 @@ export default function AnonymizedCvOptionsModal({
       <div className="max-h-[94vh] overflow-y-auto p-3 sm:p-5">
         <h2 className="text-lg font-semibold text-gray-800 dark:text-white">{t("title")}</h2>
         <p className="mt-1 mb-3 text-sm text-gray-500 dark:text-gray-400">{t("subtitle")}</p>
+
+        <div className="mb-3 flex items-start gap-2 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2.5 text-sm text-warning-700 dark:border-warning-500/30 dark:bg-warning-500/10 dark:text-warning-400">
+          <AlertTriangle size={15} strokeWidth={1.8} className="mt-0.5 shrink-0" />
+          <span>{t("notPersistedWarning")}</span>
+        </div>
 
         {/* Petit écran : un seul panneau à la fois (Édition | Aperçu) ; grand écran : les deux côte à côte */}
         <div className="mb-3 flex gap-1 rounded-lg border border-gray-200 bg-gray-50 p-0.5 dark:border-gray-700 dark:bg-gray-900 lg:hidden">
@@ -431,6 +470,9 @@ export default function AnonymizedCvOptionsModal({
             <Button variant="outline" onClick={onClose}>{t("close")}</Button>
             <Button variant="outline" onClick={() => previewUrl && window.open(previewUrl, "_blank")} disabled={!previewUrl} startIcon={<ExternalLink size={15} strokeWidth={1.8} />}>
               {t("openInTab")}
+            </Button>
+            <Button variant="outline" onClick={handleSave} disabled={saving} startIcon={<Save size={15} strokeWidth={1.8} />}>
+              {saving ? t("saving") : t("save")}
             </Button>
             <Button onClick={handleDownload} disabled={!previewUrl || previewLoading} startIcon={<Download size={15} strokeWidth={1.8} />}>
               {t("download")}

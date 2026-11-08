@@ -42,11 +42,13 @@ export function useNavigation() {
     const items: NavItem[] = [];
     const seenPaths = new Set<string>();
 
-    // Statistiques : pour tous (espace client : ses propres statistiques et celles de ses collaborateurs)
-    const statsConfig = NAV_CONFIG["/statistics"];
-    if (statsConfig) {
-      items.push({ title: t(`items./statistics`), path: "/statistics", icon: statsConfig.icon, group: statsConfig.group });
-      seenPaths.add("/statistics");
+    // Pilotage : pour tous (espace client : son propre périmètre) - remplace l'ancien module
+    // Statistiques, pas de permission de page dédiée (le périmètre est déjà résolu côté
+    // serveur par rôle/scope, comme pour /stats).
+    const pilotageConfig = NAV_CONFIG["/pilotage"];
+    if (pilotageConfig) {
+      items.push({ title: t(`items./pilotage`), path: "/pilotage", icon: pilotageConfig.icon, group: pilotageConfig.group });
+      seenPaths.add("/pilotage");
     }
 
     orderedFeatures.forEach((feature) => {
@@ -61,7 +63,7 @@ export function useNavigation() {
           const config = NAV_CONFIG[path];
           if (config) {
             // Les droits sont toujours enregistrés sous l'ancien chemin "/cvs" (voir
-            // usePermissions.ts), mais la route a été renommée en "/talent-pool" — sans cette
+            // usePermissions.ts), mais la route a été renommée en "/talent-pool" - sans cette
             // traduction, le lien de la sidebar pointait vers "/cvs", qui n'existe plus (404).
             const linkPath = path === "/cvs" ? "/talent-pool" : path;
             items.push({ title: t(`items.${path}`), path: linkPath, icon: config.icon, group: config.group });
@@ -77,13 +79,13 @@ export function useNavigation() {
       if (subConfig) items.push({ title: t(`items./subscriptions`), path: "/subscriptions", icon: subConfig.icon, group: subConfig.group });
     }
 
-    // Site vitrine (landing) — super admin uniquement
+    // Site vitrine (landing) - super admin uniquement
     if (isSuperAdmin && !items.find((i) => i.path === "/settings/landing")) {
       const lc = NAV_CONFIG["/settings/landing"];
       if (lc) items.push({ title: t(`items./settings/landing`), path: "/settings/landing", icon: lc.icon, group: lc.group });
     }
 
-    // Clients (toutes sociétés) — vue plateforme, super admin uniquement
+    // Clients (toutes sociétés) - vue plateforme, super admin uniquement
     if (isSuperAdmin && !items.find((i) => i.path === "/platform-clients")) {
       const pc = NAV_CONFIG["/platform-clients"];
       if (pc) items.push({ title: t(`items./platform-clients`), path: "/platform-clients", icon: pc.icon, group: pc.group });

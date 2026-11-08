@@ -13,6 +13,22 @@ interface RichTextEditorProps {
   error?: boolean;
 }
 
+// Un copier-coller depuis Word/Google Docs/un navigateur amène souvent des paragraphes vides
+// en tête/queue (`<p>&nbsp;</p>`, `<p><br></p>`) que TipTap insère tels quels par défaut -
+// visuellement, chaque paragraphe vide = une ligne d'espace en plus avant/après le texte collé.
+function stripEdgeEmptyParagraphs(html: string): string {
+  const emptyP = /<p(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/gi;
+  let result = html;
+  // Répété (et pas juste une fois) car plusieurs paragraphes vides peuvent se suivre
+  while (emptyP.test(result)) {
+    const before = result;
+    result = result.replace(/^(?:\s)*<p(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>/i, "");
+    result = result.replace(/<p(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*\/?>)*<\/p>(?:\s)*$/i, "");
+    if (result === before) break; // aucun paragraphe vide en bord - ne pas boucler indéfiniment
+  }
+  return result;
+}
+
 export default function RichTextEditor({ value, onChange, placeholder, error }: RichTextEditorProps) {
   const editor = useEditor({
     immediatelyRender: false,
@@ -27,13 +43,14 @@ export default function RichTextEditor({ value, onChange, placeholder, error }: 
         class: "min-h-[110px] px-4 py-2.5 text-sm text-[var(--text)] focus:outline-none [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_a]:text-[var(--brand)] [&_a]:underline",
         "data-placeholder": placeholder || "",
       },
+      transformPastedHTML: (html) => stripEdgeEmptyParagraphs(html),
     },
     onUpdate: ({ editor }) => {
       onChange?.(editor.getHTML());
     },
   });
 
-  // `content` sur useEditor n'est appliqué qu'à la création de l'éditeur — si `value` arrive
+  // `content` sur useEditor n'est appliqué qu'à la création de l'éditeur - si `value` arrive
   // après coup (ex. reset() du formulaire une fois la demande chargée en asynchrone), TipTap
   // ne se resynchronise jamais tout seul et le champ reste visuellement vide. On ne pousse le
   // contenu externe que s'il diffère réellement de celui de l'éditeur, pour ne pas court-circuiter

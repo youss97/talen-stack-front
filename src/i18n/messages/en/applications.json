@@ -16,8 +16,8 @@
       "searchPlaceholder": "Search a request...",
       "noResults": "No request found",
       "showButton": "{count, plural, =0 {Show} one {Show (# request)} other {Show (# requests)}}",
-      "multiTitle": "{count, plural, one {Kanban — # request} other {Kanban — # requests}}",
-      "allTitle": "Kanban — All requests"
+      "multiTitle": "{count, plural, one {Kanban - # request} other {Kanban - # requests}}",
+      "allTitle": "Kanban - All requests"
     },
     "columns": {
       "candidate": "Candidate",
@@ -107,6 +107,12 @@
   "detail": {
     "title": "Application details",
     "subtitle": "Full information, workflow and history of the application",
+    "tabs": {
+      "profile": "Profile",
+      "interviews": "Interviews",
+      "evaluation": "Tracking & evaluation",
+      "status": "Status"
+    },
     "candidateSection": "Candidate",
     "skills": "Skills",
     "viewCv": "View",
@@ -204,11 +210,11 @@
     "qualificationSection":"Qualification summary",
     "qualificationScoreBadge": "Score: {score}/100",
     "languagesSection": "Languages",
-    "languageLevel": "{language} — {level}/5",
+    "languageLevel": "{language} - {level}/5",
     "recruiterNotesSection": "Recruiter notes",
     "feedbacksSection": "Messages and comments",
     "viewAllFeedbacks": "View all ({count})",
-    "addFeedback": "Add message",
+    "addFeedback": "Message the client",
     "noFeedbacks": "No messages yet",
     "moreFeedbacks": "+{count} more message",
     "moreFeedbacksPlural": "+{count} more messages",
@@ -218,7 +224,7 @@
     "sendEmailButton": "Send an email",
     "proposedDateSection": "Proposal date",
     "close": "Close",
-    "feedbackTitleForStep": "Message — {step}",
+    "feedbackTitleForStep": "Message - {step}",
     "toast": {
       "stepUpdatedTitle": "Step updated",
       "stepUpdatedMessage": "The application moved to \"{step}\"",
@@ -250,6 +256,7 @@
     "createTitle": "Create new application",
     "editSubtitle": "Edit the application information",
     "createSubtitle": "Fill in the information to create a new application",
+    "fieldRequiredMessage": "{field} is required",
     "fieldLabels": {
       "request_id": "Offer",
       "cv_id": "Candidate CV",

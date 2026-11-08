@@ -25,6 +25,7 @@ import {
   useUpdateRequestQuestionsMutation,
   useDeleteApplicationRequestMutation,
   useAssignApplicationRequestMutation,
+  useLazyGetRequestAttachmentDownloadUrlQuery,
 } from "@/lib/services/applicationRequestApi";
 import { useGetContractTypesQuery } from "@/lib/services/contractTypeApi";
 import { publicJobOfferApi } from "@/lib/services/publicJobOfferApi";
@@ -120,6 +121,7 @@ export default function RecruitmentPage() {
   const [updateRequestQuestions] = useUpdateRequestQuestionsMutation();
   const [deleteRequest] = useDeleteApplicationRequestMutation();
   const [assignRequest] = useAssignApplicationRequestMutation();
+  const [getAttachmentDownloadUrl] = useLazyGetRequestAttachmentDownloadUrlQuery();
 
   const getErrorMessage = (error: unknown, defaultMessage: string): string =>
     getApiErrorMessage(error, defaultMessage);
@@ -694,7 +696,7 @@ export default function RecruitmentPage() {
       header: t("list.columns.createdBy"),
       className: "min-w-[130px]",
       render: (_value: unknown, row?: ApplicationRequest) => {
-        // Le créateur réel (created_by/creator) — absent sur les demandes créées avant
+        // Le créateur réel (created_by/creator) - absent sur les demandes créées avant
         // l'ajout de ce champ, dans quel cas on retombe sur le contact client (manager)
         // pour ne pas laisser la colonne vide sur les anciennes lignes.
         const c = row?.creator || row?.manager;
@@ -895,6 +897,9 @@ export default function RecruitmentPage() {
         onStatusUpdate={canUpdate ? handleStatusUpdate : undefined}
         showTalopsiaJobProfile
         canEditTalopsiaJobProfile={canUpdate}
+        onDownloadAttachment={(publicId) =>
+          getAttachmentDownloadUrl({ id: selectedRequest!.id, publicId }).unwrap()
+        }
       />
 
       <ConfirmModal
@@ -918,7 +923,7 @@ export default function RecruitmentPage() {
         isLoading={isAssigning}
       />
 
-      {/* Choix de la demande pour le Kanban — modale opaque (évite le souci de panneau transparent
+      {/* Choix de la demande pour le Kanban - modale opaque (évite le souci de panneau transparent
           qui laissait voir le tableau en dessous) */}
       <Modal isOpen={isKanbanPickerOpen} onClose={() => setIsKanbanPickerOpen(false)} className="max-w-md">
         <div className="p-6">

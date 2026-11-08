@@ -185,7 +185,7 @@ export default function ManagersPage() {
         const manager = row as any;
         return (
           <div className="text-sm text-gray-600 dark:text-gray-300">
-            {manager.creatorName || "—"}
+            {manager.creatorName || "-"}
           </div>
         );
       },
@@ -195,7 +195,7 @@ export default function ManagersPage() {
       header: t("list.columns.lastLogin"),
       render: (value) => (
         <div className="text-sm text-gray-600 dark:text-gray-300">
-          {value ? formatDateTime(value as string) : "—"}
+          {value ? formatDateTime(value as string) : "-"}
         </div>
       ),
     },

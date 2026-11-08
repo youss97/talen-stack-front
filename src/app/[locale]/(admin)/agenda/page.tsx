@@ -20,7 +20,7 @@ import type { Interview } from "@/types/interview";
 moment.locale("fr");
 const localizer = momentLocalizer(moment);
 // react-big-calendar supports an `rtl` prop at runtime (see Calendar.js), but the
-// installed @types definitions don't declare it — cast to bypass the stale typing.
+// installed @types definitions don't declare it - cast to bypass the stale typing.
 const RtlCalendar = Calendar as unknown as ComponentType<Record<string, unknown>>;
 
 export default function AgendaPage() {
@@ -28,7 +28,7 @@ export default function AgendaPage() {
   const tc = useTranslations("common");
   const locale = useLocale();
   const user = useAppSelector((state) => state.auth.user);
-  // Client company users have parent_company_id set — they get read-only access
+  // Client company users have parent_company_id set - they get read-only access
   const isClientUser = !!user?.company?.parent_company_id;
 
   const [selectedInterview, setSelectedInterview] = useState<Interview | null>(null);

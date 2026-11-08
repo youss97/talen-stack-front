@@ -16,8 +16,8 @@
       "searchPlaceholder": "البحث عن طلب...",
       "noResults": "لم يتم العثور على أي طلب",
       "showButton": "عرض ({count})",
-      "multiTitle": "كانبان — {count} طلب(ات)",
-      "allTitle": "كانبان — جميع الطلبات"
+      "multiTitle": "كانبان - {count} طلب(ات)",
+      "allTitle": "كانبان - جميع الطلبات"
     },
     "columns": {
       "candidate": "المرشح",
@@ -107,6 +107,12 @@
   "detail": {
     "title": "تفاصيل الترشيح",
     "subtitle": "معلومات كاملة وسير العمل وسجل الترشيح",
+    "tabs": {
+      "profile": "الملف الشخصي",
+      "interviews": "المقابلات",
+      "evaluation": "التتبع والتقييم",
+      "status": "الحالة"
+    },
     "candidateSection": "المرشح",
     "skills": "المهارات",
     "viewCv": "عرض",
@@ -204,11 +210,11 @@
     "qualificationSection":"تقرير التأهيل",
     "qualificationScoreBadge": "الدرجة: {score}/100",
     "languagesSection": "اللغات",
-    "languageLevel": "{language} — {level}/5",
+    "languageLevel": "{language} - {level}/5",
     "recruiterNotesSection": "ملاحظات المُجنِّد",
     "feedbacksSection": "رسائل وتعليقات",
     "viewAllFeedbacks": "عرض الكل ({count})",
-    "addFeedback": "إضافة رسالة",
+    "addFeedback": "الكتابة إلى العميل",
     "noFeedbacks": "لا توجد رسائل حتى الآن",
     "moreFeedbacks": "+{count} رسالة إضافية",
     "moreFeedbacksPlural": "+{count} رسائل إضافية",
@@ -218,7 +224,7 @@
     "sendEmailButton": "إرسال بريد إلكتروني",
     "proposedDateSection": "تاريخ العرض",
     "close": "إغلاق",
-    "feedbackTitleForStep": "رسالة — {step}",
+    "feedbackTitleForStep": "رسالة - {step}",
     "toast": {
       "stepUpdatedTitle": "تم تحديث المرحلة",
       "stepUpdatedMessage": "انتقل الترشيح إلى «{step}»",
@@ -250,6 +256,7 @@
     "createTitle": "إنشاء ترشيح جديد",
     "editSubtitle": "تعديل معلومات الترشيح",
     "createSubtitle": "املأ المعلومات لإنشاء ترشيح جديد",
+    "fieldRequiredMessage": "{field} مطلوب",
     "fieldLabels": {
       "request_id": "العرض",
       "cv_id": "السيرة الذاتية للمرشح",

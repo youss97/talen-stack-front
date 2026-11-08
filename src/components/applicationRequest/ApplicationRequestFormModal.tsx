@@ -23,9 +23,15 @@ import {
   useGetClientManagersForSelectInfiniteQuery,
 } from "@/lib/services/clientApi";
 import { useGetContractTypesQuery } from "@/lib/services/contractTypeApi";
+import {
+  useUploadRequestAttachmentMutation,
+  useDeleteRequestAttachmentMutation,
+  useLazyGetRequestAttachmentDownloadUrlQuery,
+} from "@/lib/services/applicationRequestApi";
 import { getCurrencyByCode, DEFAULT_CURRENCY } from "@/lib/currencies";
 import StarRating from "@/components/form/StarRating";
 import WorkflowStepsEditor, { type WorkflowStep } from "@/components/applicationRequest/WorkflowStepsEditor";
+import RequestAttachmentsPanel from "@/components/applicationRequest/RequestAttachmentsPanel";
 import type { SkillWithLevel, SkillItem, RecruitmentRequestQuestion } from "@/types/applicationRequest";
 import { Plus, Trash2, Lock } from "lucide-react";
 import { getSkillName } from "@/types/applicationRequest";
@@ -79,14 +85,17 @@ export default function ApplicationRequestFormModal({
     [t]
   );
   const isEditing = !!applicationRequest && !isDuplicate;
+  const [uploadRequestAttachment] = useUploadRequestAttachmentMutation();
+  const [deleteRequestAttachment] = useDeleteRequestAttachmentMutation();
+  const [getAttachmentDownloadUrl] = useLazyGetRequestAttachmentDownloadUrlQuery();
   const [skillInput, setSkillInput] = useState("");
   const [softSkillInput, setSoftSkillInput] = useState("");
-  // Use useState for skills — more reliable than watch()+setValue() for form submission
+  // Use useState for skills - more reliable than watch()+setValue() for form submission
   const [skillsState, setSkillsState] = useState<SkillWithLevel[]>([]);
   const [softSkillsState, setSoftSkillsState] = useState<string[]>([]);
-  // 1.3 — Niveau (étoiles) par langue
+  // 1.3 - Niveau (étoiles) par langue
   const [languageLevels, setLanguageLevels] = useState<Record<string, number>>({});
-  // 1.2 — Étapes du workflow
+  // 1.2 - Étapes du workflow
   const [workflowSteps, setWorkflowSteps] = useState<WorkflowStep[]>([]);
   // Questions personnalisées du formulaire de candidature publique (style LinkedIn)
   const [questionsState, setQuestionsState] = useState<RecruitmentRequestQuestion[]>([]);
@@ -149,7 +158,7 @@ export default function ApplicationRequestFormModal({
   const isFreelance = contractTypes.some(v => v?.toLowerCase() === "freelance");
   const hasSalary = contractTypes.some(v => ["CDI", "CDD", "Stage", "Intérim", "Alternance"].includes(v));
 
-  // Devise dynamique — MAD par défaut
+  // Devise dynamique - MAD par défaut
   const [currency, setCurrency] = useState(DEFAULT_CURRENCY);
   const currencySymbol = getCurrencyByCode(currency)?.symbol || currency;
 
@@ -195,7 +204,7 @@ export default function ApplicationRequestFormModal({
       setSoftSkillsState((applicationRequest.soft_skills as string[] | undefined) || []);
       setQuestionsState((applicationRequest.questions as RecruitmentRequestQuestion[] | undefined) || []);
       setSelectedCountry(applicationRequest.country || "France");
-      // 1.3 — niveaux des langues (gère string[] ou {language, level}[])
+      // 1.3 - niveaux des langues (gère string[] ou {language, level}[])
       const langLevels: Record<string, number> = {};
       ((applicationRequest.languages || []) as Array<string | { language: string; level?: number }>).forEach((l) => {
         if (typeof l === "string") langLevels[l] = 3;
@@ -308,7 +317,7 @@ export default function ApplicationRequestFormModal({
   const handleClientChange = (value: string, selectedItem?: Client) => {
     setValue("client_id", value);
     setValue("manager_id", "");
-    // Pré-remplir le pays avec celui du client — uniquement en création, pour ne jamais
+    // Pré-remplir le pays avec celui du client - uniquement en création, pour ne jamais
     // écraser le pays déjà enregistré d'une demande existante en cours d'édition.
     if (!isEditing && selectedItem?.company_country) {
       setValue("country", selectedItem.company_country);
@@ -404,9 +413,9 @@ export default function ApplicationRequestFormModal({
           currency,
           required_skills: skillsState,
           soft_skills: softSkillsState,
-          // 1.3 — langues avec niveau (étoiles)
+          // 1.3 - langues avec niveau (étoiles)
           languages: ((data.languages as string[]) || []).map((l) => ({ language: l, level: languageLevels[l] ?? 3 })),
-          // 1.2 — étapes du workflow
+          // 1.2 - étapes du workflow
           workflow_steps: workflowSteps.filter((s) => s.name.trim()).map((s, i) => ({ name: s.name.trim(), order: i })),
           questions: questionsState.filter((q) => q.question_text.trim()),
         } as any),
@@ -983,7 +992,7 @@ export default function ApplicationRequestFormModal({
                     </button>
                   ))}
                 </div>
-                {/* 1.3 — Niveau requis par langue (étoiles) */}
+                {/* 1.3 - Niveau requis par langue (étoiles) */}
                 {selectedLanguages.length > 0 && (
                   <div className="mt-3 space-y-2">
                     {selectedLanguages.map((langValue) => {
@@ -1228,6 +1237,18 @@ export default function ApplicationRequestFormModal({
                 </div>
               </div>
             </div>
+
+            {/* Pièces jointes - uniquement en édition (il faut déjà un id pour uploader) */}
+            {isEditing && applicationRequest && (
+              <div className="p-4 sm:p-6 bg-gray-50 dark:bg-gray-800/30 rounded-xl mt-2">
+                <RequestAttachmentsPanel
+                  attachments={applicationRequest.attachments || []}
+                  onUpload={(file) => uploadRequestAttachment({ id: applicationRequest.id, file }).unwrap()}
+                  onDelete={(publicId) => deleteRequestAttachment({ id: applicationRequest.id, publicId }).unwrap()}
+                  onDownload={(publicId) => getAttachmentDownloadUrl({ id: applicationRequest.id, publicId }).unwrap()}
+                />
+              </div>
+            )}
 
           </div>
         </div>

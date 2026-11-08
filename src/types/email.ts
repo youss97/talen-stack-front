@@ -40,7 +40,7 @@ export interface SendEmailRequest {
   recipients: string[];
   cc?: string[];
   bcc?: string[];
-  scheduled_at?: string; // ISO — envoi programmé
+  scheduled_at?: string; // ISO - envoi programmé
   is_draft?: boolean;    // enregistrer en brouillon
 }
 

@@ -6,7 +6,7 @@ interface TableSkeletonProps {
   rows?: number;
 }
 
-/** Skeleton de tableau (chargement) — rendu pro à la place d'un spinner. */
+/** Skeleton de tableau (chargement) - rendu pro à la place d'un spinner. */
 export default function TableSkeleton({ columns = 5, rows = 6 }: TableSkeletonProps) {
   return (
     <div className="w-full overflow-hidden gw-card">

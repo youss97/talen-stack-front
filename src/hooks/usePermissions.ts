@@ -65,9 +65,11 @@ export function usePermissions(): UsePermissionsReturn {
     // Notifications : accessibles à tout utilisateur authentifié
     if (normalizedPath === "/notifications") return true;
 
-    // Statistiques : accessibles à tout utilisateur authentifié, y compris l'espace client
-    // (qui y voit ses statistiques et, s'il est administrateur, celles de ses collaborateurs).
-    if (normalizedPath === "/statistics") return true;
+    // Pilotage : accessible à tout utilisateur authentifié, y compris l'espace client (qui y
+    // voit son propre périmètre) - même règle que l'ancien module Statistiques qu'il remplace,
+    // aucune permission de page dédiée (l'accès par vue est déjà résolu côté serveur par
+    // rôle/scope dans PilotageController, pas par une permission de page classique).
+    if (normalizedPath === "/pilotage") return true;
 
     if (!features || features.length === 0) return false;
 

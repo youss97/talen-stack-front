@@ -9,8 +9,8 @@ interface ModalProps {
   children: React.ReactNode;
   showCloseButton?: boolean; // New prop to control close button visibility
   isFullscreen?: boolean; // Default to false for backwards compatibility
-  closeOnOutsideClick?: boolean; // 8.2 — par défaut false : la popup ne se ferme que via l'icône
-  inline?: boolean; // 3.1 — rend le contenu en page (sans overlay/backdrop)
+  closeOnOutsideClick?: boolean; // 8.2 - par défaut false : la popup ne se ferme que via l'icône
+  inline?: boolean; // 3.1 - rend le contenu en page (sans overlay/backdrop)
   bare?: boolean; // rend le contenu en pleine page SANS carte (ni fond blanc, ni arrondi)
 }
 
@@ -61,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({
     ? "w-full h-full"
     : "relative w-full rounded-3xl bg-white dark:bg-gray-900";
 
-  // 3.1 — Mode "page" : rendu inline sans overlay ni backdrop
+  // 3.1 - Mode "page" : rendu inline sans overlay ni backdrop
   if (inline) {
     return (
       <div className={`relative w-full ${bare ? "" : "rounded-2xl bg-white dark:bg-gray-900"} ${className || ""}`}>

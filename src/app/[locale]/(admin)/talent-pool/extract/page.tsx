@@ -50,7 +50,6 @@ const emptyCertification = (): CvCertification => ({
 export default function CVExtractPage() {
   const t = useTranslations("cvs.extract");
   const tStatus = useTranslations("cvs.status");
-  const tCv = useTranslations("cvs");
   const router = useRouter();
   const searchParams = useSearchParams();
   const cvId = searchParams.get("id");
@@ -118,7 +117,7 @@ export default function CVExtractPage() {
   }, []);
 
   // Verrou : empêche le chargement de se redéclencher pour le même CV, quelle que soit la
-  // cause (dépendance instable de l'effet, re-render...) — une fois chargé, plus jamais
+  // cause (dépendance instable de l'effet, re-render...) - une fois chargé, plus jamais
   // réécrasé tant que cvId ne change pas vraiment.
   const loadedCvIdRef = useRef<string | null>(null);
 
@@ -130,7 +129,7 @@ export default function CVExtractPage() {
     getCVById(cvId)
       .unwrap()
       .then((cv) => {
-        setAnonymousCode(cv.is_anonymous && cv.anonymous_code ? cv.anonymous_code : "");
+        setAnonymousCode(cv.is_anonymous && cv.daily_code ? cv.daily_code : "");
         setFirstName(cv.candidate_first_name || "");
         setLastName(cv.candidate_last_name || "");
         setEmail(cv.candidate_email || "");
@@ -167,7 +166,7 @@ export default function CVExtractPage() {
         setExperiences(exps.length ? exps : [emptyExp()]);
         const forms: CvFormation[] = ((cv as any).formations || []).map((f: Partial<CvFormation>) => ({ ...emptyForm(), ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v ?? ""])) }));
         setFormations(forms.length ? forms : [emptyForm()]);
-        // Certifications — rétrocompatibilité : les CV créés avant cette évolution stockent une simple chaîne
+        // Certifications - rétrocompatibilité : les CV créés avant cette évolution stockent une simple chaîne
         const certs: CvCertification[] = ((cv as any).certifications || []).map((c: CvCertificationEntry) => {
           const obj = typeof c === "string" ? { name: c } : c;
           return { ...emptyCertification(), ...Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v ?? ""])) };
@@ -199,7 +198,7 @@ export default function CVExtractPage() {
   };
 
   // noClick/noKeyboard : le clic reste géré par le <input> caché existant (fileInputRef),
-  // réutilisé aussi par le bouton "Remplacer le fichier" en mode édition — le dropzone
+  // réutilisé aussi par le bouton "Remplacer le fichier" en mode édition - le dropzone
   // n'ajoute que la gestion du glisser-déposer par-dessus la même zone.
   const { getRootProps, isDragActive } = useDropzone({
     noClick: true,
@@ -284,6 +283,16 @@ export default function CVExtractPage() {
       // Structured formations
       if (Array.isArray(data.formations) && data.formations.length > 0) {
         setFormations(data.formations);
+      }
+
+      // Certifications (l'IA ne renvoie que des libellés ; pré-remplit juste le nom, le reste
+      // — organisme/date/url — restant à compléter manuellement si besoin)
+      if (Array.isArray(data.certifications) && data.certifications.length > 0) {
+        setCertifications(
+          data.certifications
+            .filter((c: unknown) => typeof c === "string" && c.trim())
+            .map((name: string) => ({ ...emptyCertification(), name }))
+        );
       }
 
       addToast("success", t("toasts.extractSuccessTitle"), t("toasts.extractSuccessMessage"));
@@ -497,7 +506,7 @@ export default function CVExtractPage() {
         </Button>
         {anonymousCode && (
           <span className="inline-flex items-center rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
-            {tCv("detailModal.anonymousCode", { code: anonymousCode })}
+            {anonymousCode}
           </span>
         )}
       </div>

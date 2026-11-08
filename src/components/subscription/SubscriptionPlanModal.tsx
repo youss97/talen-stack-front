@@ -14,7 +14,7 @@ import type { SubscriptionPlan } from "@/types/subscription";
 import { featureLabel } from "@/utils/featureLabels";
 import { Check, Package } from "lucide-react";
 
-// Features réservées au super admin — non proposées dans les abonnements
+// Features réservées au super admin - non proposées dans les abonnements
 const SYSTEM_FEATURE_NAMES = new Set(["Entreprises", "Logs", "Activity Management", "Company Management"]);
 
 interface SubscriptionPlanModalProps {

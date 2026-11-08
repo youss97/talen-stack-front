@@ -11,7 +11,7 @@
       "Administration": "الإدارة"
     },
     "items": {
-      "/statistics": "الإحصائيات",
+      "/pilotage": "لوحة القيادة",
       "/settings/landing": "الموقع التعريفي",
       "/companies": "الشركات",
       "/platform-clients": "العملاء (المنصة)",
@@ -36,8 +36,7 @@
       "/crm-companies": "العملاء المحتملون",
       "/crm-deals": "الفرص التجارية",
       "/crm-dashboard": "لوحة تحكم CRM",
-      "/test-questions": "اختبارات تقنية",
-      "/test-sessions": "التقييمات المرسلة"
+      "/evaluations": "التقييمات"
     }
   },
   "sidebar": {

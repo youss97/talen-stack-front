@@ -25,9 +25,9 @@ interface InfiniteSelectProps<T> {
   error?: boolean;
   placeholder?: string;
   initialSelectedItems?: T[];
-  /** Valeurs (itemValueKey) à exclure de la liste de suggestions — ex: personnes déjà sélectionnées ailleurs dans le formulaire. */
+  /** Valeurs (itemValueKey) à exclure de la liste de suggestions - ex: personnes déjà sélectionnées ailleurs dans le formulaire. */
   excludeValues?: string[];
-  /** Ouvre directement la recherche au montage — utile quand ce composant est déjà affiché à l'intérieur d'un déclencheur externe (ex. bouton "Kanban" qui ouvre ce select). */
+  /** Ouvre directement la recherche au montage - utile quand ce composant est déjà affiché à l'intérieur d'un déclencheur externe (ex. bouton "Kanban" qui ouvre ce select). */
   defaultOpen?: boolean;
 }
 
@@ -95,7 +95,7 @@ function InfiniteSelectInner<T extends Record<string, unknown>>(
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close dropdown on scroll or resize — mais ignore le scroll interne à la liste
+  // Close dropdown on scroll or resize - mais ignore le scroll interne à la liste
   // (sinon impossible de scroller les options : chaque scroll de la liste ferme le dropdown)
   useEffect(() => {
     if (!isOpen) return;
@@ -107,7 +107,7 @@ function InfiniteSelectInner<T extends Record<string, unknown>>(
       setIsOpen(false);
     };
     // Sur mobile (PWA incluse), l'ouverture donne le focus au champ de recherche (autoFocus
-    // ci-dessous), ce qui fait apparaître le clavier virtuel — qui redimensionne la fenêtre et
+    // ci-dessous), ce qui fait apparaître le clavier virtuel - qui redimensionne la fenêtre et
     // déclenche "resize". Sans cette garde, le dropdown se refermait alors immédiatement après
     // s'être ouvert (invisible à l'œil : il semblait "ne jamais s'ouvrir"). Une vraie rotation
     // d'écran ou un resize desktop change la LARGEUR ; le clavier ne change que la hauteur.

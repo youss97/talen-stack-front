@@ -6,6 +6,24 @@
     "permissionError": "Micro inaccessible : autorisez l'accès au micro dans votre navigateur.",
     "listen": "Message vocal"
   },
+  "callRecording": {
+    "label": "Enregistrement de l'appel téléphonique",
+    "notice": "Mettez le téléphone sur haut-parleur, puis cliquez sur « Enregistrer ». Demandez d'abord l'accord du candidat pour l'enregistrer. Cet enregistrement sera supprimé automatiquement 7 jours après son envoi.",
+    "record": "Enregistrer l'appel",
+    "stopRecording": "Arrêter ({time})",
+    "permissionError": "Micro inaccessible : autorisez l'accès au micro dans votre navigateur.",
+    "uploading": "Envoi en cours...",
+    "uploadError": "Échec de l'envoi de l'enregistrement. Veuillez réessayer.",
+    "unsupported": "Enregistrement indisponible : ouvrez l'application en HTTPS (ou localhost) et autorisez le micro dans votre navigateur.",
+    "download": "Télécharger",
+    "delete": "Supprimer l'enregistrement",
+    "deleteConfirmTitle": "Supprimer cet enregistrement ?",
+    "deleteConfirmMessage": "Cette action est définitive.",
+    "deleteError": "Échec de la suppression. Veuillez réessayer.",
+    "savedOn": "Enregistré le {date}",
+    "expiresOn": "Suppression automatique le {date}",
+    "transcriptionComingSoon": "Transcription automatique : bientôt disponible"
+  },
   "voiceInput": {
     "start": "Dicter avec la voix",
     "stop": "Arrêter la dictée",

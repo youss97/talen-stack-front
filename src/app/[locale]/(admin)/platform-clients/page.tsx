@@ -13,7 +13,7 @@ import type { Company } from "@/types/company";
 import { formatDate } from "@/utils/dateFormat";
 
 // Vue plateforme (Super Admin) : tous les clients, toutes sociétés RH confondues, avec la
-// société RH propriétaire de chaque client en évidence — cf. talent-backend GET /clients/platform.
+// société RH propriétaire de chaque client en évidence - cf. talent-backend GET /clients/platform.
 export default function PlatformClientsPage() {
   const t = useTranslations("clients");
   const [page, setPage] = useState(1);

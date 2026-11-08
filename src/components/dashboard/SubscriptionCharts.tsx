@@ -81,7 +81,7 @@ export default function SubscriptionCharts({ stats }: { stats: SubscriptionsStat
                     <span className="font-medium text-gray-700 dark:text-gray-300">
                       {p.name}{" "}
                       <span className="text-gray-400 font-normal">
-                        — {billingLabel(p.billingCycle)} · {p.price} MAD
+                        - {billingLabel(p.billingCycle)} · {p.price} MAD
                       </span>
                     </span>
                     <span className="text-gray-500">

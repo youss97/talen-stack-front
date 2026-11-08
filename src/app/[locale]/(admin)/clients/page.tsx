@@ -306,7 +306,7 @@ export default function ClientsPage() {
       key: "creator",
       header: t("list.columns.createdBy"),
       render: (_, row) => (
-        <span>{row.creator ? `${row.creator.first_name} ${row.creator.last_name}` : "—"}</span>
+        <span>{row.creator ? `${row.creator.first_name} ${row.creator.last_name}` : "-"}</span>
       ),
     },
   ];

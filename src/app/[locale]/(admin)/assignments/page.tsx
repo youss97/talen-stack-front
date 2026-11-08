@@ -39,7 +39,7 @@ function UnassignIcon() {
 function ResponsibleCell({ user }: { user?: ResponsibleUser | null }) {
   const t = useTranslations("assignments");
   if (!user) return <span className="text-xs text-gray-400 italic">{t("responsible.unassigned")}</span>;
-  const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email || "—";
+  const name = [user.first_name, user.last_name].filter(Boolean).join(" ") || user.email || "-";
   return (
     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300">
       {name}
@@ -55,7 +55,7 @@ function PriorityCell({ priority }: { priority?: string }) {
     normal: { label: t("priority.normal"), cls: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300" },
     low: { label: t("priority.low"), cls: "bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300" },
   };
-  const { label, cls } = map[priority ?? ""] ?? { label: priority ?? "—", cls: "bg-gray-100 text-gray-600" };
+  const { label, cls } = map[priority ?? ""] ?? { label: priority ?? "-", cls: "bg-gray-100 text-gray-600" };
   return <span className={`inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${cls}`}>{label}</span>;
 }
 
@@ -201,7 +201,7 @@ export default function AssignmentsPage() {
       header: t("columns.candidate"),
       render: (_, row) => (
         <span className="font-medium">
-          {[row.candidate_first_name, row.candidate_last_name].filter(Boolean).join(" ") || "—"}
+          {[row.candidate_first_name, row.candidate_last_name].filter(Boolean).join(" ") || "-"}
         </span>
       ),
     },
@@ -209,13 +209,13 @@ export default function AssignmentsPage() {
       id: "cv-position",
       key: "last_position",
       header: t("columns.position"),
-      render: (v) => <span>{(v as string) || "—"}</span>,
+      render: (v) => <span>{(v as string) || "-"}</span>,
     },
     {
       id: "cv-exp",
       key: "total_experience",
       header: t("columns.experience"),
-      render: (v) => <span>{v ? t("columns.experienceYears", { count: Number(v) }) : "—"}</span>,
+      render: (v) => <span>{v ? t("columns.experienceYears", { count: Number(v) }) : "-"}</span>,
     },
     {
       id: "cv-skills",
@@ -254,7 +254,7 @@ export default function AssignmentsPage() {
         const cv = v as any;
         return (
           <span className="font-medium">
-            {cv ? [cv.candidate_first_name, cv.candidate_last_name].filter(Boolean).join(" ") || "—" : "—"}
+            {cv ? [cv.candidate_first_name, cv.candidate_last_name].filter(Boolean).join(" ") || "-" : "-"}
           </span>
         );
       },
@@ -263,13 +263,13 @@ export default function AssignmentsPage() {
       id: "app-title",
       key: "request",
       header: t("columns.titleOrRequest"),
-      render: (v) => <span>{(v as any)?.title || "—"}</span>,
+      render: (v) => <span>{(v as any)?.title || "-"}</span>,
     },
     {
       id: "app-client",
       key: "request",
       header: t("columns.client"),
-      render: (v) => <span className="text-gray-600 dark:text-gray-400">{(v as any)?.client?.name || "—"}</span>,
+      render: (v) => <span className="text-gray-600 dark:text-gray-400">{(v as any)?.client?.name || "-"}</span>,
     },
     {
       id: "app-status",
@@ -277,7 +277,7 @@ export default function AssignmentsPage() {
       header: tc("labels.status"),
       render: (v) => (
         <span className="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-          {(v as string) || "—"}
+          {(v as string) || "-"}
         </span>
       ),
     },
@@ -294,19 +294,19 @@ export default function AssignmentsPage() {
       id: "req-title",
       key: "title",
       header: t("columns.reqTitle"),
-      render: (v) => <span className="font-medium">{(v as string) || "—"}</span>,
+      render: (v) => <span className="font-medium">{(v as string) || "-"}</span>,
     },
     {
       id: "req-client",
       key: "client",
       header: t("columns.client"),
-      render: (v) => <span>{(v as any)?.name || "—"}</span>,
+      render: (v) => <span>{(v as any)?.name || "-"}</span>,
     },
     {
       id: "req-contract",
       key: "contract_type",
       header: t("columns.contract"),
-      render: (v) => <span>{(v as string) || "—"}</span>,
+      render: (v) => <span>{(v as string) || "-"}</span>,
     },
     {
       id: "req-priority",
@@ -381,7 +381,7 @@ export default function AssignmentsPage() {
           </div>
         </div>
 
-        {/* Tabs — segmented control */}
+        {/* Tabs - segmented control */}
         <div className="mb-5 inline-flex flex-wrap gap-1 rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-800/40">
           {tabs.map((tab) => (
             <button
@@ -442,7 +442,7 @@ export default function AssignmentsPage() {
           </div>
         </div>
 
-        {/* Bulk action bar — appears when rows are selected */}
+        {/* Bulk action bar - appears when rows are selected */}
         {selectedIds.length > 0 && (
           <div className="px-5 py-3 border-b border-brand-100 dark:border-brand-900/40 bg-brand-50 dark:bg-brand-900/10 flex items-center justify-between gap-3 flex-wrap">
             <span className="text-sm font-medium text-brand-700 dark:text-brand-300">

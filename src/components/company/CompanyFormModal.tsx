@@ -504,7 +504,7 @@ export default function CompanyFormModal({
                     <option value="">{t("form.fields.noSubscription")}</option>
                     {allPlans.filter((p: SubscriptionPlan) => p.is_active).map((p: SubscriptionPlan) => (
                       <option key={p.id} value={p.id}>
-                        {p.name} — {Number(p.price).toFixed(2)} {p.currency || "MAD"}/{p.billing_cycle === "monthly" ? t("form.billingCycle.monthly") : p.billing_cycle === "annual" ? t("form.billingCycle.annual") : t("form.billingCycle.oneTime")}
+                        {p.name} - {Number(p.price).toFixed(2)} {p.currency || "MAD"}/{p.billing_cycle === "monthly" ? t("form.billingCycle.monthly") : p.billing_cycle === "annual" ? t("form.billingCycle.annual") : t("form.billingCycle.oneTime")}
                       </option>
                     ))}
                   </select>

@@ -16,8 +16,8 @@
       "searchPlaceholder": "Rechercher une demande...",
       "noResults": "Aucune demande trouvée",
       "showButton": "{count, plural, =0 {Afficher} one {Afficher (# demande)} other {Afficher (# demandes)}}",
-      "multiTitle": "{count, plural, one {Kanban — # demande} other {Kanban — # demandes}}",
-      "allTitle": "Kanban — Toutes les demandes"
+      "multiTitle": "{count, plural, one {Kanban - # demande} other {Kanban - # demandes}}",
+      "allTitle": "Kanban - Toutes les demandes"
     },
     "columns": {
       "candidate": "Candidat",
@@ -107,6 +107,12 @@
   "detail": {
     "title": "Détails de la candidature",
     "subtitle": "Informations complètes, workflow et historique de la candidature",
+    "tabs": {
+      "profile": "Profil",
+      "interviews": "Entretiens",
+      "evaluation": "Suivi & évaluation",
+      "status": "Statut"
+    },
     "candidateSection": "Candidat",
     "skills": "Compétences",
     "viewCv": "Visualiser",
@@ -204,11 +210,11 @@
     },
     "qualificationScoreBadge": "Score : {score}/100",
     "languagesSection": "Langues",
-    "languageLevel": "{language} — {level}/5",
+    "languageLevel": "{language} - {level}/5",
     "recruiterNotesSection": "Notes du recruteur",
     "feedbacksSection": "Messages et commentaires",
     "viewAllFeedbacks": "Voir tous ({count})",
-    "addFeedback": "Ajouter un message",
+    "addFeedback": "Écrire au client",
     "noFeedbacks": "Aucun message pour le moment",
     "moreFeedbacks": "+{count} autre message",
     "moreFeedbacksPlural": "+{count} autres messages",
@@ -218,7 +224,7 @@
     "sendEmailButton": "Envoyer un email",
     "proposedDateSection": "Date de proposition",
     "close": "Fermer",
-    "feedbackTitleForStep": "Message — {step}",
+    "feedbackTitleForStep": "Message - {step}",
     "toast": {
       "stepUpdatedTitle": "Étape mise à jour",
       "stepUpdatedMessage": "La candidature est passée à « {step} »",
@@ -250,6 +256,7 @@
     "createTitle": "Créer une nouvelle candidature",
     "editSubtitle": "Modifiez les informations de la candidature",
     "createSubtitle": "Remplissez les informations pour créer une nouvelle candidature",
+    "fieldRequiredMessage": "{field} est requis",
     "fieldLabels": {
       "request_id": "Offre",
       "cv_id": "CV du candidat",

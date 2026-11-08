@@ -33,6 +33,7 @@ import {
   useGetRecruiterByIdQuery,
 } from "@/lib/services/recruiterApi";
 import WorkflowStepper from "./WorkflowStepper";
+import CallRecordingField from "./CallRecordingField";
 import { useGetApplicationStatusesQuery } from "@/lib/services/applicationStatusApi";
 import { useCreateInterviewMutation, useGetApplicationInterviewsQuery, useUpdateInterviewNotesMutation, useCancelInterviewMutation } from "@/lib/services/interviewApi";
 import { formatDateTime } from "@/utils/dateFormat";
@@ -44,7 +45,7 @@ interface RecruiterDetailModalProps {
   isLoading?: boolean;
   onStatusUpdate?: (recruiterId: string, newStatus: string) => Promise<void>;
   canAddFeedback?: boolean;
-  asPage?: boolean; // 3.1 — rendu en page dédiée (sans overlay)
+  asPage?: boolean; // 3.1 - rendu en page dédiée (sans overlay)
 }
 
 export default function RecruiterDetailModal({
@@ -67,7 +68,7 @@ export default function RecruiterDetailModal({
   
   const isLoading = externalLoading || isLoadingRecruiter;
 
-  // Prétentions affichées selon les types de contrat SOUHAITÉS pour l'offre — même règle
+  // Prétentions affichées selon les types de contrat SOUHAITÉS pour l'offre - même règle
   // que RecruiterFormModal.tsx : CDI souhaité → salaire, Freelance souhaité → TJM,
   // les deux souhaités → les deux affichés.
   const offerTypes = (recruiter?.offer_contract_types || []).filter(Boolean) as string[];
@@ -171,10 +172,12 @@ export default function RecruiterDetailModal({
   
   // Récupérer les entretiens de cette candidature
   const { data: interviews = [], isLoading: isLoadingInterviews } = useGetApplicationInterviewsQuery(
-    recruiter?.id || '', 
+    recruiter?.id || '',
     { skip: !recruiter?.id }
   );
-  
+
+  const [activeTab, setActiveTab] = useState<"profile" | "interviews" | "evaluation" | "status">("profile");
+
   if (!recruiter && !isLoading) return null;
 
   const handleStatusChange = async (newStatus: string, note: string) => {
@@ -394,8 +397,67 @@ export default function RecruiterDetailModal({
             <div className="w-8 h-8 border-4 border-gray-200 border-t-brand-500 rounded-full animate-spin" />
           </div>
         ) : recruiter ? (
-          <div className={asPage ? "grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" : "space-y-6"}>
-            <div className="space-y-6">{/* colonne gauche */}
+          <div className="space-y-5">
+            {/* Résumé candidat + actions principales - toujours visible, quel que soit l'onglet */}
+            <div className="gw-panel p-4 sm:p-5">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                    {recruiter.is_anonymized && recruiter.anonymous_label
+                      ? recruiter.anonymous_label
+                      : `${recruiter.cv?.candidate_first_name || ""} ${recruiter.cv?.candidate_last_name || ""}`.trim() || "-"}
+                  </h3>
+                  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                    {recruiter.request?.title}
+                    {recruiter.request?.client?.name && ` · ${recruiter.request.client.name}`}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <Badge
+                    color={getStatusColor(recruiter.status) as "success" | "error" | "warning" | "info" | "light"}
+                    variant="light"
+                  >
+                    {getStatusLabel(recruiter.status)}
+                  </Badge>
+                  <Button variant="outline" size="sm" onClick={() => setIsStatusModalOpen(true)}>
+                    {t("changeStatus")}
+                  </Button>
+                  <Button variant="outline" size="sm" onClick={handleOpenHistory}>
+                    {t("viewHistory")}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setIsSendEmailModalOpen(true)}
+                    startIcon={<Mail size={14} strokeWidth={1.8} className="icon-glow" />}
+                  >
+                    {t("sendEmailButton")}
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Onglets */}
+            <div className="inline-flex flex-wrap gap-1 rounded-xl bg-gray-50 p-1 dark:bg-gray-800/40">
+              {(["profile", "interviews", "evaluation", "status"] as const).map((tabKey) => (
+                <button
+                  key={tabKey}
+                  type="button"
+                  onClick={() => setActiveTab(tabKey)}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                    activeTab === tabKey
+                      ? "bg-white text-brand-600 shadow-sm dark:bg-gray-900 dark:text-brand-400"
+                      : "text-gray-500 hover:text-gray-700 dark:text-gray-400"
+                  }`}
+                >
+                  {t(`tabs.${tabKey}`)}
+                </button>
+              ))}
+            </div>
+
+            {/* Onglet : Profil */}
+            {activeTab === "profile" && (
+            <div className="space-y-6">
             {/* Informations du CV */}
             {recruiter.cv && (
               <div>
@@ -412,8 +474,8 @@ export default function RecruiterDetailModal({
                   </div>
                   {/* Repère interne RH : cette candidature est anonymisée pour le client, voici
                       le code sous lequel le CV apparaît côté client. */}
-                  {recruiter.is_anonymized && recruiter.cv.anonymous_code && (
-                    <DetailItem label={t("anonymousCode")} value={recruiter.cv.anonymous_code} />
+                  {recruiter.is_anonymized && recruiter.anonymous_label && (
+                    <DetailItem label={t("anonymousCode")} value={recruiter.anonymous_label} />
                   )}
                   <div className="grid grid-cols-2 gap-4">
                     <DetailItem label={t("phone")} value={recruiter.cv.candidate_phone || "-"} />
@@ -521,8 +583,82 @@ export default function RecruiterDetailModal({
               </div>
             )}
 
-            {/* Section Entretiens - toujours visible */}
+            {/* Contrat & disponibilité */}
             <div className="border-t border-[color:var(--border)] pt-4">
+              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                {t("contractSection")}
+              </h3>
+              <div className="gw-panel p-4 grid grid-cols-2 gap-4">
+                {recruiter.offer_contract_types && recruiter.offer_contract_types.length > 0 && (
+                  <DetailItem label={t("desiredContractType")} value={recruiter.offer_contract_types.join(", ")} />
+                )}
+                {recruiter.current_contract_type && <DetailItem label={t("currentContract")} value={recruiter.current_contract_type} />}
+                {recruiter.currently_employed != null && (
+                  <DetailItem label={t("currentlyEmployed")} value={recruiter.currently_employed ? tc("labels.yes") : tc("labels.no")} />
+                )}
+                {recruiter.availability_type && (
+                  <DetailItem
+                    label={t("availability")}
+                    value={
+                      recruiter.availability_type === 'other' && recruiter.availability_custom_value != null
+                        ? `${recruiter.availability_custom_value} ${recruiter.availability_custom_unit === 'months' ? t("months") : t("days")}`
+                        : t.has(`availabilityLabels.${recruiter.availability_type}`) ? t(`availabilityLabels.${recruiter.availability_type}`) : recruiter.availability_type
+                    }
+                  />
+                )}
+                {recruiter.availability_reason && <DetailItem label={t("reason")} value={recruiter.availability_reason} />}
+                {recruiter.adjusted_experience != null && (
+                  <DetailItem label={t("adjustedExperience")} value={t("yearsValue", { years: recruiter.adjusted_experience })} />
+                )}
+              </div>
+            </div>
+
+            {/* Rémunération */}
+            {(recruiter.salary_confidential || recruiter.current_salary != null || recruiter.daily_rate != null || recruiter.package_rate != null
+              || recruiter.salary_expectation != null || recruiter.daily_rate_expectation != null
+              || recruiter.package_current || recruiter.package_desired || recruiter.salary_expectation_notes) && (
+              <div className="border-t border-[color:var(--border)] pt-4">
+                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  {t("remunerationSection")}
+                </h3>
+                <div className="gw-panel p-4 grid grid-cols-2 gap-4">
+                  {recruiter.salary_confidential ? (
+                    <DetailItem label={t("salary")} value={t("confidential")} />
+                  ) : (
+                    <>
+                      {recruiter.current_salary != null && (
+                        <DetailItem label={t("currentSalary")} value={`${recruiter.current_salary.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}`} />
+                      )}
+                      {recruiter.daily_rate != null && (
+                        <DetailItem label={t("dailyRate")} value={`${recruiter.daily_rate.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}${t("perDay")}`} />
+                      )}
+                      {recruiter.package_rate != null && (
+                        <DetailItem label={t("annualPackage")} value={`${recruiter.package_rate.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}`} />
+                      )}
+                      {recruiter.package_current && <DetailItem label={t("currentPackage")} value={recruiter.package_current} />}
+                    </>
+                  )}
+                  {recruiter.salary_expectation != null && wantsSalaryExpectation && (
+                    <DetailItem label={t("desiredSalary")} value={`${recruiter.salary_expectation.toLocaleString("fr-FR")} ${recruiter.expectation_currency || recruiter.currency || "MAD"}`} />
+                  )}
+                  {recruiter.daily_rate_expectation != null && wantsTjmExpectation && (
+                    <DetailItem label={t("desiredDailyRate")} value={`${recruiter.daily_rate_expectation.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}${t("perDay")}`} />
+                  )}
+                  {recruiter.package_desired && <DetailItem label={t("desiredPackage")} value={recruiter.package_desired} />}
+                  {recruiter.salary_expectation_notes && (
+                    <DetailItem label={t("salaryExpectationNotes")} value={recruiter.salary_expectation_notes} />
+                  )}
+                </div>
+              </div>
+            )}
+            </div>
+            )}
+
+            {/* Onglet : Entretiens */}
+            {activeTab === "interviews" && (
+            <div className="space-y-6">
+            {/* Section Entretiens - toujours visible */}
+            <div>
               <div className="flex items-center justify-between mb-3">
                 <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                   {t("interviewsSection", { count: interviews.length })}
@@ -659,9 +795,11 @@ export default function RecruiterDetailModal({
                 </div>
               )}
             </div>
+            </div>
+            )}
 
-            {/* Informations du recruteur */}
-            {recruiter.recruiter && (
+            {/* Informations du recruteur - fin de l'onglet Profil */}
+            {activeTab === "profile" && recruiter.recruiter && (
               <div className="border-t border-[color:var(--border)] pt-4">
                 <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                   {t("recruiterSection")}
@@ -686,11 +824,11 @@ export default function RecruiterDetailModal({
               </div>
             )}
 
-            </div>{/* fin colonne gauche */}
-            <div className="space-y-6">{/* colonne droite */}
-
-            {/* Workflow / étapes (3.2/3.3) — toujours affiché (fallback si la demande n'a pas d'étapes) */}
-            <div className="border-t border-[color:var(--border)] pt-4 lg:border-t-0 lg:pt-0">
+            {/* Onglet : Suivi & évaluation */}
+            {activeTab === "evaluation" && (
+            <div className="space-y-6">
+            {/* Workflow / étapes (3.2/3.3) - toujours affiché (fallback si la demande n'a pas d'étapes) */}
+            <div>
               <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                 {t("workflowSection")}
               </h3>
@@ -706,9 +844,14 @@ export default function RecruiterDetailModal({
                 />
               </div>
             </div>
+            </div>
+            )}
 
+            {/* Onglet : Statut (infos candidature + date de proposition) */}
+            {activeTab === "status" && (
+            <div className="space-y-6">
             {/* Informations candidature */}
-            <div className="border-t border-[color:var(--border)] pt-4">
+            <div>
               <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
                 {t("applicationInfoSection")}
               </h3>
@@ -731,82 +874,32 @@ export default function RecruiterDetailModal({
               </div>
             </div>
 
-            {/* Rémunération */}
-            {(recruiter.salary_confidential || recruiter.current_salary != null || recruiter.daily_rate != null || recruiter.package_rate != null
-              || recruiter.salary_expectation != null || recruiter.daily_rate_expectation != null
-              || recruiter.package_current || recruiter.package_desired || recruiter.salary_expectation_notes) && (
+            {/* Date de proposition */}
+            {recruiter.proposed_at && (
               <div className="border-t border-[color:var(--border)] pt-4">
                 <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                  {t("remunerationSection")}
+                  {t("proposedDateSection")}
                 </h3>
-                <div className="gw-panel p-4 grid grid-cols-2 gap-4">
-                  {recruiter.salary_confidential ? (
-                    <DetailItem label={t("salary")} value={t("confidential")} />
-                  ) : (
-                    <>
-                      {recruiter.current_salary != null && (
-                        <DetailItem label={t("currentSalary")} value={`${recruiter.current_salary.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}`} />
-                      )}
-                      {recruiter.daily_rate != null && (
-                        <DetailItem label={t("dailyRate")} value={`${recruiter.daily_rate.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}${t("perDay")}`} />
-                      )}
-                      {recruiter.package_rate != null && (
-                        <DetailItem label={t("annualPackage")} value={`${recruiter.package_rate.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}`} />
-                      )}
-                      {recruiter.package_current && <DetailItem label={t("currentPackage")} value={recruiter.package_current} />}
-                    </>
-                  )}
-                  {recruiter.salary_expectation != null && wantsSalaryExpectation && (
-                    <DetailItem label={t("desiredSalary")} value={`${recruiter.salary_expectation.toLocaleString("fr-FR")} ${recruiter.expectation_currency || recruiter.currency || "MAD"}`} />
-                  )}
-                  {recruiter.daily_rate_expectation != null && wantsTjmExpectation && (
-                    <DetailItem label={t("desiredDailyRate")} value={`${recruiter.daily_rate_expectation.toLocaleString("fr-FR")} ${recruiter.currency || "MAD"}${t("perDay")}`} />
-                  )}
-                  {recruiter.package_desired && <DetailItem label={t("desiredPackage")} value={recruiter.package_desired} />}
-                  {recruiter.salary_expectation_notes && (
-                    <DetailItem label={t("salaryExpectationNotes")} value={recruiter.salary_expectation_notes} />
-                  )}
-                </div>
+                <p className="text-sm text-gray-800 dark:text-gray-200">
+                  {new Date(recruiter.proposed_at).toLocaleDateString("fr-FR", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
+                </p>
               </div>
             )}
-
-            {/* Contrat & disponibilité */}
-            <div className="border-t border-[color:var(--border)] pt-4">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                {t("contractSection")}
-              </h3>
-              <div className="gw-panel p-4 grid grid-cols-2 gap-4">
-                {recruiter.offer_contract_types && recruiter.offer_contract_types.length > 0 && (
-                  <DetailItem label={t("desiredContractType")} value={recruiter.offer_contract_types.join(", ")} />
-                )}
-                {recruiter.current_contract_type && <DetailItem label={t("currentContract")} value={recruiter.current_contract_type} />}
-                {recruiter.currently_employed != null && (
-                  <DetailItem label={t("currentlyEmployed")} value={recruiter.currently_employed ? tc("labels.yes") : tc("labels.no")} />
-                )}
-                {recruiter.availability_type && (
-                  <DetailItem
-                    label={t("availability")}
-                    // Disponibilité "personnalisée" avec valeur saisie : on affiche directement la
-                    // valeur ("21 jours") plutôt que le libellé générique + une seconde ligne
-                    // "Délai personnalisé" redondante — "Personnalisée (21 jours)" répété sur deux
-                    // lignes séparées n'avait pas de sens pris isolément.
-                    value={
-                      recruiter.availability_type === 'other' && recruiter.availability_custom_value != null
-                        ? `${recruiter.availability_custom_value} ${recruiter.availability_custom_unit === 'months' ? t("months") : t("days")}`
-                        : t.has(`availabilityLabels.${recruiter.availability_type}`) ? t(`availabilityLabels.${recruiter.availability_type}`) : recruiter.availability_type
-                    }
-                  />
-                )}
-                {recruiter.availability_reason && <DetailItem label={t("reason")} value={recruiter.availability_reason} />}
-                {recruiter.adjusted_experience != null && (
-                  <DetailItem label={t("adjustedExperience")} value={t("yearsValue", { years: recruiter.adjusted_experience })} />
-                )}
-              </div>
             </div>
+            )}
 
+            {/* Reprise de l'onglet Suivi & évaluation : compte-rendu, enregistrement, langues, notes, feedbacks */}
+            {activeTab === "evaluation" && (
+            <div className="space-y-6">
             {/* Compte-rendu de qualification */}
             {recruiter.qualification_report && (
-              <div className="border-t border-[color:var(--border)] pt-4">
+              <div>
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {t("qualificationSection")}
@@ -824,7 +917,18 @@ export default function RecruiterDetailModal({
               </div>
             )}
 
-            {/* Langues — priorité aux langues évaluées sur la candidature, repli sur les langues du CV */}
+            {/* Enregistrement de l'échange téléphonique - juste sous le compte rendu, toujours
+                visible (pas conditionné à la présence d'un compte rendu texte : c'est ce bloc qui
+                permet justement de démarrer un premier enregistrement). */}
+            <div className={recruiter.qualification_report ? "border-t border-[color:var(--border)] pt-4" : ""}>
+              <CallRecordingField
+                applicationId={recruiter.id}
+                recordingUrl={recruiter.call_recording_url}
+                recordingCreatedAt={recruiter.call_recording_created_at}
+              />
+            </div>
+
+            {/* Langues - priorité aux langues évaluées sur la candidature, repli sur les langues du CV */}
             {(() => {
               const appLanguages = (recruiter.languages || []).filter((l) => l && l.language);
               const cvLanguages = recruiter.cv?.languages || [];
@@ -955,61 +1059,8 @@ export default function RecruiterDetailModal({
               )}
             </div>
 
-            {/* Statut de l'application */}
-            <div className="border-t border-[color:var(--border)] pt-4">
-              <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                {t("statusSection")}
-              </h3>
-              <div className="flex items-center gap-3 flex-wrap">
-                <Badge
-                  color={getStatusColor(recruiter.status) as "success" | "error" | "warning" | "info" | "light"}
-                  variant="light"
-                >
-                  {getStatusLabel(recruiter.status)}
-                </Badge>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsStatusModalOpen(true)}
-                >
-                  {t("changeStatus")}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleOpenHistory}
-                >
-                  {t("viewHistory")}
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsSendEmailModalOpen(true)}
-                  startIcon={<Mail size={14} strokeWidth={1.8} className="icon-glow" />}
-                >
-                  {t("sendEmailButton")}
-                </Button>
-              </div>
             </div>
-
-            {/* Date de proposition */}
-            {recruiter.proposed_at && (
-              <div className="border-t border-[color:var(--border)] pt-4">
-                <h3 className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-                  {t("proposedDateSection")}
-                </h3>
-                <p className="text-sm text-gray-800 dark:text-gray-200">
-                  {new Date(recruiter.proposed_at).toLocaleDateString("fr-FR", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })}
-                </p>
-              </div>
             )}
-            </div>{/* fin colonne droite */}
           </div>
         ) : null}
       </div>

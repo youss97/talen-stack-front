@@ -94,7 +94,7 @@
     "email": "Email",
     "login": "Login",
     "loginPlaceholder": "Leave empty to use the email",
-    "loginHint": "Optional — useful if this person already has an account elsewhere with the same email.",
+    "loginHint": "Optional - useful if this person already has an account elsewhere with the same email.",
     "password": "Password",
     "passwordEditHint": "(leave blank to keep unchanged)",
     "generatePassword": "Generate",

@@ -179,7 +179,7 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {settingsCategories
           .filter((c) => c.id !== "landing" || isSuperAdmin)
-          // Templates emails : réservé aux sociétés RH — pas pertinent pour le Super Admin (multi-sociétés)
+          // Templates emails : réservé aux sociétés RH - pas pertinent pour le Super Admin (multi-sociétés)
           .filter((c) => c.id !== "email-templates" || !isSuperAdmin)
           .map((category) => {
           const colors = getColorClasses(category.color);

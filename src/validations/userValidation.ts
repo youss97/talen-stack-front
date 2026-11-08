@@ -5,7 +5,7 @@ export const createUserSchema = yup.object({
     .string()
     .required("L'email est requis")
     .email("Email invalide"),
-  // Identifiant de connexion — optionnel (reprend l'email par défaut côté backend), et pas
+  // Identifiant de connexion - optionnel (reprend l'email par défaut côté backend), et pas
   // nécessairement une adresse email valide (ex. "youssefmehri+hutchinson").
   login: yup.string().optional(),
   password: yup

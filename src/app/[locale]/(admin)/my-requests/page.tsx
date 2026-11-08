@@ -4,6 +4,7 @@ import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { useGetManagerRequestsQuery, useCreateManagerRequestMutation, useUpdateManagerOwnRequestMutation } from "@/lib/services/clientManagerApi";
+import { useGetContractTypesQuery } from "@/lib/services/contractTypeApi";
 import type { ApplicationRequest } from "@/types/applicationRequest";
 import Button from "@/components/ui/button/Button";
 import InputField from "@/components/form/input/InputField";
@@ -13,6 +14,7 @@ import { useLimitPreference } from "@/hooks/useLimitPreference";
 import ManagerRequestFormModal from "@/components/applicationRequest/ManagerRequestFormModal";
 import { ToastContainer, type ToastItem } from "@/components/ui/toast/Toast";
 import { Inbox, Briefcase, MapPin, Clock } from "lucide-react";
+import { stripHtml } from "@/utils/sanitizeHtml";
 
 export default function MyRequestsPage() {
   const t = useTranslations("myRequests.list");
@@ -40,6 +42,11 @@ export default function MyRequestsPage() {
   const debouncedSearch = useDebounce(search, 500);
   const [createManagerRequest, { isLoading: isCreating }] = useCreateManagerRequestMutation();
   const [updateManagerOwnRequest, { isLoading: isUpdating }] = useUpdateManagerOwnRequestMutation();
+
+  // Liste complète des types de contrat (paramétrés par la société, actifs uniquement) - plutôt
+  // qu'une liste figée côté front, qui omettait notamment "Intérim".
+  const { data: contractTypesData } = useGetContractTypesQuery({ is_active: true, limit: 100 });
+  const contractTypes = contractTypesData?.data || [];
 
   const { data, isLoading, isFetching } = useGetManagerRequestsQuery({
     page,
@@ -169,11 +176,11 @@ export default function MyRequestsPage() {
               className="h-11 w-full appearance-none rounded-lg border border-gray-300 px-4 py-2.5 text-sm shadow-theme-xs focus:outline-hidden focus:ring-3 focus:border-brand-300 focus:ring-brand-500/10 dark:bg-gray-900 dark:text-white/90 dark:border-gray-700"
             >
               <option value="">{t("allContracts")}</option>
-              <option value="CDI">CDI</option>
-              <option value="CDD">CDD</option>
-              <option value="Freelance">Freelance</option>
-              <option value="Stage">Stage</option>
-              <option value="Alternance">Alternance</option>
+              {contractTypes.map((ct) => (
+                <option key={ct.id} value={ct.name}>
+                  {ct.name}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -222,7 +229,7 @@ export default function MyRequestsPage() {
                   </p>
 
                   <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 line-clamp-2">
-                    {request.description}
+                    {stripHtml(request.description)}
                   </p>
 
                   <div className="flex flex-wrap gap-4 text-sm text-gray-600 dark:text-gray-400">

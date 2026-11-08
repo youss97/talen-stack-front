@@ -11,8 +11,7 @@ import { sanitizeHtml } from "@/utils/sanitizeHtml";
 import type { Recruiter } from "@/types/recruiter";
 import WorkflowStepper from "./WorkflowStepper";
 import { useChangeApplicationStepMutation, useCreateFeedbackMutation } from "@/lib/services/recruiterApi";
-import { useGetManagerClientTalopsiaReportQuery } from "@/lib/services/testSessionApi";
-import TalopsiaProfileView from "@/components/testQuestions/TalopsiaProfileView";
+import { useGetTalopsiaClientReportForApplicationQuery } from "@/lib/services/talopsiaApi";
 
 interface Props {
   isOpen: boolean;
@@ -34,12 +33,12 @@ const Row = ({ label, value }: { label: string; value?: React.ReactNode }) =>
 export default function CandidateApplicationDetailModal({ isOpen, onClose, candidate, canEditStep = false, onUpdated }: Props) {
   const t = useTranslations("recruiterModals");
   const tc = useTranslations("common");
+  const tEval = useTranslations("evaluations");
   const [changeStep, { isLoading: isChangingStep }] = useChangeApplicationStepMutation();
   const [createFeedback, { isLoading: isAddingFeedback }] = useCreateFeedbackMutation();
-  const tTalopsia = useTranslations("tests.talopsia");
-  // Rapport TALOPSIA « client » uniquement (synthèse, alignement qualitatif, sujets d'entretien) —
+  // Rapport TALOPSIA « client » uniquement (synthèse, alignement qualitatif, sujets d'entretien) -
   // jamais les facettes, réponses brutes ni pondérations internes : filtrées côté serveur.
-  const { data: talopsiaClientReport } = useGetManagerClientTalopsiaReportQuery(candidate?.id ?? "", {
+  const { data: talopsiaClientReport } = useGetTalopsiaClientReportForApplicationQuery(candidate?.id ?? "", {
     skip: !isOpen || !candidate?.id,
   });
 
@@ -76,14 +75,14 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
     ? candidate.anonymous_label
     : `${cv?.candidate_first_name || ""} ${cv?.candidate_last_name || ""}`.trim() || t("candidateDetail.defaultName");
 
-  // Prétentions affichées selon les types de contrat SOUHAITÉS pour l'offre — même règle
+  // Prétentions affichées selon les types de contrat SOUHAITÉS pour l'offre - même règle
   // que RecruiterFormModal.tsx : CDI souhaité → salaire, Freelance souhaité → TJM,
   // les deux souhaités → les deux affichés.
   const offerTypes = (candidate.offer_contract_types || []).filter(Boolean) as string[];
   const wantsTjmExpectation = offerTypes.some((v) => v?.toLowerCase() === "freelance");
   const wantsSalaryExpectation = offerTypes.length === 0 || offerTypes.some((v) => ["CDI", "CDD", "Stage", "Intérim", "Alternance"].includes(v));
 
-  // Un seul fil de commentaires, tous auteurs confondus (RH et client) — la distinction
+  // Un seul fil de commentaires, tous auteurs confondus (RH et client) - la distinction
   // "Évaluation RH" / "Mes feedbacks" n'avait pas de sens pour le client : ici, comme côté
   // compte entreprise, c'est une liste chronologique unique.
   const allFeedbacks = candidate.feedbacks || [];
@@ -131,15 +130,20 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
                 : undefined
             } />
             {/* Statut interne, état de publication brut, date de soumission et date d'entretien
-                RH sont des informations internes au cabinet — non affichées au client (celui-ci
+                RH sont des informations internes au cabinet - non affichées au client (celui-ci
                 ne suit que les étapes du workflow, voir la section Étapes ci-dessous). */}
-            {/* "Anonymisée : Non" n'apporte aucune information utile au client — on ne l'affiche que si c'est "Oui" */}
+            {/* "Anonymisée : Non" n'apporte aucune information utile au client - on ne l'affiche que si c'est "Oui" */}
             <Row label={t("candidateDetail.anonymized")} value={candidate.is_anonymized ? tc("labels.yes") : undefined} />
-            <Row label={t("candidateDetail.proposedOn")} value={candidate.activated_at ? formatDate(candidate.activated_at) : undefined} />
+            {/* Repli sur la date de création de la candidature pour les anciennes candidatures
+                où `activated_at` n'a pas été renseigné (champ introduit après coup, jamais
+                rétro-rempli) - sinon la ligne disparaissait silencieusement. */}
+            <Row label={t("candidateDetail.proposedOn")} value={
+              (candidate.activated_at ?? candidate.proposed_at) ? formatDate((candidate.activated_at ?? candidate.proposed_at)!) : undefined
+            } />
           </div>
         </section>
 
-        {/* Compétences évaluées par le recruteur pour cette candidature — jamais celles du
+        {/* Compétences évaluées par le recruteur pour cette candidature - jamais celles du
             vivier de talents, et masqué si le recruteur n'a rien saisi. */}
         {candidate.skills && candidate.skills.length > 0 && (
           <section>
@@ -242,17 +246,26 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
                 ? candidate.currently_employed ? tc("labels.yes") : tc("labels.no")
                 : undefined
             } />
-            {/* Disponibilité — une seule ligne combinée ("1 mois (négociable à 3 semaines)") plutôt
+            {/* Disponibilité - une seule ligne combinée ("1 mois (négociable à 3 semaines)") plutôt
                 que des champs "délai personnalisé"/"négociable"/"raison" séparés qui, affichés
                 côte à côte, n'avaient pas de sens pris isolément. */}
             <Row label={t("candidateDetail.availability")} value={(() => {
               if (!candidate.availability_type) return undefined;
+              let precision = "";
+              if (candidate.availability_type === "immediate" && candidate.availability_reason) {
+                precision = ` - ${candidate.availability_reason}`;
+              } else if (candidate.availability_negotiable && candidate.availability_reason) {
+                precision = ` (${t("candidateDetail.negotiableTo")} ${candidate.availability_reason})`;
+              } else if (candidate.availability_negotiable) {
+                precision = ` (${t("candidateDetail.negotiableShort")})`;
+              }
               // Disponibilité "personnalisée" avec valeur saisie : on affiche directement la
-              // valeur ("21 jours"), jamais le libellé générique du type en plus — "Personnalisée
-              // (21 jours)" n'apporte rien par rapport à "21 jours" seul.
+              // valeur ("21 jours"), jamais le libellé générique du type en plus - "Personnalisée
+              // (21 jours)" n'apporte rien par rapport à "21 jours" seul - mais la précision
+              // (raison/négociable) doit tout de même s'afficher si elle a été saisie.
               if (candidate.availability_type === "other" && candidate.availability_custom_value != null) {
                 const unit = candidate.availability_custom_unit === "months" ? t("candidateDetail.months") : t("candidateDetail.days");
-                return `${candidate.availability_custom_value} ${unit}`;
+                return `${candidate.availability_custom_value} ${unit}${precision}`;
               }
               const base = t.has(`candidateDetail.availabilityLabels.${candidate.availability_type}`)
                 ? t(`candidateDetail.availabilityLabels.${candidate.availability_type}`)
@@ -261,20 +274,12 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
               if (candidate.availability_type === "less_than_one_month" && candidate.availability_days != null) {
                 detail = ` (${candidate.availability_days} ${t("candidateDetail.days")})`;
               }
-              let precision = "";
-              if (candidate.availability_type === "immediate" && candidate.availability_reason) {
-                precision = ` — ${candidate.availability_reason}`;
-              } else if (candidate.availability_negotiable && candidate.availability_reason) {
-                precision = ` (${t("candidateDetail.negotiableTo")} ${candidate.availability_reason})`;
-              } else if (candidate.availability_negotiable) {
-                precision = ` (${t("candidateDetail.negotiableShort")})`;
-              }
               return `${base}${detail}${precision}`;
             })()} />
           </div>
         </section>
 
-        {/* Langues évaluées par le recruteur pour cette candidature — jamais celles du vivier de
+        {/* Langues évaluées par le recruteur pour cette candidature - jamais celles du vivier de
             talents, et masqué si le recruteur n'a rien saisi. */}
         {(() => {
           const appLanguages = (candidate.languages || []).filter((l) => l && l.language);
@@ -290,7 +295,7 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
                     key={i}
                     className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300"
                   >
-                    {l.language} — {l.level}/5
+                    {l.language} - {l.level}/5
                   </span>
                 ))}
               </div>
@@ -324,17 +329,53 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
           </section>
         )}
 
-        {/* Profil TALOPSIA — rapport client (affiché seulement si une évaluation complétée existe) */}
+        {/* Profil TALOPSIA - rapport client (affiché seulement si une évaluation complétée existe) */}
         {talopsiaClientReport?.available && (
           <section>
             <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wider">
-              {tTalopsia("report.title")}
+              {tEval("report.title")}
             </h3>
-            <TalopsiaProfileView variant="client" applicationId={candidate.id} />
+            <div className="space-y-4">
+              {talopsiaClientReport.highlights.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {talopsiaClientReport.highlights.map((highlight, i) => (
+                    <span
+                      key={i}
+                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300"
+                    >
+                      {highlight}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {talopsiaClientReport.alignment.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{tEval("report.alignmentTitle")}</p>
+                  {talopsiaClientReport.alignment.map((a, i) => (
+                    <div key={i} className="flex items-center justify-between text-sm">
+                      <span className="text-gray-700 dark:text-gray-300">{a.dimension_name}</span>
+                      <span className="text-gray-500 dark:text-gray-400">
+                        {tEval.has(`report.alignmentLabels.${a.alignment}`) ? tEval(`report.alignmentLabels.${a.alignment}`) : a.alignment}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {talopsiaClientReport.interview_topics.length > 0 && (
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{tEval("report.interviewGuideTitle")}</p>
+                  <ul className="list-disc ps-5 text-sm text-gray-700 dark:text-gray-300 space-y-0.5">
+                    {talopsiaClientReport.interview_topics.map((topic, i) => (
+                      <li key={i}>{topic}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
           </section>
         )}
 
-        {/* Notes du recruteur : internes — JAMAIS affichées côté client (3.7) */}
+        {/* Notes du recruteur : internes - JAMAIS affichées côté client (3.7) */}
 
         {/* Notes manager */}
         {candidate.manager_notes && (
@@ -365,7 +406,7 @@ export default function CandidateApplicationDetailModal({ isOpen, onClose, candi
           </section>
         )}
 
-        {/* Commentaires — fil chronologique unique, tous auteurs confondus (comme côté compte entreprise) */}
+        {/* Commentaires - fil chronologique unique, tous auteurs confondus (comme côté compte entreprise) */}
         {allFeedbacks.length > 0 && (
           <section>
             <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3 uppercase tracking-wider">

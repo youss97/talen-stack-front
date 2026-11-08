@@ -24,8 +24,7 @@ import { useActions } from "@/hooks/useActions";
 import { useRouter } from "@/i18n/navigation";
 import type { CV } from "@/types/cv";
 import { getApiErrorMessage } from "@/utils/errorMessages";
-import { Plus, UserPlus, ClipboardList } from "lucide-react";
-import PrepareTestModal from "@/components/testQuestions/PrepareTestModal";
+import { Plus, UserPlus } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 
 const SPONTANEOUS_SOURCE_LABEL = "Candidature spontanée";
@@ -42,10 +41,8 @@ function getSourceBadgeColor(source?: string) {
 
 export default function CVsPage() {
   const router = useRouter();
-  const t = useTranslations("tests.prepareModal");
   const tl = useTranslations("cvs.list");
   const locale = useLocale();
-  const [testModalCv, setTestModalCv] = useState<CV | null>(null);
   const { canCreate, canUpdate, canDelete } = useActions("/cvs");
   const canAssign = canUpdate;
   const [page, setPage] = useState(1);
@@ -111,7 +108,7 @@ export default function CVsPage() {
     new Set([...cvSources.map((s) => s.name), "Offre publique", SPONTANEOUS_SOURCE_LABEL])
   );
 
-  // Candidatures spontanées pas encore ajoutées au vivier — visibles directement ici
+  // Candidatures spontanées pas encore ajoutées au vivier - visibles directement ici
   const { data: spontaneousApplications = [] } = useGetSpontaneousApplicationsQuery();
   const [convertSpontaneous, { isLoading: isConvertingSpontaneous }] = useConvertSpontaneousApplicationMutation();
   const [deleteSpontaneous] = useDeleteSpontaneousApplicationMutation();
@@ -123,7 +120,7 @@ export default function CVsPage() {
       await convertSpontaneous(id).unwrap();
       addToast("success", tl("toasts.addedToPoolTitle"), tl("toasts.addedToPoolMessage"));
       // convertSpontaneous n'invalide que le cache de publicJobOfferApi (la liste des
-      // candidatures spontanées) — cvApi est un slice RTK Query séparé, donc le tableau du
+      // candidatures spontanées) - cvApi est un slice RTK Query séparé, donc le tableau du
       // vivier ne se rafraîchit jamais tout seul : il faut le forcer explicitement.
       refetchCVs();
     } catch (error) {
@@ -270,7 +267,7 @@ export default function CVsPage() {
       addToast("error", tl("toasts.errorTitle"), getErrorMessage(error, tl("toasts.deleteCvError")));
     } finally {
       setIsDeleting(false);
-      // Always close the modal — if deletion actually succeeded the CV is gone anyway
+      // Always close the modal - if deletion actually succeeded the CV is gone anyway
       if (deleted) setConfirmModal({ isOpen: false, cv: null });
     }
   };
@@ -446,7 +443,6 @@ export default function CVsPage() {
           onDelete={canDelete ? handleDeleteClick : undefined}
           customActions={[
             ...(canAssign ? [{ label: tl("assignAction"), icon: <AssignIcon />, onClick: handleAssignClick }] : []),
-            { label: t("button"), icon: <ClipboardList size={16} strokeWidth={1.8} />, onClick: (row: CV) => setTestModalCv(row) },
           ]}
           emptyMessage={tl("emptyState")}
         />
@@ -475,12 +471,6 @@ export default function CVsPage() {
         isLoading={isLoadingDetail}
       />
 
-      <PrepareTestModal
-        isOpen={!!testModalCv}
-        onClose={() => setTestModalCv(null)}
-        cvId={testModalCv?.id}
-        cvName={testModalCv ? `${testModalCv.candidate_first_name} ${testModalCv.candidate_last_name}` : undefined}
-      />
 
       <ConfirmModal
         isOpen={confirmModal.isOpen}

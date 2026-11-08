@@ -123,7 +123,7 @@
       "subtitle": "Drag a card here"
     },
     "closeModal": {
-      "title": "Close application — {column}",
+      "title": "Close application - {column}",
       "description": "Provide the reason (required) to move the application to « {column} ».",
       "placeholder": "Reason…",
       "requiredError": "The reason is required.",
@@ -145,6 +145,20 @@
     "subtitleEdit": "Edit the request information",
     "subtitleCreate": "Fill in all fields to create a new request",
     "validationErrors": "Please fix the {count} error(s) before submitting the form.",
+    "attachments": {
+      "label": "Attachments",
+      "add": "Add a file",
+      "uploading": "Uploading...",
+      "hint": "PDF or image, 2 MB maximum. Each upload is added to the previous ones.",
+      "limitReached": "Limit of {max} attachments reached.",
+      "delete": "Delete",
+      "confirmDelete": "Delete this attachment?",
+      "errorType": "Format not allowed - PDF or image only (jpg, png, webp).",
+      "errorSize": "File too large (2 MB maximum).",
+      "errorUpload": "Error uploading the file.",
+      "errorDelete": "Error deleting the file.",
+      "errorDownload": "Unable to open this file."
+    },
     "sections": {
       "general": "1. General Information",
       "skills": "2. Required Skills",
@@ -223,9 +237,9 @@
       "variablesLabel": "Variable pay",
       "variablesPlaceholder": "E.g.: Quarterly variable based on revenue...",
       "priority": "Urgency",
-      "priorityHelp": "Visible by the client — expresses whether the need is urgent for them",
+      "priorityHelp": "Visible by the client - expresses whether the need is urgent for them",
       "internalPriority": "Priority",
-      "internalPriorityHelp": "Visible only by the agency — used to internally organize how needs are handled",
+      "internalPriorityHelp": "Visible only by the agency - used to internally organize how needs are handled",
       "status": "Status",
       "noteClient": "Client note",
       "noteClientPlaceholder": "Note visible by the client and the HR team...",
@@ -269,14 +283,14 @@
       "update": "Update"
     },
     "currencyOptions": {
-      "MAD": "MAD — Moroccan Dirham (د.م.)",
-      "EUR": "EUR — Euro (€)",
-      "USD": "USD — US Dollar ($)",
-      "GBP": "GBP — Pound Sterling (£)",
-      "TND": "TND — Tunisian Dinar (د.ت)",
-      "DZD": "DZD — Algerian Dinar (د.ج)",
-      "AED": "AED — UAE Dirham (د.إ)",
-      "SAR": "SAR — Saudi Riyal (﷼)"
+      "MAD": "MAD - Moroccan Dirham (د.م.)",
+      "EUR": "EUR - Euro (€)",
+      "USD": "USD - US Dollar ($)",
+      "GBP": "GBP - Pound Sterling (£)",
+      "TND": "TND - Tunisian Dinar (د.ت)",
+      "DZD": "DZD - Algerian Dinar (د.ج)",
+      "AED": "AED - UAE Dirham (د.إ)",
+      "SAR": "SAR - Saudi Riyal (﷼)"
     },
     "defaultWorkflowSteps": {
       "proposed": "Proposed",
@@ -304,6 +318,7 @@
     "managerTitle": "Manager",
     "role": "Role",
     "descriptionTitle": "Description",
+    "attachmentsTitle": "Attachments",
     "requiredSkillsTitle": "Required skills",
     "noSkills": "No skills provided",
     "softSkillsTitle": "Soft skills",

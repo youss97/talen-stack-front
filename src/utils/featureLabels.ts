@@ -98,7 +98,7 @@ export function featureIcon(name: string): string {
   return FEATURE_ICONS[name] || "⚙️";
 }
 
-// Version icône de bibliothèque (lucide-react) de featureIcon ci-dessus — à utiliser pour tout
+// Version icône de bibliothèque (lucide-react) de featureIcon ci-dessus - à utiliser pour tout
 // nouvel affichage ; featureIcon (émoji) reste pour les écrans pas encore migrés.
 export const FEATURE_ICON_COMPONENTS: Record<string, LucideIcon> = {
   "User Management": KeyRound,

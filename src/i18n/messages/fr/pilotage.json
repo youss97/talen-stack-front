@@ -1,0 +1,77 @@
+{
+  "title": "Pilotage",
+  "subtitle": "Vue d'ensemble, recrutement, équipe, clients, commercial et alertes",
+  "tabs": {
+    "overview": "Vue d'ensemble",
+    "recruitment": "Recrutement",
+    "team": "Équipe",
+    "clients": "Clients",
+    "crm": "Commercial / CRM",
+    "alerts": "Alertes & priorités",
+    "integrations": "Intégrations"
+  },
+  "filters": {
+    "presets": { "7d": "7 jours", "30d": "30 jours", "3m": "3 mois", "12m": "12 mois", "all": "Tout" },
+    "companyPlaceholder": "Filtrer par entreprise...",
+    "companyEmpty": "Aucune entreprise trouvée",
+    "dateRangePlaceholder": "Plage de dates"
+  },
+  "unavailable": "Cette vue n'est pas disponible pour votre profil ou votre société.",
+  "overview": {
+    "clientsActive": "Clients actifs",
+    "requestsActive": "Demandes actives",
+    "applicationsActive": "Candidatures actives",
+    "requestsOverdue": "Demandes en retard",
+    "requestsWithoutResponsible": "Demandes sans responsable",
+    "requestsWithoutApplications": "Demandes sans candidature"
+  },
+  "recruitment": {
+    "requestsCreated": "Demandes créées",
+    "requestsFilled": "Demandes pourvues",
+    "avgDaysToFill": "Délai moyen de pourvoi (jours)",
+    "medianDaysToFill": "Délai médian de pourvoi (jours)",
+    "requestsAbandoned": "Demandes abandonnées",
+    "requestsWithoutApplications": "Demandes sans candidature",
+    "byStatusTitle": "Répartition par statut",
+    "applicationsPerRequestTitle": "Candidatures par demande",
+    "stepTransitionsTitle": "Transitions d'étapes (période)",
+    "columns": { "request": "Demande", "count": "Candidatures", "from": "De", "to": "Vers", "transitions": "Occurrences" },
+    "notAvailable": "Non disponible : aucune donnée fiable ou réservé à l'espace cabinet."
+  },
+  "team": {
+    "personalNotice": "Vous voyez uniquement votre propre charge (votre rôle n'a pas la portée entreprise sur ces ressources).",
+    "columns": { "member": "Collaborateur", "requestsAssigned": "Demandes affectées", "applicationsAssigned": "Candidatures affectées", "requestsFilled": "Demandes pourvues (responsable actuel)", "interviews": "Entretiens réalisés" },
+    "note": "Charges affichées séparément par type - jamais additionnées en un score unique."
+  },
+  "clients": {
+    "clientsWithActivity": "Clients avec activité",
+    "top5Concentration": "Concentration (top 5 clients)",
+    "columns": { "client": "Client", "requests": "Demandes", "active": "Actives", "filled": "Pourvues" }
+  },
+  "crm": {
+    "openDeals": "Opportunités ouvertes",
+    "wonDeals": "Opportunités gagnées",
+    "conversionRate": "Taux de conversion",
+    "avgCycle": "Cycle commercial moyen (jours)",
+    "newProspects": "Nouveaux prospects (période)",
+    "dealsWithoutNextAction": "Opportunités sans prochaine action",
+    "prospectsWithoutFollowUp": "Prospects sans suivi (30j)",
+    "activityByTypeTitle": "Activité commerciale par type",
+    "topResponsiblesTitle": "Top responsables (valeur gagnée)"
+  },
+  "alerts": {
+    "requestsOverdue": "Demandes en retard",
+    "requestsWithoutResponsible": "Sans responsable",
+    "requestsWithoutApplications": "Sans candidature",
+    "applicationsWithoutRecentAction": "Candidatures sans action récente (14j)",
+    "crmOverdueTasks": "Tâches CRM en retard",
+    "crmDealsWithoutNextAction": "Opportunités CRM sans prochaine action"
+  },
+  "integrations": {
+    "trialEndingSoon": "Périodes d'essai à échéance (15j)",
+    "successRate": "Taux de réussite période d'essai",
+    "validated": "Validées",
+    "notValidated": "Non validées",
+    "byStatusTitle": "Répartition par statut"
+  }
+}
