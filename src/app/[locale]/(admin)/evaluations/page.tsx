@@ -127,7 +127,6 @@ export default function EvaluationsPage() {
         columns={columns}
         data={data || []}
         isLoading={isLoading}
-        onView={(row) => row.status === "completed" && setReportAssessment(row)}
         customActions={[
           {
             label: t("actions.viewReport"),
