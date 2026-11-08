@@ -13,8 +13,16 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.6, delay, ease: "easeOut" } as Transition,
 });
 
-export default function Hero({ title, subtitle, brand = "var(--color-brand-500)" }: { title?: string; subtitle?: string; brand?: string } = {}) {
+export default function Hero({
+  title,
+  subtitle,
+  ctaText,
+  ctaLink,
+  brand = "var(--color-brand-500)",
+}: { title?: string; subtitle?: string; ctaText?: string; ctaLink?: string; brand?: string } = {}) {
   const t = useTranslations('landing.hero');
+  const primaryLink = ctaLink || "/signin";
+  const isExternalPrimary = primaryLink.startsWith("#") || primaryLink.startsWith("http");
   return (
     <section className="relative pt-20 pb-16 bg-gradient-to-br from-[var(--color-brand-25)] via-white to-[var(--color-brand-50)] overflow-hidden">
       <ThreeParticles color={brand} count={50} opacity={0.35} />
@@ -59,14 +67,24 @@ export default function Hero({ title, subtitle, brand = "var(--color-brand-500)"
             {...fadeUp(0.3)}
             className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
           >
-            <Link href="/signin">
-              <Button size="lg" className="px-8 py-4 text-lg">
-                {t('ctaPrimary')}
+            {isExternalPrimary ? (
+              <a href={primaryLink}>
+                <Button size="lg" className="px-8 py-4 text-lg">
+                  {ctaText || t('ctaPrimary')}
+                </Button>
+              </a>
+            ) : (
+              <Link href={primaryLink}>
+                <Button size="lg" className="px-8 py-4 text-lg">
+                  {ctaText || t('ctaPrimary')}
+                </Button>
+              </Link>
+            )}
+            <a href="#features">
+              <Button variant="outline" size="lg" className="px-8 py-4 text-lg">
+                {t('ctaSecondary')}
               </Button>
-            </Link>
-            <Button variant="outline" size="lg" className="px-8 py-4 text-lg">
-              {t('ctaSecondary')}
-            </Button>
+            </a>
           </motion.div>
 
           {/* Stats rapides */}

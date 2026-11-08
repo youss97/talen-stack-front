@@ -18,13 +18,20 @@ const badgeKeys: Array<{ key: string; icon: LucideIcon }> = [
   { key: "support", icon: Zap },
 ];
 
-export default function Stats() {
+interface StatItem { label: string; value: string }
+
+export default function Stats({ items }: { items?: StatItem[] } = {}) {
   const t = useTranslations('landing.stats');
-  const stats = statKeys.map(({ key, number }) => ({
-    number,
-    label: t(`items.${key}.label`),
-    description: t(`items.${key}.description`),
-  }));
+  // Contenu édité par le super admin (chiffre + libellé réels) s'il existe, sinon le contenu de
+  // démo par défaut - jamais affiché comme si ces chiffres de démo étaient réels.
+  const stats =
+    items && items.length > 0
+      ? items.map((item) => ({ number: item.value, label: item.label, description: "" }))
+      : statKeys.map(({ key, number }) => ({
+          number,
+          label: t(`items.${key}.label`),
+          description: t(`items.${key}.description`),
+        }));
   return (
     <section id="stats" className="py-20 bg-gradient-to-br from-[var(--color-brand-500)] to-[var(--color-brand-800)]">
       <div className="landing-container">
@@ -61,9 +68,11 @@ export default function Stats() {
               <h3 className="text-lg font-semibold text-[var(--color-brand-50)] mb-3">
                 {stat.label}
               </h3>
-              <p className="text-[var(--color-brand-100)] text-sm leading-relaxed">
-                {stat.description}
-              </p>
+              {stat.description && (
+                <p className="text-[var(--color-brand-100)] text-sm leading-relaxed">
+                  {stat.description}
+                </p>
+              )}
             </motion.div>
           ))}
         </div>

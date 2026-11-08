@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/navigation';
 import { useAppSelector } from '@/lib/hooks';
 import { useVerifyUserQuery } from '@/lib/services/authApi';
 import Hero from '@/components/landing/Hero';
+import About from '@/components/landing/About';
 import Features from '@/components/landing/Features';
 import Stats from '@/components/landing/Stats';
 import Testimonials from '@/components/landing/Testimonials';
@@ -16,7 +17,7 @@ import CTA from '@/components/landing/CTA';
 import Footer from '@/components/landing/Footer';
 import Navbar from '@/components/landing/Navbar';
 
-const LANDING_API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const LANDING_API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 function shadeColor(hex: string, percent: number): string {
   const h = (hex || "").replace("#", "");
@@ -136,15 +137,16 @@ export default function LandingPageClient() {
   return (
     <div className="landing-page min-h-screen bg-white" style={brandScaleVars(brand)}>
       <Navbar logoUrl={c.logoUrl} siteName={c.siteName} />
-      <Hero title={c.hero?.title} subtitle={c.hero?.subtitle} brand={brand} />
-      <Features />
-      <Stats />
+      <Hero title={c.hero?.title} subtitle={c.hero?.subtitle} ctaText={c.hero?.ctaText} ctaLink={c.hero?.ctaLink} brand={brand} />
+      <About about={c.about} />
+      <Features items={c.features} />
+      <Stats items={c.stats} />
       <Pricing plans={c.pricing} brand={brand} />
       <Testimonials items={c.testimonials} brand={brand} />
       <Partners items={c.partners} />
       <Contact contact={c.contact} brand={brand} />
-      <CTA />
-      <Footer />
+      <CTA cta={c.cta} contact={c.contact} />
+      <Footer siteName={c.siteName || "TalentStack"} footer={c.footer} contact={c.contact} />
     </div>
   );
 }

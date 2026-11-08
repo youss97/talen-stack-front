@@ -456,7 +456,18 @@
       "title": "Fonctionnalités",
       "addButton": "+ Ajouter",
       "titlePlaceholder": "Titre",
-      "descriptionPlaceholder": "Description"
+      "descriptionPlaceholder": "Description",
+      "moveUp": "Monter",
+      "moveDown": "Descendre"
+    },
+    "stats": {
+      "title": "Chiffres clés",
+      "addButton": "+ Ajouter",
+      "labelPlaceholder": "Libellé (ex: Entreprises accompagnées)",
+      "valuePlaceholder": "Valeur (ex: 120+)",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "hint": "Affichez uniquement des chiffres réels - laissez vide pour masquer la section."
     },
     "pricing": {
       "title": "Tarifs",
@@ -496,7 +507,9 @@
       "textPlaceholder": "Témoignage",
       "photoAddedTitle": "Photo ajoutée",
       "photoUploadErrorTitle": "Erreur",
-      "photoUploadErrorMessage": "Échec de l'upload de la photo"
+      "photoUploadErrorMessage": "Échec de l'upload de la photo",
+      "moveUp": "Monter",
+      "moveDown": "Descendre"
     },
     "partners": {
       "title": "Logos partenaires",
@@ -507,7 +520,9 @@
       "emptyState": "Aucun partenaire. Cliquez sur « + Ajouter » pour insérer un logo.",
       "logoAddedTitle": "Logo ajouté",
       "logoUploadErrorTitle": "Erreur",
-      "logoUploadErrorMessage": "Échec de l'upload du logo"
+      "logoUploadErrorMessage": "Échec de l'upload du logo",
+      "moveUp": "Monter",
+      "moveDown": "Descendre"
     },
     "contact": {
       "title": "Coordonnées & réseaux",
@@ -516,6 +531,21 @@
       "addressPlaceholder": "Adresse",
       "linkedinPlaceholder": "LinkedIn (URL)",
       "instagramPlaceholder": "Instagram (URL)"
+    },
+    "cta": {
+      "title": "Section « Appel à l'action » (fin de page)",
+      "titlePlaceholder": "Titre",
+      "subtitlePlaceholder": "Sous-titre",
+      "buttonTextPlaceholder": "Texte du bouton",
+      "buttonLinkPlaceholder": "Lien du bouton (ex: /signin, #contact)"
+    },
+    "footer": {
+      "title": "Pied de page",
+      "textPlaceholder": "Texte de copyright",
+      "linksTitle": "Liens",
+      "addLinkButton": "+ Ajouter un lien",
+      "linkLabelPlaceholder": "Libellé",
+      "linkUrlPlaceholder": "URL"
     },
     "messages": {
       "emptyState": "Aucun message.",

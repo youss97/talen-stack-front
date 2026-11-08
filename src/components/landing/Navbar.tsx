@@ -23,48 +23,50 @@ export default function Navbar({ logoUrl, siteName = "TALOPSIA" }: { logoUrl?: s
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="fixed top-0 w-full bg-white/95 backdrop-blur-sm border-b border-gray-100 z-50"
+      className="fixed top-0 w-full bg-white border-b border-gray-200 shadow-sm z-50"
     >
       <div className="landing-container">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-[72px]">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex items-center gap-2.5">
               {logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={logoUrl} alt={siteName} className="h-9 max-w-[160px] object-contain" />
               ) : (
                 <>
-                  <div className="w-8 h-8 bg-[var(--color-brand-500)] rounded-lg flex items-center justify-center">
-                    <span className="text-white font-bold text-sm">HS</span>
+                  <div className="w-9 h-9 bg-[var(--color-brand-500)] rounded-xl shadow-sm flex items-center justify-center">
+                    <span className="text-white font-bold text-sm">{siteName.slice(0, 2).toUpperCase()}</span>
                   </div>
-                  <span className="text-xl font-bold text-gray-900">{siteName}</span>
+                  <span className="text-xl font-bold tracking-tight text-gray-900">{siteName}</span>
                 </>
               )}
             </Link>
           </div>
 
           {/* Navigation Desktop */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-gray-600 hover:text-[var(--color-brand-500)] transition-colors"
+                className="group relative text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
               >
                 {link.label}
+                <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 bg-[var(--color-brand-500)] transition-all duration-200 group-hover:w-full" />
               </Link>
             ))}
           </div>
 
           {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center gap-4">
             <LanguageSwitcher />
-            <Link href="/signin">
-              <Button variant="outline" size="sm">{t("signIn")}</Button>
+            <div className="h-6 w-px bg-gray-200" />
+            <Link href="/signin" className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors">
+              {t("signIn")}
             </Link>
             <Link href="/signin">
-              <Button size="sm">{t("start")}</Button>
+              <Button size="sm" className="shadow-sm">{t("start")}</Button>
             </Link>
           </div>
 

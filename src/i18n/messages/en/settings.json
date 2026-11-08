@@ -456,7 +456,18 @@
       "title": "Features",
       "addButton": "+ Add",
       "titlePlaceholder": "Title",
-      "descriptionPlaceholder": "Description"
+      "descriptionPlaceholder": "Description",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
+    },
+    "stats": {
+      "title": "Key numbers",
+      "addButton": "+ Add",
+      "labelPlaceholder": "Label (e.g. Companies onboarded)",
+      "valuePlaceholder": "Value (e.g. 120+)",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "hint": "Only show real numbers - leave empty to hide the section."
     },
     "pricing": {
       "title": "Pricing",
@@ -496,7 +507,9 @@
       "textPlaceholder": "Testimonial",
       "photoAddedTitle": "Photo added",
       "photoUploadErrorTitle": "Error",
-      "photoUploadErrorMessage": "Failed to upload the photo"
+      "photoUploadErrorMessage": "Failed to upload the photo",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
     },
     "partners": {
       "title": "Partner logos",
@@ -507,7 +520,9 @@
       "emptyState": "No partners. Click \"+ Add\" to insert a logo.",
       "logoAddedTitle": "Logo added",
       "logoUploadErrorTitle": "Error",
-      "logoUploadErrorMessage": "Failed to upload the logo"
+      "logoUploadErrorMessage": "Failed to upload the logo",
+      "moveUp": "Move up",
+      "moveDown": "Move down"
     },
     "contact": {
       "title": "Contact details & social networks",
@@ -516,6 +531,21 @@
       "addressPlaceholder": "Address",
       "linkedinPlaceholder": "LinkedIn (URL)",
       "instagramPlaceholder": "Instagram (URL)"
+    },
+    "cta": {
+      "title": "\"Call to action\" section (end of page)",
+      "titlePlaceholder": "Title",
+      "subtitlePlaceholder": "Subtitle",
+      "buttonTextPlaceholder": "Button text",
+      "buttonLinkPlaceholder": "Button link (e.g. /signin, #contact)"
+    },
+    "footer": {
+      "title": "Footer",
+      "textPlaceholder": "Copyright text",
+      "linksTitle": "Links",
+      "addLinkButton": "+ Add a link",
+      "linkLabelPlaceholder": "Label",
+      "linkUrlPlaceholder": "URL"
     },
     "messages": {
       "emptyState": "No messages.",

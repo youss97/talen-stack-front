@@ -4,7 +4,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
 
 interface ContactInfo { email?: string; phone?: string; address?: string; linkedin?: string; instagram?: string }
 

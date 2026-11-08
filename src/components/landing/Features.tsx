@@ -12,14 +12,28 @@ const featureKeys: Array<{ key: string; icon: LucideIcon }> = [
   { key: "security", icon: ShieldCheck },
 ];
 
-export default function Features() {
+const FALLBACK_ICONS: LucideIcon[] = [Users, CalendarCheck2, Link2, BarChart3, Bot, ShieldCheck];
+
+interface FeatureItem { title: string; text?: string }
+
+export default function Features({ items }: { items?: FeatureItem[] } = {}) {
   const t = useTranslations('landing.features');
-  const features = featureKeys.map(({ key, icon }) => ({
-    icon,
-    title: t(`items.${key}.title`),
-    description: t(`items.${key}.description`),
-    benefits: t.raw(`items.${key}.benefits`) as string[],
-  }));
+  // Contenu édité par le super admin (titre + texte) s'il existe, sinon le contenu de démo
+  // par défaut (avec icônes dédiées et liste de bénéfices détaillée).
+  const features =
+    items && items.length > 0
+      ? items.map((item, i) => ({
+          icon: FALLBACK_ICONS[i % FALLBACK_ICONS.length],
+          title: item.title,
+          description: item.text || "",
+          benefits: [] as string[],
+        }))
+      : featureKeys.map(({ key, icon }) => ({
+          icon,
+          title: t(`items.${key}.title`),
+          description: t(`items.${key}.description`),
+          benefits: t.raw(`items.${key}.benefits`) as string[],
+        }));
   return (
     <section id="features" className="py-20 bg-white">
       <div className="landing-container">
@@ -66,18 +80,20 @@ export default function Features() {
               </p>
 
               {/* Benefits */}
-              <ul className="space-y-2">
-                {feature.benefits.map((benefit, idx) => (
-                  <li key={idx} className="flex items-center text-sm text-gray-500">
-                    <Check
-                      size={16}
-                      strokeWidth={1.8}
-                      className="icon-glow text-gray-500 me-2 flex-shrink-0"
-                    />
-                    {benefit}
-                  </li>
-                ))}
-              </ul>
+              {feature.benefits.length > 0 && (
+                <ul className="space-y-2">
+                  {feature.benefits.map((benefit, idx) => (
+                    <li key={idx} className="flex items-center text-sm text-gray-500">
+                      <Check
+                        size={16}
+                        strokeWidth={1.8}
+                        className="icon-glow text-gray-500 me-2 flex-shrink-0"
+                      />
+                      {benefit}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </motion.div>
           ))}
         </div>

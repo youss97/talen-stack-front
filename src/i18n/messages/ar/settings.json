@@ -456,7 +456,18 @@
       "title": "الميزات",
       "addButton": "+ إضافة",
       "titlePlaceholder": "العنوان",
-      "descriptionPlaceholder": "الوصف"
+      "descriptionPlaceholder": "الوصف",
+      "moveUp": "تحريك لأعلى",
+      "moveDown": "تحريك لأسفل"
+    },
+    "stats": {
+      "title": "الأرقام الرئيسية",
+      "addButton": "+ إضافة",
+      "labelPlaceholder": "التسمية (مثال: الشركات المدعومة)",
+      "valuePlaceholder": "القيمة (مثال: 120+)",
+      "moveUp": "تحريك لأعلى",
+      "moveDown": "تحريك لأسفل",
+      "hint": "اعرض فقط أرقامًا حقيقية - اتركها فارغة لإخفاء القسم."
     },
     "pricing": {
       "title": "الأسعار",
@@ -496,7 +507,9 @@
       "textPlaceholder": "الشهادة",
       "photoAddedTitle": "تمت إضافة الصورة",
       "photoUploadErrorTitle": "خطأ",
-      "photoUploadErrorMessage": "فشل رفع الصورة"
+      "photoUploadErrorMessage": "فشل رفع الصورة",
+      "moveUp": "تحريك لأعلى",
+      "moveDown": "تحريك لأسفل"
     },
     "partners": {
       "title": "شعارات الشركاء",
@@ -507,7 +520,9 @@
       "emptyState": "لا يوجد شركاء. انقر على «+ إضافة» لإدراج شعار.",
       "logoAddedTitle": "تمت إضافة الشعار",
       "logoUploadErrorTitle": "خطأ",
-      "logoUploadErrorMessage": "فشل رفع الشعار"
+      "logoUploadErrorMessage": "فشل رفع الشعار",
+      "moveUp": "تحريك لأعلى",
+      "moveDown": "تحريك لأسفل"
     },
     "contact": {
       "title": "معلومات الاتصال والشبكات الاجتماعية",
@@ -516,6 +531,21 @@
       "addressPlaceholder": "العنوان",
       "linkedinPlaceholder": "LinkedIn (رابط)",
       "instagramPlaceholder": "Instagram (رابط)"
+    },
+    "cta": {
+      "title": "قسم «دعوة لاتخاذ إجراء» (نهاية الصفحة)",
+      "titlePlaceholder": "العنوان",
+      "subtitlePlaceholder": "العنوان الفرعي",
+      "buttonTextPlaceholder": "نص الزر",
+      "buttonLinkPlaceholder": "رابط الزر (مثال: /signin أو #contact)"
+    },
+    "footer": {
+      "title": "التذييل",
+      "textPlaceholder": "نص حقوق النشر",
+      "linksTitle": "الروابط",
+      "addLinkButton": "+ إضافة رابط",
+      "linkLabelPlaceholder": "التسمية",
+      "linkUrlPlaceholder": "الرابط"
     },
     "messages": {
       "emptyState": "لا توجد رسائل.",

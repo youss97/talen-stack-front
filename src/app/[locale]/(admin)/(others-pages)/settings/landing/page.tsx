@@ -19,7 +19,31 @@ import { getApiErrorMessage } from "@/utils/errorMessages";
 
 const input = "h-10 w-full rounded-lg border border-gray-300 px-3 text-sm dark:bg-gray-900 dark:border-gray-700";
 const card = "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-white/[0.03]";
-const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
+
+/** Flèches de réordonnancement génériques (même pattern que les plans tarifaires). */
+function reorder<T>(arr: T[], index: number, dir: -1 | 1): T[] {
+  const next = [...arr];
+  const target = index + dir;
+  if (target < 0 || target >= next.length) return arr;
+  [next[index], next[target]] = [next[target], next[index]];
+  return next;
+}
+
+function ReorderButtons({ index, length, onMove, upLabel, downLabel }: { index: number; length: number; onMove: (dir: -1 | 1) => void; upLabel: string; downLabel: string }) {
+  return (
+    <div className="flex items-center gap-1 shrink-0">
+      <button type="button" onClick={() => onMove(-1)} disabled={index === 0} className="h-7 w-7 rounded border border-gray-200 dark:border-gray-700 text-xs disabled:opacity-40" aria-label={upLabel}>↑</button>
+      <button type="button" onClick={() => onMove(1)} disabled={index === length - 1} className="h-7 w-7 rounded border border-gray-200 dark:border-gray-700 text-xs disabled:opacity-40" aria-label={downLabel}>↓</button>
+    </div>
+  );
+}
+
+const SECTIONS = [
+  "identity", "hero", "about", "features", "stats", "pricing",
+  "testimonials", "partners", "contact", "cta", "footer",
+] as const;
+type Section = (typeof SECTIONS)[number];
 
 const LOCALES: LandingLocale[] = ["fr", "en", "ar"];
 const LOCALE_LABELS: Record<LandingLocale, string> = { fr: "Français", en: "English", ar: "العربية" };
@@ -56,6 +80,7 @@ export default function LandingEditorPage() {
   const [form, setForm] = useState<LandingData>({});
   const [tab, setTab] = useState<"content" | "messages">("content");
   const [activeLocale, setActiveLocale] = useState<LandingLocale>("fr");
+  const [activeSection, setActiveSection] = useState<Section>("identity");
   const [uploadingIdx, setUploadingIdx] = useState<number | null>(null);
   const [partnerUploadingIdx, setPartnerUploadingIdx] = useState<number | null>(null);
   const [uploadingLogo, setUploadingLogo] = useState(false);
@@ -92,9 +117,16 @@ export default function LandingEditorPage() {
   const setContact = (k: string, v: string) => setLocalized({ contact: { ...localized.contact, [k]: v } });
 
   const features = localized.features || [];
+  const stats = localized.stats || [];
   const pricing = localized.pricing || [];
   const testimonials = localized.testimonials || [];
   const partners = localized.partners || [];
+  const cta = localized.cta || {};
+  const footer = localized.footer || {};
+  const footerLinks = footer.links || [];
+  const setCta = (k: string, v: string) => setLocalized({ cta: { ...cta, [k]: v } });
+  const setFooterText = (v: string) => setLocalized({ footer: { ...footer, text: v } });
+  const setFooterLinks = (links: typeof footerLinks) => setLocalized({ footer: { ...footer, links } });
 
   if (isLoading) return <div className="flex justify-center py-12"><div className="w-8 h-8 border-4 border-gray-200 border-t-brand-500 rounded-full animate-spin" /></div>;
 
@@ -138,7 +170,29 @@ export default function LandingEditorPage() {
             </div>
           </div>
 
+          {/* Navigation par section + panneau de contenu - plus facile à gérer qu'un long
+              défilement unique de 11 cartes. */}
+          <div className="flex flex-col lg:flex-row gap-5">
+            <nav className="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible lg:w-52 shrink-0 lg:border-e lg:border-gray-100 lg:dark:border-gray-800 lg:pe-3">
+              {SECTIONS.map((s) => (
+                <button
+                  key={s}
+                  onClick={() => setActiveSection(s)}
+                  className={`shrink-0 text-start rounded-lg px-3 py-2 text-sm font-medium transition-all ${
+                    activeSection === s
+                      ? "bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400"
+                      : "text-gray-600 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-800/60"
+                  }`}
+                >
+                  {t(`${s}.title`)}
+                </button>
+              ))}
+            </nav>
+
+            <div className="flex-1 space-y-5 min-w-0">
+
           {/* Identité du site (logo header + nom) - commune à toutes les langues */}
+          {activeSection === "identity" && (
           <div className={card}>
             <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("identity.title")}</h2>
             <div className="space-y-3">
@@ -180,8 +234,10 @@ export default function LandingEditorPage() {
               </div>
             </div>
           </div>
+          )}
 
           {/* Hero */}
+          {activeSection === "hero" && (
           <div className={card}>
             <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("hero.title")}</h2>
             <div className="space-y-3">
@@ -197,8 +253,10 @@ export default function LandingEditorPage() {
               </div>
             </div>
           </div>
+          )}
 
           {/* À propos */}
+          {activeSection === "about" && (
           <div className={card}>
             <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("about.title")}</h2>
             <div className="space-y-3">
@@ -206,8 +264,10 @@ export default function LandingEditorPage() {
               <textarea className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:bg-gray-900 dark:border-gray-700" rows={2} placeholder={t("about.textPlaceholder")} value={localized.about?.text || ""} onChange={(e) => setAbout("text", e.target.value)} />
             </div>
           </div>
+          )}
 
           {/* Fonctionnalités */}
+          {activeSection === "features" && (
           <div className={card}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold text-gray-800 dark:text-white">{t("features.title")}</h2>
@@ -218,13 +278,37 @@ export default function LandingEditorPage() {
                 <div key={i} className="flex gap-2">
                   <input className={input + " flex-1"} placeholder={t("features.titlePlaceholder")} value={feat.title} onChange={(e) => setLocalized({ features: features.map((x, j) => j === i ? { ...x, title: e.target.value } : x) })} />
                   <input className={input + " flex-1"} placeholder={t("features.descriptionPlaceholder")} value={feat.text || ""} onChange={(e) => setLocalized({ features: features.map((x, j) => j === i ? { ...x, text: e.target.value } : x) })} />
+                  <ReorderButtons index={i} length={features.length} onMove={(dir) => setLocalized({ features: reorder(features, i, dir) })} upLabel={t("features.moveUp")} downLabel={t("features.moveDown")} />
                   <button onClick={() => setLocalized({ features: features.filter((_, j) => j !== i) })} className="h-10 px-2 rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
                 </div>
               ))}
             </div>
           </div>
+          )}
+
+          {/* Chiffres clés */}
+          {activeSection === "stats" && (
+          <div className={card}>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-semibold text-gray-800 dark:text-white">{t("stats.title")}</h2>
+              <button onClick={() => setLocalized({ stats: [...stats, { label: "", value: "" }] })} className="text-xs px-2 py-1 rounded border border-gray-200 dark:border-gray-700">{t("stats.addButton")}</button>
+            </div>
+            <p className="mb-3 text-xs text-gray-400">{t("stats.hint")}</p>
+            <div className="space-y-3">
+              {stats.map((stat, i) => (
+                <div key={i} className="flex gap-2">
+                  <input className={input + " flex-1"} placeholder={t("stats.labelPlaceholder")} value={stat.label} onChange={(e) => setLocalized({ stats: stats.map((x, j) => j === i ? { ...x, label: e.target.value } : x) })} />
+                  <input className={input + " w-40"} placeholder={t("stats.valuePlaceholder")} value={stat.value} onChange={(e) => setLocalized({ stats: stats.map((x, j) => j === i ? { ...x, value: e.target.value } : x) })} />
+                  <ReorderButtons index={i} length={stats.length} onMove={(dir) => setLocalized({ stats: reorder(stats, i, dir) })} upLabel={t("stats.moveUp")} downLabel={t("stats.moveDown")} />
+                  <button onClick={() => setLocalized({ stats: stats.filter((_, j) => j !== i) })} className="h-10 px-2 rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          )}
 
           {/* Tarifs */}
+          {activeSection === "pricing" && (
           <div className={card}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold text-gray-800 dark:text-white">{t("pricing.title")}</h2>
@@ -277,8 +361,10 @@ export default function LandingEditorPage() {
               })}
             </div>
           </div>
+          )}
 
           {/* Témoignages */}
+          {activeSection === "testimonials" && (
           <div className={card}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold text-gray-800 dark:text-white">{t("testimonials.title")}</h2>
@@ -328,14 +414,17 @@ export default function LandingEditorPage() {
                   </div>
                   <div className="flex gap-2">
                     <textarea className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm dark:bg-gray-900 dark:border-gray-700" rows={2} placeholder={t("testimonials.textPlaceholder")} value={testimonial.text} onChange={(e) => setLocalized({ testimonials: testimonials.map((x, j) => j === i ? { ...x, text: e.target.value } : x) })} />
+                    <ReorderButtons index={i} length={testimonials.length} onMove={(dir) => setLocalized({ testimonials: reorder(testimonials, i, dir) })} upLabel={t("testimonials.moveUp")} downLabel={t("testimonials.moveDown")} />
                     <button onClick={() => setLocalized({ testimonials: testimonials.filter((_, j) => j !== i) })} className="h-9 px-3 self-start rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
                   </div>
                 </div>
               ))}
             </div>
           </div>
+          )}
 
           {/* Partenaires */}
+          {activeSection === "partners" && (
           <div className={card}>
             <div className="mb-3 flex items-center justify-between">
               <h2 className="font-semibold text-gray-800 dark:text-white">{t("partners.title")}</h2>
@@ -375,7 +464,10 @@ export default function LandingEditorPage() {
                         }}
                       />
                     </label>
-                    <button onClick={() => setLocalized({ partners: partners.filter((_, j) => j !== i) })} className="ms-auto h-9 px-3 rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
+                    <div className="ms-auto flex items-center gap-2">
+                      <ReorderButtons index={i} length={partners.length} onMove={(dir) => setLocalized({ partners: reorder(partners, i, dir) })} upLabel={t("partners.moveUp")} downLabel={t("partners.moveDown")} />
+                      <button onClick={() => setLocalized({ partners: partners.filter((_, j) => j !== i) })} className="h-9 px-3 rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
+                    </div>
                   </div>
                   <input className={input} placeholder={t("partners.namePlaceholder")} value={p.name || ""} onChange={(e) => setLocalized({ partners: partners.map((x, j) => j === i ? { ...x, name: e.target.value } : x) })} />
                 </div>
@@ -385,8 +477,10 @@ export default function LandingEditorPage() {
               )}
             </div>
           </div>
+          )}
 
           {/* Contact */}
+          {activeSection === "contact" && (
           <div className={card}>
             <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("contact.title")}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -397,10 +491,51 @@ export default function LandingEditorPage() {
               <input className={input} placeholder={t("contact.instagramPlaceholder")} value={localized.contact?.instagram || ""} onChange={(e) => setContact("instagram", e.target.value)} />
             </div>
           </div>
+          )}
+
+          {/* Appel à l'action (fin de page) */}
+          {activeSection === "cta" && (
+          <div className={card}>
+            <h2 className="mb-3 font-semibold text-gray-800 dark:text-white">{t("cta.title")}</h2>
+            <div className="space-y-3">
+              <input className={input} placeholder={t("cta.titlePlaceholder")} value={cta.title || ""} onChange={(e) => setCta("title", e.target.value)} />
+              <textarea className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm dark:bg-gray-900 dark:border-gray-700" rows={2} placeholder={t("cta.subtitlePlaceholder")} value={cta.subtitle || ""} onChange={(e) => setCta("subtitle", e.target.value)} />
+              <div className="grid grid-cols-2 gap-3">
+                <input className={input} placeholder={t("cta.buttonTextPlaceholder")} value={cta.buttonText || ""} onChange={(e) => setCta("buttonText", e.target.value)} />
+                <input className={input} placeholder={t("cta.buttonLinkPlaceholder")} value={cta.buttonLink || ""} onChange={(e) => setCta("buttonLink", e.target.value)} />
+              </div>
+            </div>
+          </div>
+          )}
+
+          {/* Pied de page */}
+          {activeSection === "footer" && (
+          <div className={card}>
+            <div className="mb-3 flex items-center justify-between">
+              <h2 className="font-semibold text-gray-800 dark:text-white">{t("footer.title")}</h2>
+            </div>
+            <div className="space-y-3">
+              <input className={input} placeholder={t("footer.textPlaceholder")} value={footer.text || ""} onChange={(e) => setFooterText(e.target.value)} />
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-medium text-gray-600 dark:text-gray-300">{t("footer.linksTitle")}</span>
+                <button onClick={() => setFooterLinks([...footerLinks, { label: "", url: "" }])} className="text-xs px-2 py-1 rounded border border-gray-200 dark:border-gray-700">{t("footer.addLinkButton")}</button>
+              </div>
+              {footerLinks.map((link, i) => (
+                <div key={i} className="flex gap-2">
+                  <input className={input + " flex-1"} placeholder={t("footer.linkLabelPlaceholder")} value={link.label} onChange={(e) => setFooterLinks(footerLinks.map((x, j) => j === i ? { ...x, label: e.target.value } : x))} />
+                  <input className={input + " flex-1"} placeholder={t("footer.linkUrlPlaceholder")} value={link.url} onChange={(e) => setFooterLinks(footerLinks.map((x, j) => j === i ? { ...x, url: e.target.value } : x))} />
+                  <button onClick={() => setFooterLinks(footerLinks.filter((_, j) => j !== i))} className="h-10 px-2 rounded-lg border border-error-300 text-error-500 text-xs">✕</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          )}
 
           <div className="flex justify-end">
             <Button onClick={save} disabled={saving}>{saving ? t("saving") : t("save")}</Button>
           </div>
+            </div>{/* fin panneau de contenu */}
+          </div>{/* fin nav + panneau */}
         </div>
       ) : (
         /* Messages de contact */

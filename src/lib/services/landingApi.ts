@@ -5,6 +5,10 @@ export interface PricingPlan { name: string; price: string; currency?: string; c
 export interface Testimonial { name: string; role?: string; company?: string; text: string; rating?: number; avatar?: string }
 export interface FeatureItem { title: string; text?: string }
 export interface Partner { name?: string; logoUrl: string }
+export interface StatItem { label: string; value: string }
+export interface CtaContent { title?: string; subtitle?: string; buttonText?: string; buttonLink?: string }
+export interface FooterLink { label: string; url: string }
+export interface FooterContent { text?: string; links?: FooterLink[] }
 
 export type LandingLocale = "fr" | "en" | "ar";
 
@@ -13,10 +17,13 @@ export interface LandingLocalizedContent {
   hero?: { title?: string; subtitle?: string; ctaText?: string; ctaLink?: string };
   about?: { title?: string; text?: string };
   features?: FeatureItem[];
+  stats?: StatItem[];
   pricing?: PricingPlan[];
   testimonials?: Testimonial[];
   partners?: Partner[];
   contact?: { email?: string; phone?: string; address?: string; linkedin?: string; instagram?: string };
+  cta?: CtaContent;
+  footer?: FooterContent;
 }
 
 export interface LandingData {
