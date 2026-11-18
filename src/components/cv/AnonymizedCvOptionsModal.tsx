@@ -7,7 +7,8 @@ import Button from "@/components/ui/button/Button";
 import Input from "@/components/form/input/InputField";
 import Label from "@/components/form/Label";
 import RichTextEditor from "@/components/form/RichTextEditor";
-import { useGetCVByIdQuery } from "@/lib/services/cvApi";
+import { useGetCVByIdQuery, cvApi } from "@/lib/services/cvApi";
+import { useDispatch } from "react-redux";
 import {
   fetchAnonymizedSections,
   fetchCustomAnonymizedCvBlobUrl,
@@ -68,6 +69,7 @@ export default function AnonymizedCvOptionsModal({
   isOpen, onClose, cvId,
 }: Props) {
   const t = useTranslations("cvs.anonymizedOptions");
+  const dispatch = useDispatch();
 
   // Le CV est toujours chargé ici (ligne sous le titre, et valeurs par défaut si non fournies)
   // Valeurs de départ = données brutes saisies sur le talent (même source que son formulaire
@@ -253,7 +255,13 @@ export default function AnonymizedCvOptionsModal({
     setMessage(null);
     const ok = await saveAnonymizedCvOverrides(cvId, payload);
     setSaving(false);
-    setMessage(ok ? { kind: "ok", text: t("saveSuccess") } : { kind: "error", text: t("saveError") });
+    if (ok) {
+      // Invalider le cache RTK Query pour forcer le rechargement des données fraîches
+      dispatch(cvApi.util.invalidateTags([{ type: "CV", id: cvId }]));
+      setMessage({ kind: "ok", text: t("saveSuccess") });
+    } else {
+      setMessage({ kind: "error", text: t("saveError") });
+    }
   };
 
   const sectionLabel = (key: string) => {
